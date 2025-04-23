@@ -11,6 +11,8 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import { useEffect, useState } from "react";
 import Modal from "@/Components/Modal";
 import ReactConfetti from "react-confetti";
+import useRollDices from "@/Hooks/useRollDice";
+import usePlayer from "@/Hooks/usePlayer";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
@@ -97,6 +99,8 @@ export default function Board({
   const currentTile = slots.find((slot) => slot.index === currentPosition);
   const [roll, setRoll] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
+  const { player } = usePlayer();
+  const [error, setError] = useState(false);
 
   const minX = Math.min(...slots.map((s) => s.x));
   const minY = Math.min(...slots.map((s) => s.y));
@@ -108,9 +112,18 @@ export default function Board({
   const [showGif, setShowGif] = useState(false);
   const [gifKey, setGifKey] = useState(0);
 
-  const handleDiceClick = () => {
-    setOpenDiceModal(true);
-    setGifKey((prevKey) => prevKey + 1);
+  const { rollDices } = useRollDices();
+
+  const handleDiceClick = async () => {
+    try {
+      const rollEvent = await rollDices(player.resources.rolls);
+      console.log(rollEvent, "rollEvent");
+      setOpenDiceModal(true);
+      setGifKey((prevKey) => prevKey + 1);
+    } catch (error) {
+      console.log(error, "error");
+      setError(true);
+    }
   };
 
   const handleCloseModal = () => {
@@ -261,6 +274,13 @@ export default function Board({
             </div>
           )}
         </div>
+      </Modal>
+      <Modal
+        isOpen={error}
+        closeModal={() => setError(false)}
+        wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4"
+      >
+        Error
       </Modal>
     </>
   );

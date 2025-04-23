@@ -5,12 +5,12 @@ import {
   SUI_RANDOM_OBJECT_ID,
   towerObjectId,
 } from "@/smartContractInterface";
-import usePlayer from "./usePlayer";
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
+import useFetchPlayer from "./useFetchPlayer";
 
 function useRollDices() {
   const client = useSuiClient();
-  const { player } = usePlayer();
+  const { player, refetch } = useFetchPlayer();
   const { mutateAsync: signTransaction } = useSignTransaction();
 
   const rollDices = async (amount: number) => {
@@ -26,9 +26,8 @@ function useRollDices() {
           tx.object(towerObjectId), // manager: &Manager
           tx.object(player.id), // player: &mut Player
           tx.pure.u64(amount), // amount: u64
-          tx.object(
-            SUI_RANDOM_OBJECT_ID
-          ), // random: &Random
+          tx.object(import.meta.env.VITE_TOWER_MANAGER_ADDRESS), // DEPRECATED
+          tx.object(SUI_RANDOM_OBJECT_ID), // random: &Random
           tx.object(SUI_CLOCK_OBJECT_ID), // clock: &Clock
         ],
       });
@@ -44,12 +43,14 @@ function useRollDices() {
       const executeResult = await client.executeTransactionBlock({
         transactionBlock: bytes,
         signature,
-        options: { showRawEffects: true, showEffects: true },
+        options: { showRawEffects: true, showEffects: true, showEvents: true },
       });
 
       console.log("Execution result:", executeResult);
       // Report transaction effects to the wallet and refresh any local state if needed.
       reportTransactionEffects(executeResult.rawEffects!.toString());
+      refetch();
+      return executeResult.events;
     } catch (err) {
       console.error("Error during startQuest transaction:", err);
     }

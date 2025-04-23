@@ -41,7 +41,7 @@ function Player() {
                 WebkitTextStrokeColor: "#FFF",
               }}
             >
-              X{player.rolls}
+              X{player.resources.rolls}
             </p>
           </div>
 

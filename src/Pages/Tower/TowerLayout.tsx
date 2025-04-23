@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import Board from "./Board";
 import { Fonts } from "@/TwClassnames/Fonts";
+import usePlayer from "@/Hooks/usePlayer";
 
 function TowerLayout() {
   const [currentPosition, setCurrentPosition] = useState(5);
+  const { player } = usePlayer();
 
   const boardContainerRef = useRef<HTMLDivElement>(null);
 
@@ -33,8 +35,11 @@ function TowerLayout() {
         </div>
 
         <div className="flex flex-col gap-4 bg-white rounded-2xl h-[50vh] overflow-y-scroll">
-          {players.map(() => (
-            <div className="p-4 flex bg-white justify-between items-center">
+          {players.map((_, i) => (
+            <div
+              key={i}
+              className="p-4 flex bg-white justify-between items-center"
+            >
               <div className="flex items-center gap-2">
                 <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
                 <p className="font-super-comic text-base">Chris</p>
@@ -65,7 +70,7 @@ function TowerLayout() {
         </div>
         <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
-            2
+            {player.resources.rolls}
           </p>
           <p className="font-funnel-bold text-base text-center">Dice rolls</p>
         </div>

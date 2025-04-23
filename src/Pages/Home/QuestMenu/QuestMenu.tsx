@@ -61,6 +61,9 @@ function QuestMenu({ slot }: { slot: number }) {
             setSelectedQuest("");
           }}
           questId={selectedQuest}
+          disable={
+            !isQuestAvailable(quests.find((q) => q.quest_id === selectedQuest)!)
+          }
           slot={slot}
         />
       ) : (
@@ -68,11 +71,11 @@ function QuestMenu({ slot }: { slot: number }) {
           <h1 className={`${Fonts.pip.super_cartoon.h2} text-center p-5`}>
             Quests
           </h1>
-          <div className="my-3 overflow-x-scroll">
+          <div className="my-3 overflow-y-scroll h-[300px]">
             <div className="bg-pip-gray-100 py-2 px-6">
               <h2 className={`${Fonts.pip.h3.bold}`}>Available</h2>
             </div>
-            <div className="flex gap-2 mt-2 p-5">
+            <div className="grid grid-cols-3 gap-2 mt-2 p-5">
               {availableQuests.map((quest) => (
                 <QuestItem
                   questId={quest.quest_id}
@@ -92,7 +95,6 @@ function QuestMenu({ slot }: { slot: number }) {
             <div className="grid grid-cols-3 gap-2 mt-2">
               {unavailableQuests.map((quest) => (
                 <QuestItem
-                  disabled={true}
                   questId={quest.quest_id}
                   key={quest.quest_id}
                   onClick={() => {

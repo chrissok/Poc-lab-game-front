@@ -17,10 +17,12 @@ function QuestDetails({
   onClose,
   questId,
   slot,
+  disable,
 }: {
   onClose: VoidFunction;
   questId: string;
   slot: number;
+  disable: boolean;
 }) {
   // const { startQuest } = useStartQuest(quest, slot);
 
@@ -122,9 +124,13 @@ function QuestDetails({
 
       <div className="relative  self-end">
         <div
-          className={`${Events.Hover} p-3 rounded-lg my-3 border-[2px] border-pip-yellow-dark
-					 hover:bg-pip-yellow-tint bg-pip-yellow-base`}
-          onClick={addToSlot}
+          className={` p-3 rounded-lg my-3 border-[2px] border-pip-yellow-dark
+					  ${
+              disable
+                ? "bg-pip-gray-200 cursor-not-allowed"
+                : `${Events.Hover} hover:bg-pip-yellow-tint bg-pip-yellow-base`
+            }`}
+          onClick={disable ? undefined : addToSlot}
         >
           <p
             className={`${Fonts.pip.h3.bold} text-pip-yellow-dark text-center`}
@@ -149,7 +155,7 @@ function QuestDetails({
               height="248"
               transform="rotate(30 124 -63.3501)"
               fill="white"
-              fill-opacity="0.6"
+              fillOpacity="0.6"
             />
           </g>
         </svg>
@@ -170,7 +176,7 @@ function QuestDetails({
               height="248"
               transform="rotate(30 124.742 -69.8501)"
               fill="white"
-              fill-opacity="0.4"
+              fillOpacity="0.4"
             />
           </g>
         </svg>

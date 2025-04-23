@@ -1,11 +1,11 @@
 import { Transaction } from "@mysten/sui/transactions";
 import { useSignTransaction, useSuiClient } from "@mysten/dapp-kit";
 import { levelUpId } from "@/smartContractInterface";
-import usePlayer from "./usePlayer";
+import useFetchPlayer from "./useFetchPlayer";
 
 function useLevelUp() {
   const client = useSuiClient();
-  const { player, refetch } = usePlayer();
+  const { player, refetch } = useFetchPlayer();
   const { mutateAsync: signTransaction } = useSignTransaction();
 
   const levelUp = async (
@@ -30,9 +30,9 @@ function useLevelUp() {
         arguments: [
           tx.object(player.id),
           tx.pure.u64(levelCount),
-          tx.pure.u64(stats.saltiness),
-          tx.pure.u64(stats.sourness),
           tx.pure.u64(stats.sweetness),
+          tx.pure.u64(stats.sourness),
+          tx.pure.u64(stats.saltiness),
           tx.pure.u64(stats.spicy),
         ],
       });
