@@ -14,8 +14,8 @@ const MainLayoutMobile: React.FC = () => {
         <PlayerProvider>
           <Router>
             <div className="relative overflow-hidden">
-              <div className="flex flex-col p-4">
-                <div className="flex-grow rounded-lg p-2 mx-auto">
+              <div className="flex flex-col p-1">
+                <div className="flex-grow rounded-lg p-2">
                   <div className="flex gap-2 mb-10">
                     <GoldWidgetMobile />
                   </div>

@@ -3,6 +3,9 @@ import usePlayer from "@/Hooks/usePlayer";
 import StatBox from "./StatBox";
 import { Fonts } from "@/TwClassnames/Fonts";
 import FlameSVG from "./FlameSVG";
+import batteryIcon from "./battery-icon.png";
+import diceIcon from "./dice_small.png";
+import focusIcon from "./focus-icon.png";
 import { Events } from "@/TwClassnames/Events";
 import useClaimDailyReward from "@/Hooks/useClaimDailyReward";
 import useGetClaims from "@/Hooks/useGetClaims";
@@ -26,8 +29,49 @@ function PlayerMobile() {
 
   return (
     <>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center">
+          <img src={batteryIcon} className="w-[22px] h-[41px]" />
+          <h3
+            className={`font-super-comic text-xl`}
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "2px",
+              WebkitTextStrokeColor: "#FFF",
+            }}
+          >
+            X{player.resources.energy}
+          </h3>
+        </div>
+        <div className="flex items-center">
+          <img src={diceIcon} className="w-[41px] h-[41px]" />
+          <h3
+            className={`font-super-comic text-xl`}
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "2px",
+              WebkitTextStrokeColor: "#FFF",
+            }}
+          >
+            X{player.resources.energy}
+          </h3>
+        </div>
+        <div className="flex items-center">
+          <img src={focusIcon} className="w-[29px] h-[41px]" />
+          <h3
+            className={`font-super-comic text-xl`}
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "2px",
+              WebkitTextStrokeColor: "#FFF",
+            }}
+          >
+            X{player.resources.energy}
+          </h3>
+        </div>
+      </div>
       <div className="flex justify-between flex-col">
-        <div className="flex mb-5">
+        <div className="flex flex-col">
           {Object.entries(player.stats).map(([key, value]) => (
             <StatBox stat={key} value={value.toString()} key={key} />
           ))}
