@@ -6,6 +6,7 @@ import goldIcon from "../../Home/big-coin.png";
 import xpIcon from "./flame.png";
 import diceIcon from "./dice.png";
 import { tw } from "@/Utils/tailwindIntel";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -24,12 +25,12 @@ function QuestDetails({
   slot: number;
   disable: boolean;
 }) {
-  // const { startQuest } = useStartQuest(quest, slot);
+  const { player } = useFetchPlayer();
 
-  // Function to add the quest to session storage
-  const addQuestToSessionStorage = (id: string) => {
+  // Function to add the quest to local storage storage
+  const addQuestToLocalStorage = (id: string) => {
     if (typeof window !== "undefined") {
-      sessionStorage.setItem(`quest_slot_${slot}`, id);
+      localStorage.setItem(`${player?.id}_quest_slot_${slot}`, id);
     }
   };
 
@@ -37,7 +38,7 @@ function QuestDetails({
 
   // Handler that saves the quest then starts the quest
   const addToSlot = () => {
-    addQuestToSessionStorage(questId);
+    addQuestToLocalStorage(questId);
     onClose();
   };
 

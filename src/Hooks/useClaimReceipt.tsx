@@ -43,7 +43,7 @@ function useClaimReceipt(receiptId: string, slot: number) {
       console.log("Execution result:", executeResult);
       if (executeResult && executeResult.effects?.deleted) {
         if (typeof window !== "undefined") {
-          sessionStorage.removeItem(`quest_slot_${slot}_receipt_id`);
+          localStorage.removeItem(`${player.id}_quest_slot_${slot}_receipt_id`);
           refetch();
         }
       }

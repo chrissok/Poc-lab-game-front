@@ -1,24 +1,26 @@
 import { useState, useEffect } from "react";
 import useReceipt from "@/Hooks/useReceipt";
 import QuestStateHandler from "./QuestStateHandler";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
 function QuestSlot({ slot }: { slot: number }) {
   const { receipts } = useReceipt();
+  const { player } = useFetchPlayer();
 
-  const questSlotKey = `quest_slot_${slot}`;
-  const questSlotReceiptKey = `quest_slot_${slot}_receipt_id`;
+  const questSlotKey = `${player?.id}_quest_slot_${slot}`;
+  const questSlotReceiptKey = `${player?.id}_quest_slot_${slot}_receipt_id`;
 
   const [storedQuest, setStoredQuest] = useState(() =>
-    sessionStorage.getItem(questSlotKey)
+    localStorage.getItem(questSlotKey)
   );
   const [storedReceiptId, setStoredReceiptId] = useState(() =>
-    sessionStorage.getItem(questSlotReceiptKey)
+    localStorage.getItem(questSlotReceiptKey)
   );
 
   useEffect(() => {
     const checkStorage = () => {
-      const newStoredQuest = sessionStorage.getItem(questSlotKey);
-      const newStoredReceiptId = sessionStorage.getItem(questSlotReceiptKey);
+      const newStoredQuest = localStorage.getItem(questSlotKey);
+      const newStoredReceiptId = localStorage.getItem(questSlotReceiptKey);
 
       setStoredQuest((prev) => {
         if (prev !== newStoredQuest) {

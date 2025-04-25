@@ -39,7 +39,7 @@ function GoBackButton() {
             y2="37.2919"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#383838" />
+            <stop stopColor="#383838" />
             <stop offset="1" />
           </linearGradient>
           <clipPath id="clip0_5630_5168">

@@ -57,7 +57,10 @@ function useStartQuest(questId: string, slot: number) {
       if (executeResult && executeResult.effects?.created && !isInstant) {
         const receiptId = executeResult.effects?.created[0].reference.objectId;
         if (typeof window !== "undefined") {
-          sessionStorage.setItem(`quest_slot_${slot}_receipt_id`, receiptId);
+          localStorage.setItem(
+            `${player.id}_quest_slot_${slot}_receipt_id`,
+            receiptId
+          );
           await refetchReceipt();
           await refetchPlayer();
         }
