@@ -11,7 +11,7 @@ import lightningIcon from "./lightning.png";
 import blue_background from "./blue-background.png";
 import { tw } from "@/Utils/tailwindIntel";
 import ReactConfetti from "react-confetti";
-import useXp, {xpToLevelUp} from "@/Hooks/useXp";
+import useXp, { xpToLevelUp } from "@/Hooks/useXp";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -23,23 +23,27 @@ function AnimationModal({ questItem }: { questItem?: Quest }) {
   const [showSpinner, setShowSpinner] = useState(true);
   const [progressPercentage, setProgressPercentage] = useState(0);
   const { player, refetch } = usePlayer();
-  const {percentage} = useXp(player.level, player.xp);
+  const { percentage } = useXp(player.level, player.xp);
 
   useEffect(() => {
     const timer = setTimeout(async () => {
       setShowSpinner(false);
-      await refetch(); // Wait for player data to update
-
-        // Reset to 0 then animate to target
-        setProgressPercentage(0);
-        setTimeout(() => {
-          setProgressPercentage(percentage);
-        }, 50); // Small delay to ensure DOM update
+      await refetch(); // Refetch player data
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, [refetch, percentage]);
+  }, [refetch]);
 
+  useEffect(() => {
+    if (!showSpinner) {
+      setProgressPercentage(0);
+      const timeout = setTimeout(() => {
+        setProgressPercentage(percentage);
+      }, 50); // Ensure the DOM update happens
+
+      return () => clearTimeout(timeout);
+    }
+  }, [percentage, showSpinner]);
   return (
     <>
       <div className="flex flex-col p-12 gap-y-4 items-center relative">
@@ -78,8 +82,7 @@ function AnimationModal({ questItem }: { questItem?: Quest }) {
                   <div
                     className={`${Fonts.pip.body.emphasized} absolute flex items-center justify-center left-[42%]`}
                   >
-                    {player.xp}/{xpToLevelUp(player.level, 1)}{" "}
-                    XP
+                    {player.xp}/{xpToLevelUp(player.level, 1)} XP
                   </div>
                   <div
                     className="h-[23px] bg-pip-yellow-base rounded-[100px] transition-all duration-500 ease-in-out delay-400"

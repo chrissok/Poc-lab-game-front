@@ -42,7 +42,7 @@ const QuestInProgress = ({
         <ClaimQuestSlot receiptId={receiptId} slot={slot} />
       ) : (
         <div
-          className="w-[152px] h-[172px]
+          className="w-[164px] h-[184px]
 			border-[4px] border-pip-gray-200 bg-pip-white p-4
 			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
         >

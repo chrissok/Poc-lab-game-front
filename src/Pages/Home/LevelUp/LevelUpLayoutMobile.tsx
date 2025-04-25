@@ -1,9 +1,9 @@
-import { Player } from "@/Hooks/usePlayer";
 import { Events } from "@/TwClassnames/Events";
 import { Fonts } from "@/TwClassnames/Fonts";
 import { useState } from "react";
 import LevelUpStatBox from "./LevelUpStatBox";
 import useLevelUp from "@/Hooks/useLevelUp";
+import { Player } from "@/vite-env";
 
 function LevelUpLayout({
   player,
@@ -68,9 +68,9 @@ function LevelUpLayout({
           {Object.entries(player.stats).map(([key, value]) => (
             <LevelUpStatBox
               setAllocatedPoints={setAllocatedPoints}
-              stats={key as "saltiness" | "sweetness" | "sourness" | "spicy"}
-              statsState={stats}
-              value={value}
+              stat={key as "saltiness" | "sweetness" | "sourness" | "spicy"}
+              statState={stats}
+              value={value as number}
               key={key}
               setStats={setStats}
               allocatedPoints={allocatedPoints}

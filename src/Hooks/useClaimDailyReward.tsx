@@ -5,14 +5,14 @@ import {
   claimDailyRewardStruct,
   claimsId,
 } from "@/smartContractInterface";
-import usePlayer from "./usePlayer";
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useGold from "./useGold";
 import useGetClaims from "./useGetClaims";
+import useFetchPlayer from "./useFetchPlayer";
 
 function useClaimDailyReward() {
   const client = useSuiClient();
-  const { player, refetch } = usePlayer();
+  const { player, refetch } = useFetchPlayer();
   const { refetch: refetchGold } = useGold();
   const { mutateAsync: signTransaction } = useSignTransaction();
   const { refetch: refetchClaims } = useGetClaims();

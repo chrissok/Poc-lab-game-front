@@ -1,5 +1,4 @@
 import Spinner from "@/Components/Spinner";
-import usePlayer from "@/Hooks/usePlayer";
 import StatBox from "./StatBox";
 import FocusProgressBar from "./FocusProgressBar";
 import EnergyProgressBar from "./EnergyProgressBar";
@@ -8,9 +7,10 @@ import GoldWidget from "./GoldWidget";
 import avatar from "./bear.png";
 import ClaimDailyRewardContainer from "./ClaimDailyRewardContainer";
 import { Fonts } from "@/TwClassnames/Fonts";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
 function Player() {
-  const { player, isLoading: isLoadingPlayer } = usePlayer();
+  const { player, isLoading: isLoadingPlayer } = useFetchPlayer();
 
   if (isLoadingPlayer) {
     return <Spinner />;
@@ -55,7 +55,7 @@ function Player() {
           <div className="flex flex-col">
             <div className="flex flex-col gap-y-4">
               {Object.entries(player.stats).map(([key, value]) => (
-                <StatBox stat={key} value={value} key={key} />
+                <StatBox stat={key} value={value.toString()} key={key} />
               ))}
             </div>
           </div>

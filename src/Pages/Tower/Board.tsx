@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 import Modal from "@/Components/Modal";
 import ReactConfetti from "react-confetti";
 import useRollDices from "@/Hooks/useRollDice";
-import usePlayer from "@/Hooks/usePlayer";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
@@ -98,8 +98,9 @@ export default function Board({
   const slots = getIsometricPositions();
   const currentTile = slots.find((slot) => slot.index === currentPosition);
   const [roll, setRoll] = useState(0);
+  const [newPosition, setNewPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
-  const { player } = usePlayer();
+  const { player, refetch } = useFetchPlayer();
   const [error, setError] = useState(false);
 
   const minX = Math.min(...slots.map((s) => s.x));
@@ -115,13 +116,20 @@ export default function Board({
   const { rollDices } = useRollDices();
 
   const handleDiceClick = async () => {
+    setRoll(0);
+    if (!player) return;
     try {
       const rollEvent = await rollDices(player.resources.rolls);
       console.log(rollEvent, "rollEvent");
+
+      setRoll(Number(rollEvent?.parsedJson.roll));
       setOpenDiceModal(true);
       setGifKey((prevKey) => prevKey + 1);
+      setNewPosition(Number(rollEvent?.parsedJson.new_position));
+      refetch();
     } catch (error) {
       console.log(error, "error");
+      setOpenDiceModal(false);
       setError(true);
     }
   };
@@ -134,16 +142,9 @@ export default function Board({
   useEffect(() => {
     if (openDiceModal) {
       setShowGif(true);
-      setRoll(0);
       setShowConfetti(false);
       const timeout = setTimeout(() => {
         setShowGif(false);
-        const diceRoll = Math.floor(Math.random() * 6) + 1;
-        if (diceRoll === 6) {
-          setShowConfetti(true);
-        }
-        setRoll(diceRoll);
-        const newPosition = currentPosition + diceRoll;
         setCurrentPosition(newPosition);
       }, 3000); // hide after 3 seconds
       return () => clearTimeout(timeout);
@@ -250,7 +251,7 @@ export default function Board({
         wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4"
       >
         <div className="flex flex-col items-center justify-center h-full">
-          {showGif ? (
+          {showGif && !error ? (
             <img
               src={`${diceGif}?v=${gifKey}`}
               key={gifKey}

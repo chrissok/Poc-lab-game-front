@@ -8,6 +8,7 @@ import QuestMenu from "../QuestMenu/QuestMenu";
 import { quests } from "@/Constants/Quests";
 import AnimationModal from "./AnimationModal";
 import chestIcon from "./chest.png";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
 const SlotWithQuest = ({
   slot,
@@ -22,6 +23,7 @@ const SlotWithQuest = ({
   const [openModal, setOpenModal] = useState(false);
   const [openAnimationModal, setOpenAnimationModal] = useState(false);
   const { startQuest } = useStartQuest(quest, slot);
+  const { player } = useFetchPlayer();
 
   const questItem = quests.find((q) => q.quest_id === quest);
 
@@ -38,10 +40,20 @@ const SlotWithQuest = ({
     setOpenModal(true);
   };
 
+  if (!player) return null;
+
+  const requiredEnergy = questItem?.requirements.fields.energy ?? 0;
+  const requiredFocus = questItem?.requirements.fields.focus ?? 0;
+  const hasEnoughEnergy =
+    Number(player?.resources.energy) >= Number(requiredEnergy);
+  const hasEnoughFocus =
+    Number(player?.resources.focus) >= Number(requiredFocus);
+  const canStartQuest = hasEnoughEnergy && hasEnoughFocus;
+
   return (
     <>
       <div
-        className="w-[152px] h-[172px]
+        className="w-[164px] h-[184px]
 			border-[4px] border-pip-gray-200 bg-pip-white p-4
 			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
       >
@@ -51,12 +63,64 @@ const SlotWithQuest = ({
         </p>
 
         <div
-          onClick={startQuestHandler}
-          className={`bg-pip-yellow-base mt-2 rounded-lg py-[5px] text-center hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
-					w-[104px]	h-[30px] border-pip-yellow-dark border-[2px] relative flex items-center justify-center`}
+          onClick={canStartQuest ? startQuestHandler : undefined}
+          className={`mt-2 rounded-lg py-[5px] 
+						text-center relative 
+						${
+              canStartQuest
+                ? `${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6] `
+                : "cursor-not-allowed bg-pip-gray-100"
+            }
+						transition-all duration-300 ease-in-out
+					w-[148px]	h-[30px] border-pip-yellow-dark border-[2px] relative flex items-center justify-center`}
         >
+          {canStartQuest && (
+            <>
+              <svg
+                width="68"
+                height="30"
+                viewBox="0 0 68 30"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="absolute left-[0.7%]"
+              >
+                <g style={{ mixBlendMode: "hard-light" }}>
+                  <rect
+                    x="56.7422"
+                    y="-71.8828"
+                    width="13"
+                    height="248"
+                    transform="rotate(30 56.7422 -71.8828)"
+                    fill="white"
+                    fillOpacity="0.4"
+                  />
+                </g>
+              </svg>
+              <svg
+                width="80"
+                height="30"
+                viewBox="0 0 80 30"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="absolute left-[0.7%]"
+              >
+                <g style={{ mixBlendMode: "hard-light" }}>
+                  <rect
+                    x="68.0005"
+                    y="-65.3828"
+                    width="13"
+                    height="248"
+                    transform="rotate(30 68.0005 -65.3828)"
+                    fill="white"
+                    fillOpacity="0.6"
+                  />
+                </g>
+              </svg>
+            </>
+          )}
+
           <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
-            Start Quest
+            Start
           </p>
         </div>
         <div className={`${Events.Hover} mt-2`} onClick={handleSwapQuest}>

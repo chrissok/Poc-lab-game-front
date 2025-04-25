@@ -1,12 +1,12 @@
 import { Transaction } from "@mysten/sui/transactions";
 import { useSignTransaction, useSuiClient } from "@mysten/dapp-kit";
 import { goldManagerId, claimReceiptStruct } from "@/smartContractInterface";
-import usePlayer from "./usePlayer";
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
+import useFetchPlayer from "./useFetchPlayer";
 
 function useClaimReceipt(receiptId: string, slot: number) {
   const client = useSuiClient();
-  const { player, refetch } = usePlayer();
+  const { player, refetch } = useFetchPlayer();
   const { mutateAsync: signTransaction } = useSignTransaction();
 
   const claimReceipt = async () => {

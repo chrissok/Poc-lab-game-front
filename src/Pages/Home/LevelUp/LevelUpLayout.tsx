@@ -1,4 +1,3 @@
-import { Player } from "@/Hooks/usePlayer";
 import { Events } from "@/TwClassnames/Events";
 import { Fonts } from "@/TwClassnames/Fonts";
 import { useEffect, useState } from "react";
@@ -8,6 +7,7 @@ import diamondSrc from "./diamond.png";
 import lightningIcon from "./lightning.png";
 import useLevelUp from "@/Hooks/useLevelUp";
 import { xpToLevelUp } from "@/Hooks/useXp";
+import { Player } from "@/vite-env";
 function LevelUpLayout({
   player,
   levels,
@@ -89,7 +89,7 @@ function LevelUpLayout({
               setAllocatedPoints={setAllocatedPoints}
               stat={key as "saltiness" | "sweetness" | "sourness" | "spicy"}
               statState={stats}
-              value={value}
+              value={value as number}
               key={key}
               setStats={setStats}
               allocatedPoints={allocatedPoints}

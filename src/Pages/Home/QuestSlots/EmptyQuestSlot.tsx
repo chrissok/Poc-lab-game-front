@@ -44,7 +44,7 @@ function DesktopSlot({
   return (
     <>
       <div
-        className="w-[152px] h-[172px]
+        className="w-[164px] h-[184px]
 			border-[4px] border-pip-white bg-pip-dark-400 p-4
 			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2"
       >

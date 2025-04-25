@@ -29,7 +29,7 @@ function PlayerMobile() {
       <div className="flex justify-between flex-col">
         <div className="flex mb-5">
           {Object.entries(player.stats).map(([key, value]) => (
-            <StatBox stat={key} value={value} key={key} />
+            <StatBox stat={key} value={value.toString()} key={key} />
           ))}
         </div>
         <div className="flex mt-5 ml-5">
@@ -56,15 +56,21 @@ function PlayerMobile() {
         <div className="flex flex-col gap-y-4 ml-2">
           <div className="flex items-center gap-1">
             <p className={Fonts.Headings.Title.Bold}>Energy:</p>
-            <p className={Fonts.Headings.Title.Book}>{player.energy}</p>
+            <p className={Fonts.Headings.Title.Book}>
+              {player.resources.energy}
+            </p>
           </div>
           <div className="flex items-center gap-1">
             <p className={Fonts.Headings.Title.Bold}>Focus:</p>
-            <p className={Fonts.Headings.Title.Book}>{player.focus}</p>
+            <p className={Fonts.Headings.Title.Book}>
+              {player.resources.focus}
+            </p>
           </div>
           <div className="flex items-center gap-1">
             <p className={Fonts.Headings.Title.Bold}>Rolls:</p>
-            <p className={Fonts.Headings.Title.Book}>{player.rolls}</p>
+            <p className={Fonts.Headings.Title.Book}>
+              {player.resources.rolls}
+            </p>
           </div>
         </div>
       </div>

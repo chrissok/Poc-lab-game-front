@@ -8,6 +8,16 @@ import {
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useFetchPlayer from "./useFetchPlayer";
 
+interface PlayerMovedEvent {
+  type: string;
+  parsedJson: {
+    landing_floor_type: number;
+    new_position: string;
+    player_id: string;
+    roll: string;
+  };
+}
+
 function useRollDices() {
   const client = useSuiClient();
   const { player, refetch } = useFetchPlayer();
@@ -50,9 +60,12 @@ function useRollDices() {
       // Report transaction effects to the wallet and refresh any local state if needed.
       reportTransactionEffects(executeResult.rawEffects!.toString());
       refetch();
-      return executeResult.events;
-    } catch (err) {
-      console.error("Error during startQuest transaction:", err);
+      if (executeResult.events && executeResult.events.length > 0) {
+        return executeResult.events[0] as PlayerMovedEvent;
+      }
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      throw new Error("Error during rollDice transaction");
     }
   };
 

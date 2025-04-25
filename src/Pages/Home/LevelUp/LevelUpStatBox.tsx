@@ -1,7 +1,7 @@
 import { Events } from "@/TwClassnames/Events";
 import { useState } from "react";
 import StatBox from "../StatBox";
-import { Stats } from "@/Hooks/usePlayer";
+import { Stats } from "@/Hooks/useFetchPlayer";
 
 function LevelUpStatBox({
   stat,
@@ -18,9 +18,7 @@ function LevelUpStatBox({
   allocatedPoints: number;
   setAllocatedPoints: React.Dispatch<React.SetStateAction<number>>;
   statState: Stats;
-  setStats: React.Dispatch<
-    React.SetStateAction<Stats>
-  >;
+  setStats: React.Dispatch<React.SetStateAction<Stats>>;
 }) {
   const initialValue = value; // Ensure it's treated as a number
   const [points, setPoints] = useState(initialValue);

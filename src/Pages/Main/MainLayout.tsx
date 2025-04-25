@@ -24,18 +24,14 @@ const MainLayout: React.FC = () => {
               <div className="h-[80px]">
                 <NavBar routes={routes} />
               </div>
-              {/* <div className="flex justify-between mb-10">
-                <PlayerLevelWidget />
-                <GoldWidget />
-              </div> */}
               <Routes>
                 {routes.map(({ route, element }) => (
                   <Route key={route} path={route} element={element} />
                 ))}
               </Routes>
-          {/* Bottom Navbar */}
+              {/* Bottom Navbar */}
             </Router>
-        </PlayerProvider>
+          </PlayerProvider>
         )}
         {!player && <RegisterPlayer />}
       </div>
