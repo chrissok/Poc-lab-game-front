@@ -6,6 +6,7 @@ import { useState } from "react";
 import QuestMenu from "../QuestMenu/QuestMenu";
 import useWindowWidth from "@/Hooks/useWindowWidth";
 import PlusIcon from "./Union.png";
+import QuestMenuMobile from "../QuestMenu/QuestMenuMobile";
 
 const EmptyQuestSlot = ({ slot }: { slot: number }) => {
   const [openModal, setOpenModal] = useState(false);
@@ -81,23 +82,26 @@ function MobileSlot({
   return (
     <>
       <div
-        className={`bg-shadow hover:bg-shadow2 ${Events.Hover} min-w-[110px] h-[99px] backdrop-blur-lg rounded-2xl flex flex-col 
-			justify-center items-center gap-y-2 p-4`}
+        className="w-[123px] h-[104px]
+			border-[4px] border-pip-white bg-pip-dark-400 p-4
+			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2"
       >
-        <p className={Fonts.Text.Medium}>Quest Slot</p>
         <div
           onClick={() => setOpenModal(true)}
-          className={`rounded-2xl flex justify-center bg-high items-center w-[27px] h-[27px]`}
+          className={`rounded-2xl p-3 px-6 flex flex-col gap-y-[10px] items-center w-[170px] ${Events.Hover}`}
         >
-          {/* <PlusIcon /> */}
+          <img src={PlusIcon} className="w-[40px] h-[40px]" />
+          <p className={`${Fonts.Headings.Subtitle.Book} text-pip-white`}>
+            Add Quest
+          </p>
         </div>
       </div>
       <Modal
         isOpen={openModal}
         closeModal={() => setOpenModal(false)}
-        wrapperStyle={tw`bg-white p-5 rounded-3xl mt-16 w-[414px] h-fit`}
+        wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[720px] h-[768px]`}
       >
-        <QuestMenu slot={slot} />
+        <QuestMenuMobile slot={slot} />
       </Modal>
     </>
   );

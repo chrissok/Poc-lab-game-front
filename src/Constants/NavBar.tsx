@@ -8,7 +8,7 @@ import EarnSVG from "@/Pages/Main/EarnSVG";
 import LeaderboardLayout from "@/Pages/Leaderboard/LeaderboardLayout";
 import HomeSVG from "@/Pages/Main/HomeSVG";
 import EarnLayout from "@/Pages/Earn/EarnLayout";
-import TowerLayout from "@/Pages/Tower/TowerLayout";
+import Tower from "@/Pages/Tower/Tower";
 
 export type Route = {
   icon: ReactNode | null;
@@ -34,7 +34,7 @@ export const routes = [
     icon: <WeeklyChallengeSVG />,
     label: "Weekly Challenge",
     route: "/tower",
-    element: <TowerLayout />,
+    element: <Tower />,
   },
   {
     icon: <EarnSVG />,

@@ -1,10 +1,10 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { routes } from "@/Constants/NavBar";
-import GoldWidgetMobile from "../Home/GoldWidgetMobile";
 import NavBarMobile from "./NavBarMobile";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { PlayerProvider } from "@/Contexts/PlayerContext";
 import RegisterPlayer from "../Home/RegisterDeprecated";
+import TopNavBarMobile from "./TopNavBarMobile";
 
 const MainLayoutMobile: React.FC = () => {
   const { player } = useFetchPlayer();
@@ -13,12 +13,10 @@ const MainLayoutMobile: React.FC = () => {
       {player && (
         <PlayerProvider>
           <Router>
+            <TopNavBarMobile />
             <div className="relative overflow-hidden">
-              <div className="flex flex-col p-1">
-                <div className="flex-grow rounded-lg p-2">
-                  <div className="flex gap-2 mb-10">
-                    <GoldWidgetMobile />
-                  </div>
+              <div className="flex flex-col">
+                <div className="flex-grow rounded-lg">
                   <Routes>
                     {routes.map(({ route, element }) => (
                       <Route key={route} path={route} element={element} />
@@ -31,9 +29,9 @@ const MainLayoutMobile: React.FC = () => {
               <NavBarMobile routes={routes} />
             </div>
           </Router>
+          {!player && <RegisterPlayer />}
         </PlayerProvider>
       )}
-      {!player && <RegisterPlayer />}
     </>
   );
 };

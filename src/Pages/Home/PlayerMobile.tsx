@@ -1,18 +1,17 @@
 import Spinner from "@/Components/Spinner";
 import usePlayer from "@/Hooks/usePlayer";
 import StatBox from "./StatBox";
-import { Fonts } from "@/TwClassnames/Fonts";
-import FlameSVG from "./FlameSVG";
 import batteryIcon from "./battery-icon.png";
 import diceIcon from "./dice_small.png";
+import background from "./background_mobile2.png";
 import focusIcon from "./focus-icon.png";
-import { Events } from "@/TwClassnames/Events";
-import useClaimDailyReward from "@/Hooks/useClaimDailyReward";
 import useGetClaims from "@/Hooks/useGetClaims";
+import ClaimDailyRewardContainer from "./ClaimDailyRewardContainer";
+import avatar from "./bear.png";
+import QuestSlotsMobile from "./QuestSlots/QuestSlotsMobile";
 
 function PlayerMobile() {
   const { player, isLoading: isLoadingPlayer } = usePlayer();
-  const { claimDailyReward } = useClaimDailyReward();
   const { claims } = useGetClaims();
 
   console.log(claims);
@@ -23,13 +22,14 @@ function PlayerMobile() {
 
   if (!player) return false;
 
-  const handleClaimDailyReward = async () => {
-    await claimDailyReward();
-  };
-
   return (
-    <>
-      <div className="flex items-center justify-between">
+    <div className="relative flex flex-col h-[89vh]">
+      <img
+        src={background}
+        alt="Background"
+        className="absolute top-0 left-0 object-cover h-full -z-10"
+      />
+      <div className="flex items-center justify-between relative p-2">
         <div className="flex items-center">
           <img src={batteryIcon} className="w-[22px] h-[41px]" />
           <h3
@@ -70,55 +70,26 @@ function PlayerMobile() {
           </h3>
         </div>
       </div>
-      <div className="flex justify-between flex-col">
-        <div className="flex flex-col">
-          {Object.entries(player.stats).map(([key, value]) => (
-            <StatBox stat={key} value={value.toString()} key={key} />
-          ))}
-        </div>
-        <div className="flex mt-5 ml-5">
-          <div className="w-[200px] h-[238.5px]">
-            {/* <img
-              src={avatarImage}
-              width={200}
-              height={238.5}
-              className="object-cover"
-            /> */}
-          </div>
-          <div className="p-5">
-            <div
-              className={`w-[73px] h-[73px] bg-shadow relative rounded-full hover:bg-shadow2 ${Events.Hover}`}
-              onClick={handleClaimDailyReward}
-            >
-              <div className="absolute right-[-15%] top-[-20%]">
-                <FlameSVG />
-              </div>
-            </div>
-            <p className={`${Fonts.Text.Medium} pl-2`}>Claim</p>
+      <div className="flex flex-1 justify-between p-2">
+        <div className="flex justify-between flex-col">
+          <div className="flex flex-col gap-y-3">
+            {Object.entries(player.stats).map(([key, value]) => (
+              <StatBox stat={key} value={value.toString()} key={key} />
+            ))}
           </div>
         </div>
-        <div className="flex flex-col gap-y-4 ml-2">
-          <div className="flex items-center gap-1">
-            <p className={Fonts.Headings.Title.Bold}>Energy:</p>
-            <p className={Fonts.Headings.Title.Book}>
-              {player.resources.energy}
-            </p>
-          </div>
-          <div className="flex items-center gap-1">
-            <p className={Fonts.Headings.Title.Bold}>Focus:</p>
-            <p className={Fonts.Headings.Title.Book}>
-              {player.resources.focus}
-            </p>
-          </div>
-          <div className="flex items-center gap-1">
-            <p className={Fonts.Headings.Title.Bold}>Rolls:</p>
-            <p className={Fonts.Headings.Title.Book}>
-              {player.resources.rolls}
-            </p>
-          </div>
-        </div>
+        <ClaimDailyRewardContainer />
       </div>
-    </>
+      <img
+        width={188}
+        height={260}
+        src={avatar}
+        className="absolute top-[47%] left-1/3"
+      />
+      <div className="bg-[linear-gradient(172deg,_#B3D4FB_6.32%,_#F5FAFF_94.18%)] p-2">
+        <QuestSlotsMobile />
+      </div>
+    </div>
   );
 }
 
