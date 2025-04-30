@@ -56,8 +56,9 @@ function useLevelUp() {
       // Report transaction effects to the wallet and refresh any local state if needed.
       reportTransactionEffects(executeResult.rawEffects!.toString());
       await refetch();
-    } catch (err) {
+    } catch (err: unknown) {
       console.error("Error during level up transaction:", err);
+      throw Error(err as string);
     }
   };
 

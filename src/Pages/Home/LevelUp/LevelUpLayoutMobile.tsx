@@ -8,6 +8,8 @@ import lightningIcon from "./lightning.png";
 import useLevelUp from "@/Hooks/useLevelUp";
 import { xpToLevelUp } from "@/Hooks/useXp";
 import { Player } from "@/vite-env";
+import Spinner from "@/Components/Spinner";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 function LevelUpLayoutMobile({
   player,
   levels,
@@ -21,7 +23,12 @@ function LevelUpLayoutMobile({
 }) {
   const [openAllocateStats, setOpenAllocateStats] = useState(false);
   const [allocatedPoints, setAllocatedPoints] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const [success, setSuccess] = useState(false);
   const pointsToAllocate = levels * 4;
+
+  const { refetch } = useFetchPlayer();
 
   const { levelUp } = useLevelUp();
 
@@ -48,25 +55,89 @@ function LevelUpLayoutMobile({
     return () => clearTimeout(timer);
   }, [percentage]);
 
-  const handleConfirm = () => {
-    const pointsAdded = {
-      saltiness: Math.abs(stats.saltiness - initialStats.saltiness),
-      sourness: Math.abs(stats.sourness - initialStats.sourness),
-      sweetness: Math.abs(stats.sweetness - initialStats.sweetness),
-      spicy: Math.abs(stats.spicy - initialStats.spicy),
-    };
+  const handleConfirm = async () => {
+    setLoading(true);
+    try {
+      const pointsAdded = {
+        saltiness: Math.abs(stats.saltiness - initialStats.saltiness),
+        sourness: Math.abs(stats.sourness - initialStats.sourness),
+        sweetness: Math.abs(stats.sweetness - initialStats.sweetness),
+        spicy: Math.abs(stats.spicy - initialStats.spicy),
+      };
 
-    levelUp(
-      {
-        saltiness: pointsAdded.saltiness.toString(),
-        sourness: pointsAdded.sourness.toString(),
-        sweetness: pointsAdded.sweetness.toString(),
-        spicy: pointsAdded.spicy.toString(),
-      },
-      levels
-    );
-    onSuccess();
+      await levelUp(
+        {
+          saltiness: pointsAdded.saltiness.toString(),
+          sourness: pointsAdded.sourness.toString(),
+          sweetness: pointsAdded.sweetness.toString(),
+          spicy: pointsAdded.spicy.toString(),
+        },
+        levels
+      );
+      setLoading(false);
+      setSuccess(true);
+      await refetch();
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    } catch (error) {
+      setLoading(false);
+      setSuccess(false);
+      setError(true);
+    }
   };
+
+  if (loading)
+    return (
+      <div className="flex flex-col items-center gap-y-8 mt-6">
+        <div
+          className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
+          style={{
+            WebkitTextStrokeWidth: "2px",
+            WebkitTextStrokeColor: "#FFF",
+          }}
+        >
+          Leveling up...
+        </div>
+        <Spinner />
+      </div>
+    );
+
+  if (error)
+    return (
+      <div className="flex flex-col items-center gap-y-8 mt-6">
+        <div
+          className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
+          style={{
+            WebkitTextStrokeWidth: "2px",
+            WebkitTextStrokeColor: "#FFF",
+          }}
+        >
+          Error
+        </div>
+        <div className={`${Fonts.Headings.Title.Book} text-med-contrast`}>
+          Something went wrong
+        </div>
+      </div>
+    );
+
+  if (success)
+    return (
+      <div className="flex flex-col items-center gap-y-8 mt-6">
+        <div
+          className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
+          style={{
+            WebkitTextStrokeWidth: "2px",
+            WebkitTextStrokeColor: "#FFF",
+          }}
+        >
+          Success!
+        </div>
+        <Button
+          disabled={allocatedPoints !== pointsToAllocate}
+          label="Go Back"
+          onClick={() => onSuccess()}
+        />
+      </div>
+    );
 
   if (openAllocateStats)
     return (

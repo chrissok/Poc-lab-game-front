@@ -15,7 +15,9 @@ function QuestItemMobile({
       className="flex flex-col gap-y-3 w-[123px] h-[153px] border-[2px] border-[#EFEFEF] 
 		rounded-xl items-center justify-center p-2 relative"
     >
-      <p className={`${Fonts.pip.super_cartoon.h4} text-sm text-center`}>
+      <p
+        className={`${Fonts.pip.super_cartoon.h4} text-sm text-center overflow-y-auto`}
+      >
         {quest?.name}
       </p>
       <div

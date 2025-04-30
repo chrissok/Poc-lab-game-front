@@ -57,10 +57,10 @@ function ProfileWidgetMobile() {
             </div>
             <div className="flex items-center">
               {/* Level progress bar */}
-              <div className="h-[10px] w-[56px] bg-pip-yellow-tint rounded-md">
+              <div className="h-[10px] w-[56px] bg-pip-yellow-tint rounded-md overflow-hidden relative">
                 {/* Filled portion based on progressPercentage */}
                 <div
-                  className="h-[10px] bg-pip-yellow-base rounded-md"
+                  className="h-[10px] bg-pip-yellow-base rounded-md absolute"
                   style={{ width: `${percentage}%` }}
                 ></div>
               </div>

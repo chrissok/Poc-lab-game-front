@@ -2,24 +2,41 @@ import { useEffect, useRef, useState } from "react";
 import Board from "./Board";
 import { Fonts } from "@/TwClassnames/Fonts";
 import usePlayer from "@/Hooks/usePlayer";
+import { fetchPlayerBoard } from "@/Actions/PlayerBoard";
 
 function TowerLayout() {
-  const [currentPosition, setCurrentPosition] = useState(5);
   const { player } = usePlayer();
 
-  const boardContainerRef = useRef<HTMLDivElement>(null);
+  const [playerBoard, setPlayerBoard] = useState<{ position: number } | null>(
+    null
+  );
+  const [currentPosition, setCurrentPosition] = useState<number>(0);
 
+  const boardContainerRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
-    const targetTile = tileRefs.current[currentPosition];
+    if (!player?.id) return;
+    const loadPlayerBoard = async () => {
+      const board = await fetchPlayerBoard(player.id);
+      setPlayerBoard(board);
+      setCurrentPosition(board.position); // optionally update currentPosition
+    };
+    loadPlayerBoard();
+  }, [player?.id]);
+
+  useEffect(() => {
+    if (!playerBoard) return;
+    const targetTile = tileRefs.current[playerBoard.position];
     if (targetTile && boardContainerRef.current) {
       targetTile.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-  }, [currentPosition]);
+  }, [playerBoard, currentPosition]);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const players: any[] = [1, 1, 1, 1, 1, 1, 22, 2, 2, 2, 2, 22, 2, 2];
+
+  if (!playerBoard) return <p>Loading...</p>;
 
   return (
     <div className="flex mx-auto w-fit">
@@ -51,6 +68,7 @@ function TowerLayout() {
           ))}
         </div>
       </div>
+
       <div
         ref={boardContainerRef}
         className="h-[70vh] rounded-2xl border-[4px] border-white overflow-y-hidden overflow-x-hidden ml-3"
@@ -61,6 +79,7 @@ function TowerLayout() {
           setCurrentPosition={setCurrentPosition}
         />
       </div>
+
       <div className="w-[10vw] flex flex-col gap-y-3 ml-3">
         <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
