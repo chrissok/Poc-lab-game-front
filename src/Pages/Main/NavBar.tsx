@@ -6,22 +6,22 @@ import ProfileWidget from "./ProfileWidget";
 
 function NavBar({ routes }: { routes: Route[] }) {
   return (
-    <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-10">
+    <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-10 justify-between">
       {/* Left: Logo and profile */}
-      <div className="flex gap-6 items-center">
+      <div className="flex gap-6 items-center w-fit">
         <div className="mb-[-40px]">
           <img
             src={logo}
             width={80}
             height={80}
-            className="object-scale-down w-[94px] h-[101px]"
+            className="object-scale-down w-[94px] h-[101px] min-w-[94px]"
           />
         </div>
         <ProfileWidget />
       </div>
 
       {/* Center: Routes nav - absolutely centered */}
-      <div className="absolute left-1/2 transform -translate-x-1/2 flex justify-center px-5 gap-8">
+      <div className="flex justify-center px-5 gap-8">
         {routes.map((route, index) => (
           <Link to={route.route} className="text-center" key={index}>
             {route.label === "Weekly Challenge" ? (
@@ -42,6 +42,7 @@ function NavBar({ routes }: { routes: Route[] }) {
           </Link>
         ))}
       </div>
+      <div className="w-[20%]"></div>
     </div>
   );
 }

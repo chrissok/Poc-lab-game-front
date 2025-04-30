@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const MOBILE_BREAKPOINT = 768; // Adjust this value as needed
+const MOBILE_BREAKPOINT = 1024; // Adjust this value as needed
 
 const useWindowWidth = () => {
   const [isMobile, setIsMobile] = useState(
