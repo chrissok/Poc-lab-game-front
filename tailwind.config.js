@@ -11,6 +11,11 @@ export default {
 				'fade-out': 'fadeOut 1s ease-in-out forwards', // Matches duration
 				'scale-up': 'scaleUp 1s ease-in-out',
 			},
+			screens: {
+				'xs': '375px',
+				'ssm': '450px',
+				'sm-md': '700px',
+			},
 			fontFamily: {
 				'circular': ['Circular', 'sans-serif'],
 				'funnel-bold': ['FunnelDisplay-Bold', 'sans-serif'],

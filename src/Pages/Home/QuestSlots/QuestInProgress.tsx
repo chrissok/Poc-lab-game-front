@@ -34,7 +34,7 @@ const QuestInProgress = ({
       if (remaining <= 0) {
         clearInterval(interval);
       }
-    }, 60000);
+    }, 1000);
 
     return () => clearInterval(interval);
   }, [timestamp, durationMs]);

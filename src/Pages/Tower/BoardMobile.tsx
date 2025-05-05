@@ -110,6 +110,11 @@ export default function BoardMobile({
   const height = Math.max(...slots.map((s) => s.y)) - minY + TILE_HEIGHT + 350;
 
   const [openDiceModal, setOpenDiceModal] = useState(false);
+  const [openSuccessModal, setOpenSuccessModal] = useState({
+    open: false,
+    currentPosition,
+    newPosition,
+  });
   const [showGif, setShowGif] = useState(false);
   const [gifKey, setGifKey] = useState(0);
 
@@ -145,10 +150,12 @@ export default function BoardMobile({
       setShowConfetti(false);
       const timeout = setTimeout(() => {
         setShowGif(false);
+        setOpenSuccessModal({ open: true, currentPosition, newPosition });
         setCurrentPosition(newPosition);
       }, 3000); // hide after 3 seconds
       return () => clearTimeout(timeout);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openDiceModal]);
 
   return (
@@ -282,6 +289,18 @@ export default function BoardMobile({
         wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4"
       >
         Error
+      </Modal>
+      <Modal
+        isOpen={openSuccessModal.open}
+        closeModal={() =>
+          setOpenSuccessModal({ ...openSuccessModal, open: false })
+        }
+        wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4 flex-col flex justify-center items-center"
+      >
+        <h1 className="font-funnel-medium text-lg">
+          You went from {openSuccessModal.currentPosition} to{" "}
+          {openSuccessModal.newPosition}!
+        </h1>
       </Modal>
     </>
   );

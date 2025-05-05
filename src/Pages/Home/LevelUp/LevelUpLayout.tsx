@@ -71,7 +71,6 @@ function LevelUpLayout({
         },
         levels
       );
-      onSuccess();
       setLoading(false);
       setSuccess(true);
       // eslint-disable-next-line @typescript-eslint/no-unused-vars

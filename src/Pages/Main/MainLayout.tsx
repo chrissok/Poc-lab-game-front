@@ -1,9 +1,6 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { routes } from "@/Constants/NavBar";
 import NavBar from "./NavBar";
-import background from "./background.png";
-// import PlayerLevelWidget from "../Home/PlayerLevelWidget";
-// import GoldWidget from "../Home/GoldWidget";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { PlayerProvider } from "@/Contexts/PlayerContext";
 import RegisterPlayer from "../Home/Register";
@@ -11,13 +8,8 @@ import RegisterPlayer from "../Home/Register";
 const MainLayout: React.FC = () => {
   const { player } = useFetchPlayer();
   return (
-    <div className="flex flex-col p-4">
-      <div className="flex-grow rounded-lg p-6 w-max-[1980px]">
-        <img
-          src={background}
-          alt="Background"
-          className="absolute top-0 left-0 w-full h-full object-cover -z-10"
-        />
+    <div className="flex flex-col">
+      <div className="flex-grow rounded-lg mt-6 w-max-[1980px]">
         {player && (
           <PlayerProvider>
             <Router>
