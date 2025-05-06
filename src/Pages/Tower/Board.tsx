@@ -13,6 +13,7 @@ import Modal from "@/Components/Modal";
 import ReactConfetti from "react-confetti";
 import useRollDices from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import Spinner from "@/Components/Spinner";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
@@ -90,10 +91,12 @@ export default function Board({
   setTileRef,
   currentPosition,
   setCurrentPosition,
+  isLoading,
 }: {
   setTileRef: (el: HTMLDivElement | null, index: number) => void;
-  currentPosition: number;
+  currentPosition: number | undefined;
   setCurrentPosition: (position: number) => void;
+  isLoading: boolean;
 }) {
   const slots = getIsometricPositions();
   const currentTile = slots.find((slot) => slot.index === currentPosition);
@@ -149,7 +152,7 @@ export default function Board({
       }, 3000); // hide after 3 seconds
       return () => clearTimeout(timeout);
     }
-  }, [openDiceModal]);
+  }, [newPosition, openDiceModal, setCurrentPosition]);
 
   return (
     <>
@@ -219,6 +222,12 @@ export default function Board({
             </div>
           );
         })}
+
+        {isLoading && (
+          <div className="top-1/2 left-1/2">
+            <Spinner />
+          </div>
+        )}
 
         {currentTile && (
           <img

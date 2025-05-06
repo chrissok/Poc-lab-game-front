@@ -1,4 +1,4 @@
-type PlayerData = {
+export type PlayerData = {
   created_at: number;
   last_updated: number;
   level: number;

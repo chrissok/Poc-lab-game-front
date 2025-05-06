@@ -36,7 +36,6 @@ function useRollDices() {
           tx.object(towerObjectId), // manager: &Manager
           tx.object(player.id), // player: &mut Player
           tx.pure.u64(amount), // amount: u64
-          tx.object(import.meta.env.VITE_TOWER_MANAGER_ADDRESS), // DEPRECATED
           tx.object(SUI_RANDOM_OBJECT_ID), // random: &Random
           tx.object(SUI_CLOCK_OBJECT_ID), // clock: &Clock
         ],
