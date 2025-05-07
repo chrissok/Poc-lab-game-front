@@ -1,8 +1,10 @@
 import tileLightImg from "./slot_light.png";
 import diceGif from "./dice-animation.gif";
 import tileDarkImg from "./slot_dark.png";
-import tileLightPortalImg from "./light_portal.png";
-import tileDarkPortalImg from "./dark_portal.png";
+import tileLightBluePortalImg from "./light_portal_blue.png";
+import tileDarkBluePortalImg from "./dark_portal_blue.png";
+import tileLightRedPortalImg from "./red_portal_light.png";
+import tileDarkRedPortalImg from "./red_portal_dark.png";
 import boardBearImg from "./board_bear.png";
 import blockImg from "./block.png";
 import castleImg from "./castle.png";
@@ -20,34 +22,99 @@ export const TILE_HEIGHT = 101;
 export const BOARD_OFFSET = 70;
 
 type Direction = "up" | "down" | "left" | "right";
-type TileType = "normal" | "portal";
+type TileType = "normal" | "blue_portal" | "red_portal";
 
 const path: {
   direction: Direction;
   count: number;
   type: TileType;
 }[] = [
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 4, type: "normal" },
-  { direction: "up", count: 3, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 3, type: "normal" },
-  { direction: "right", count: 2, type: "normal" },
-  { direction: "right", count: 1, type: "portal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 4, type: "normal" },
-  { direction: "up", count: 4, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
+  // Phase 1 (Right 5)
+  { direction: "right", count: 1, type: "blue_portal" }, // 1
+  { direction: "right", count: 2, type: "normal" }, // 2-3
+  { direction: "right", count: 1, type: "blue_portal" }, // 4
+  { direction: "right", count: 1, type: "normal" }, // 5
+
+  // Phase 2 (Up 5)
+  { direction: "up", count: 3, type: "normal" }, // 6-8
+  { direction: "up", count: 1, type: "blue_portal" }, // 9
+  { direction: "up", count: 1, type: "normal" }, // 10
+
+  // Phase 3 (Right 5)
+  { direction: "right", count: 5, type: "normal" }, // 11-15
+
+  // Phase 4 (Up 5)
+  { direction: "up", count: 1, type: "red_portal" }, // 16
+  { direction: "up", count: 4, type: "normal" }, // 17-20
+
+  // Phase 5 (Right 5)
+  { direction: "right", count: 1, type: "blue_portal" }, // 21
+  { direction: "right", count: 4, type: "normal" }, // 22-25
+
+  // Phase 6 (Up 5)
+  { direction: "up", count: 2, type: "normal" }, // 26-27
+  { direction: "up", count: 1, type: "blue_portal" }, // 28
+  { direction: "up", count: 2, type: "normal" }, // 29-30
+
+  // Phase 7 (Right 5)
+  { direction: "right", count: 5, type: "normal" }, // 31-35
+
+  // Phase 8 (Up 5)
+  { direction: "up", count: 1, type: "blue_portal" }, // 36
+  { direction: "up", count: 4, type: "normal" }, // 37-40
+
+  // Phase 9 (Right 5)
+  { direction: "right", count: 5, type: "normal" }, // 41-45
+
+  // Phase 10 (Up 5)
+  { direction: "up", count: 1, type: "normal" }, // 46
+  { direction: "up", count: 1, type: "red_portal" }, // 47
+  { direction: "up", count: 3, type: "normal" }, // 48-50
+
+  // Phase 11 (Right 5)
+  { direction: "right", count: 1, type: "blue_portal" }, // 51
+  { direction: "right", count: 4, type: "normal" }, // 52-55
+
+  // Phase 12 (Up 5)
+  { direction: "up", count: 1, type: "red_portal" }, // 56
+  { direction: "up", count: 4, type: "normal" }, // 57-60
+
+  // Phase 13 (Right 5)
+  { direction: "right", count: 1, type: "normal" }, // 61
+  { direction: "right", count: 1, type: "red_portal" }, // 62
+  { direction: "right", count: 1, type: "normal" }, // 63
+  { direction: "right", count: 1, type: "red_portal" }, // 64
+  { direction: "right", count: 1, type: "normal" }, // 65
+
+  // Phase 14 (Up 5)
+  { direction: "up", count: 5, type: "normal" }, // 66-70
+
+  // Phase 15 (Right 5)
+  { direction: "right", count: 1, type: "blue_portal" }, // 71
+  { direction: "right", count: 4, type: "normal" }, // 72-75
+
+  // Phase 16 (Up 5)
+  { direction: "up", count: 4, type: "normal" }, // 76-79
+  { direction: "up", count: 1, type: "blue_portal" }, // 80
+
+  // Phase 17 (Right 5)
+  { direction: "right", count: 5, type: "normal" }, // 81-85
+
+  // Phase 18 (Up 5)
+  { direction: "up", count: 1, type: "normal" }, // 86
+  { direction: "up", count: 1, type: "red_portal" }, // 87
+  { direction: "up", count: 3, type: "normal" }, // 88-90
+
+  // Phase 19 (Right 5)
+  { direction: "right", count: 2, type: "normal" }, // 91-92
+  { direction: "right", count: 1, type: "red_portal" }, // 93
+  { direction: "right", count: 1, type: "normal" }, // 94
+  { direction: "right", count: 1, type: "red_portal" }, // 95
+
+  // Phase 20 (Up 5)
+  { direction: "up", count: 2, type: "normal" }, // 96-97
+  { direction: "up", count: 1, type: "red_portal" }, // 98
+  { direction: "up", count: 2, type: "normal" }, // 99-100
 ];
 const directionOffset = (dir: Direction) => {
   const xOffset = TILE_WIDTH * 0.5;
@@ -161,15 +228,19 @@ export default function Board({
         className="relative bg-green-100 border border-black p-5 mx-auto h-fit rounded-2xl"
         style={{ width, height }}
       >
-        <img src={castleImg} className="absolute top-0 left-0 z-[125]" />
+        <img src={castleImg} className="absolute top-0 left-[10%] z-[116]" />
 
         {slots.map((slot, i) => {
           const isLight = i % 2 === 0;
           const tileSrc =
-            slot.type === "portal"
+            slot.type === "blue_portal"
               ? isLight
-                ? tileLightPortalImg
-                : tileDarkPortalImg
+                ? tileLightBluePortalImg
+                : tileDarkBluePortalImg
+              : slot.type === "red_portal"
+              ? isLight
+                ? tileLightRedPortalImg
+                : tileDarkRedPortalImg
               : isLight
               ? tileLightImg
               : tileDarkImg;
@@ -248,7 +319,7 @@ export default function Board({
         )}
         <div
           className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
-				rounded-xl fixed left-[71%] bottom-[22%]
+				rounded-xl fixed left-[69%] bottom-[22%]
 				z-[300] translate-x-[-50%] p-4 border-[2px] border-[#005FCC]"
           onClick={handleDiceClick}
         >

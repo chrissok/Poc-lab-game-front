@@ -28,12 +28,11 @@ function TowerLayout() {
   }, [playerBoard]);
 
   useEffect(() => {
-    if (!playerBoard) return;
-    const targetTile = tileRefs.current[playerBoard.position];
+    const targetTile = tileRefs.current[currentPosition];
     if (targetTile && boardContainerRef.current) {
       targetTile.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-  }, [playerBoard]);
+  }, [currentPosition]);
 
   return (
     <div className="flex mx-auto w-fit">
@@ -66,7 +65,7 @@ function TowerLayout() {
 
       <div
         ref={boardContainerRef}
-        className="h-[70vh] rounded-2xl border-[4px] border-white overflow-y-hidden overflow-x-hidden ml-3"
+        className="h-[70vh] rounded-2xl border-[4px] border-white overflow-y-scroll  overflow-x-hidden ml-3"
       >
         <Board
           setTileRef={(el, index) => (tileRefs.current[index] = el)}
