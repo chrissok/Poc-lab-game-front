@@ -319,7 +319,7 @@ export default function Board({
         )}
         <div
           className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
-				rounded-xl fixed left-[69%] bottom-[22%]
+				rounded-xl fixed left-[63%] bottom-[22%]
 				z-[300] translate-x-[-50%] p-4 border-[2px] border-[#005FCC]"
           onClick={handleDiceClick}
         >
