@@ -102,6 +102,7 @@ export default function Board({
   const currentTile = slots.find((slot) => slot.index === currentPosition);
   const [roll, setRoll] = useState(0);
   const [newPosition, setNewPosition] = useState(0);
+  const [pastPosition, setPastPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
   const { player, refetch } = useFetchPlayer();
   const [error, setError] = useState(false);
@@ -124,7 +125,7 @@ export default function Board({
     try {
       const rollEvent = await rollDices(player.resources.rolls);
       console.log(rollEvent, "rollEvent");
-
+      setPastPosition(currentPosition || 0);
       setRoll(Number(rollEvent?.parsedJson.roll));
       setOpenDiceModal(true);
       setGifKey((prevKey) => prevKey + 1);
@@ -247,7 +248,7 @@ export default function Board({
         )}
         <div
           className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
-				rounded-xl fixed left-[70%] bottom-[20%]
+				rounded-xl fixed left-[71%] bottom-[22%]
 				z-[300] translate-x-[-50%] p-4 border-[2px] border-[#005FCC]"
           onClick={handleDiceClick}
         >
@@ -279,6 +280,9 @@ export default function Board({
                 }}
               >
                 {roll}
+              </p>
+              <p className="font-funnel-bold text-lg">
+                You went from {pastPosition} and landed on {currentPosition}
               </p>
               {showConfetti && <ReactConfetti width={326} height={326} />}
             </div>

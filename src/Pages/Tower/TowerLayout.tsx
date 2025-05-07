@@ -37,7 +37,7 @@ function TowerLayout() {
 
   return (
     <div className="flex mx-auto w-fit">
-      <div className="flex flex-col w-[25vw] gap-y-3">
+      <div className="flex flex-col w-[400px] gap-y-3">
         <div className="flex flex-col gap-4 bg-white rounded-2xl h-[50vh] overflow-y-scroll">
           {isLoadingLeaderboard ? (
             <Spinner />
