@@ -8,7 +8,7 @@ import {
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useFetchPlayer from "./useFetchPlayer";
 
-interface PlayerMovedEvent {
+export interface PlayerMovedEvent {
   type: string;
   parsedJson: {
     landing_floor_type: number;
@@ -60,7 +60,7 @@ function useRollDices() {
       reportTransactionEffects(executeResult.rawEffects!.toString());
       refetch();
       if (executeResult.events && executeResult.events.length > 0) {
-        return executeResult.events[0] as PlayerMovedEvent;
+        return executeResult.events as PlayerMovedEvent[];
       }
       // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any
     } catch (err: any) {

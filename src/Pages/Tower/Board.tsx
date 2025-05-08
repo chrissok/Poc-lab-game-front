@@ -9,17 +9,25 @@ import boardBearImg from "./board_bear.png";
 import blockImg from "./block.png";
 import castleImg from "./castle.png";
 import diceImg from "./dice_small.png";
+import bluePortalIcon from "./portal_blue_icon.png";
+import redPortalIcon from "./red_portal_icon.png";
 import { Fonts } from "@/TwClassnames/Fonts";
 import { useEffect, useState } from "react";
 import Modal from "@/Components/Modal";
 import ReactConfetti from "react-confetti";
-import useRollDices from "@/Hooks/useRollDice";
+import useRollDices, { PlayerMovedEvent } from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import Spinner from "@/Components/Spinner";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
 export const BOARD_OFFSET = 70;
+
+enum LandingFloorTypes {
+  Normal = 0,
+  BluePortal = 1,
+  RedPortal = 2,
+}
 
 type Direction = "up" | "down" | "left" | "right";
 type TileType = "normal" | "blue_portal" | "red_portal";
@@ -169,6 +177,7 @@ export default function Board({
   const currentTile = slots.find((slot) => slot.index === currentPosition);
   const [roll, setRoll] = useState(0);
   const [newPosition, setNewPosition] = useState(0);
+  const [multipleRolls, setMultipleRolls] = useState<PlayerMovedEvent[]>([]);
   const [pastPosition, setPastPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
   const { player, refetch } = useFetchPlayer();
@@ -191,12 +200,16 @@ export default function Board({
     if (!player) return;
     try {
       const rollEvent = await rollDices(player.resources.rolls);
+      if (!rollEvent) return;
       console.log(rollEvent, "rollEvent");
       setPastPosition(currentPosition || 0);
-      setRoll(Number(rollEvent?.parsedJson.roll));
+      setRoll(Number(rollEvent[rollEvent.length - 1].parsedJson.roll));
       setOpenDiceModal(true);
       setGifKey((prevKey) => prevKey + 1);
-      setNewPosition(Number(rollEvent?.parsedJson.new_position));
+      setNewPosition(
+        Number(rollEvent[rollEvent.length - 1].parsedJson.new_position)
+      );
+      setMultipleRolls(rollEvent);
       refetch();
     } catch (error) {
       console.log(error, "error");
@@ -319,7 +332,7 @@ export default function Board({
         )}
         <div
           className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
-				rounded-xl fixed left-[63%] bottom-[22%]
+				rounded-xl fixed left-[66%] bottom-[22%]
 				z-[300] translate-x-[-50%] p-4 border-[2px] border-[#005FCC]"
           onClick={handleDiceClick}
         >
@@ -329,7 +342,7 @@ export default function Board({
       <Modal
         isOpen={openDiceModal}
         closeModal={handleCloseModal}
-        wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4"
+        wrapperStyle="w-[336px] h-[366px] bg-white rounded-xl p-4"
       >
         <div className="flex flex-col items-center justify-center h-full">
           {showGif && !error ? (
@@ -352,9 +365,84 @@ export default function Board({
               >
                 {roll}
               </p>
-              <p className="font-funnel-bold text-lg">
-                You went from {pastPosition} and landed on {currentPosition}
-              </p>
+              <div className="font-funnel-regular text-lg flex flex-col overflow-y-scroll h-[120px] w-[326px] gap-y-2">
+                {multipleRolls.map((roll, index) => (
+                  <div
+                    className={`flex items-center justify-between  
+											${
+                        roll.parsedJson.landing_floor_type ===
+                        LandingFloorTypes.RedPortal
+                          ? "border-[#FF3542]"
+                          : "border-[#0EAE2E]"
+                      }
+									 px-4 py-2 border-[1px] rounded-lg relative`}
+                  >
+                    {roll.parsedJson.landing_floor_type ===
+                    LandingFloorTypes.RedPortal ? (
+                      <span className="font-funnel-regular absolute bottom-[-8%] text-sm left-[33%] text-[#FF3542]">
+                        -
+                        {index === 0
+                          ? Math.abs(
+                              Number(roll.parsedJson.new_position) -
+                                pastPosition
+                            )
+                          : Math.abs(
+                              Number(
+                                multipleRolls[index - 1].parsedJson.new_position
+                              ) - Number(roll.parsedJson.new_position)
+                            )}{" "}
+                        moves down
+                      </span>
+                    ) : (
+                      <span className="font-funnel-regular absolute bottom-[-8%] text-sm left-[33%] text-[#0EAE2E]">
+                        +
+                        {index === 0
+                          ? Math.abs(
+                              Number(roll.parsedJson.new_position) -
+                                pastPosition
+                            )
+                          : Math.abs(
+                              Number(
+                                multipleRolls[index - 1].parsedJson.new_position
+                              ) - Number(roll.parsedJson.new_position)
+                            )}{" "}
+                        moves up
+                      </span>
+                    )}
+                    <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                      {index === 0
+                        ? pastPosition
+                        : multipleRolls[index - 1].parsedJson.new_position}
+                    </span>
+                    moving to
+                    <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                      {index === 0
+                        ? pastPosition + Number(roll.parsedJson.roll)
+                        : Number(
+                            multipleRolls[index - 1].parsedJson.new_position
+                          ) + Number(roll.parsedJson.roll)}
+                    </span>
+                    {roll.parsedJson.landing_floor_type ===
+                      LandingFloorTypes.BluePortal && (
+                      <div className="flex items-center gap-2">
+                        <img src={bluePortalIcon} />
+                        <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                          {roll.parsedJson.new_position}
+                        </span>
+                      </div>
+                    )}
+                    {roll.parsedJson.landing_floor_type ===
+                      LandingFloorTypes.RedPortal && (
+                      <div className="flex items-center gap-2">
+                        <img src={redPortalIcon} />
+                        <span className="text-2xl text-[#FF3542] font-funnel-bold">
+                          {roll.parsedJson.new_position}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
               {showConfetti && <ReactConfetti width={326} height={326} />}
             </div>
           )}

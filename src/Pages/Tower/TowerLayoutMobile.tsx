@@ -22,7 +22,7 @@ function TowerLayoutMobile() {
   const players: any[] = [1, 1, 1, 1, 1, 1, 22, 2, 2, 2, 2, 22, 2, 2];
 
   return (
-    <div className="flex mx-auto flex-col bg-gradient-to-b from-white to-[#BAC1CC]">
+    <div className="flex mx-auto flex-col bg-gradient-to-b from-white to-[#BAC1CC] w-fit">
       <div className="flex gap-3 m-2">
         <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
