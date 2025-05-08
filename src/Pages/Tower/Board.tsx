@@ -342,7 +342,7 @@ export default function Board({
       <Modal
         isOpen={openDiceModal}
         closeModal={handleCloseModal}
-        wrapperStyle="w-[336px] h-[366px] bg-white rounded-xl p-4"
+        wrapperStyle="w-[346px] h-[376px] bg-white rounded-xl p-4"
       >
         <div className="flex flex-col items-center justify-center h-full">
           {showGif && !error ? (

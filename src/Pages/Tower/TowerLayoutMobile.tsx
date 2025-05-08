@@ -49,6 +49,7 @@ function TowerLayoutMobile() {
 				overflow-y-hidden overflow-x-hidden m-2"
       >
         <BoardMobile
+          isLoading={false}
           setTileRef={(el, index) => (tileRefs.current[index] = el)}
           currentPosition={currentPosition}
           setCurrentPosition={setCurrentPosition}

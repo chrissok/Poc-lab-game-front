@@ -1,52 +1,128 @@
 import tileLightImg from "./slot_light.png";
 import diceGif from "./dice-animation.gif";
 import tileDarkImg from "./slot_dark.png";
-import tileLightPortalImg from "./light_portal_blue.png";
-import tileDarkPortalImg from "./dark_portal_blue.png";
+import tileLightBluePortalImg from "./light_portal_blue.png";
+import tileDarkBluePortalImg from "./dark_portal_blue.png";
+import tileLightRedPortalImg from "./red_portal_light.png";
+import tileDarkRedPortalImg from "./red_portal_dark.png";
 import boardBearImg from "./board_bear.png";
 import blockImg from "./block.png";
 import castleImg from "./castle.png";
 import diceImg from "./dice_small.png";
+import bluePortalIcon from "./portal_blue_icon.png";
+import redPortalIcon from "./red_portal_icon.png";
 import { Fonts } from "@/TwClassnames/Fonts";
 import { useEffect, useState } from "react";
 import Modal from "@/Components/Modal";
 import ReactConfetti from "react-confetti";
-import useRollDices from "@/Hooks/useRollDice";
+import useRollDices, { PlayerMovedEvent } from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import Spinner from "@/Components/Spinner";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
 export const BOARD_OFFSET = 70;
 
+enum LandingFloorTypes {
+  Normal = 0,
+  BluePortal = 1,
+  RedPortal = 2,
+}
+
 type Direction = "up" | "down" | "left" | "right";
-type TileType = "normal" | "portal";
+type TileType = "normal" | "blue_portal" | "red_portal";
 
 const path: {
   direction: Direction;
   count: number;
   type: TileType;
 }[] = [
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 4, type: "normal" },
-  { direction: "up", count: 3, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 3, type: "normal" },
-  { direction: "right", count: 2, type: "normal" },
-  { direction: "right", count: 1, type: "portal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 4, type: "normal" },
-  { direction: "up", count: 4, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
-  { direction: "right", count: 5, type: "normal" },
-  { direction: "up", count: 5, type: "normal" },
+  // Phase 1 (Right 5)
+  { direction: "right", count: 1, type: "blue_portal" }, // 1
+  { direction: "right", count: 2, type: "normal" }, // 2-3
+  { direction: "right", count: 1, type: "blue_portal" }, // 4
+  { direction: "right", count: 1, type: "normal" }, // 5
+
+  // Phase 2 (Up 5)
+  { direction: "up", count: 3, type: "normal" }, // 6-8
+  { direction: "up", count: 1, type: "blue_portal" }, // 9
+  { direction: "up", count: 1, type: "normal" }, // 10
+
+  // Phase 3 (Right 5)
+  { direction: "right", count: 5, type: "normal" }, // 11-15
+
+  // Phase 4 (Up 5)
+  { direction: "up", count: 1, type: "red_portal" }, // 16
+  { direction: "up", count: 4, type: "normal" }, // 17-20
+
+  // Phase 5 (Right 5)
+  { direction: "right", count: 1, type: "blue_portal" }, // 21
+  { direction: "right", count: 4, type: "normal" }, // 22-25
+
+  // Phase 6 (Up 5)
+  { direction: "up", count: 2, type: "normal" }, // 26-27
+  { direction: "up", count: 1, type: "blue_portal" }, // 28
+  { direction: "up", count: 2, type: "normal" }, // 29-30
+
+  // Phase 7 (Right 5)
+  { direction: "right", count: 5, type: "normal" }, // 31-35
+
+  // Phase 8 (Up 5)
+  { direction: "up", count: 1, type: "blue_portal" }, // 36
+  { direction: "up", count: 4, type: "normal" }, // 37-40
+
+  // Phase 9 (Right 5)
+  { direction: "right", count: 5, type: "normal" }, // 41-45
+
+  // Phase 10 (Up 5)
+  { direction: "up", count: 1, type: "normal" }, // 46
+  { direction: "up", count: 1, type: "red_portal" }, // 47
+  { direction: "up", count: 3, type: "normal" }, // 48-50
+
+  // Phase 11 (Right 5)
+  { direction: "right", count: 1, type: "blue_portal" }, // 51
+  { direction: "right", count: 4, type: "normal" }, // 52-55
+
+  // Phase 12 (Up 5)
+  { direction: "up", count: 1, type: "red_portal" }, // 56
+  { direction: "up", count: 4, type: "normal" }, // 57-60
+
+  // Phase 13 (Right 5)
+  { direction: "right", count: 1, type: "normal" }, // 61
+  { direction: "right", count: 1, type: "red_portal" }, // 62
+  { direction: "right", count: 1, type: "normal" }, // 63
+  { direction: "right", count: 1, type: "red_portal" }, // 64
+  { direction: "right", count: 1, type: "normal" }, // 65
+
+  // Phase 14 (Up 5)
+  { direction: "up", count: 5, type: "normal" }, // 66-70
+
+  // Phase 15 (Right 5)
+  { direction: "right", count: 1, type: "blue_portal" }, // 71
+  { direction: "right", count: 4, type: "normal" }, // 72-75
+
+  // Phase 16 (Up 5)
+  { direction: "up", count: 4, type: "normal" }, // 76-79
+  { direction: "up", count: 1, type: "blue_portal" }, // 80
+
+  // Phase 17 (Right 5)
+  { direction: "right", count: 5, type: "normal" }, // 81-85
+
+  // Phase 18 (Up 5)
+  { direction: "up", count: 1, type: "normal" }, // 86
+  { direction: "up", count: 1, type: "red_portal" }, // 87
+  { direction: "up", count: 3, type: "normal" }, // 88-90
+
+  // Phase 19 (Right 5)
+  { direction: "right", count: 2, type: "normal" }, // 91-92
+  { direction: "right", count: 1, type: "red_portal" }, // 93
+  { direction: "right", count: 1, type: "normal" }, // 94
+  { direction: "right", count: 1, type: "red_portal" }, // 95
+
+  // Phase 20 (Up 5)
+  { direction: "up", count: 2, type: "normal" }, // 96-97
+  { direction: "up", count: 1, type: "red_portal" }, // 98
+  { direction: "up", count: 2, type: "normal" }, // 99-100
 ];
 const directionOffset = (dir: Direction) => {
   const xOffset = TILE_WIDTH * 0.5;
@@ -86,19 +162,23 @@ const getIsometricPositions = () => {
   return positions;
 };
 
-export default function BoardMobile({
+export default function Board({
   setTileRef,
   currentPosition,
   setCurrentPosition,
+  isLoading,
 }: {
   setTileRef: (el: HTMLDivElement | null, index: number) => void;
-  currentPosition: number;
+  currentPosition: number | undefined;
   setCurrentPosition: (position: number) => void;
+  isLoading: boolean;
 }) {
   const slots = getIsometricPositions();
   const currentTile = slots.find((slot) => slot.index === currentPosition);
   const [roll, setRoll] = useState(0);
   const [newPosition, setNewPosition] = useState(0);
+  const [multipleRolls, setMultipleRolls] = useState<PlayerMovedEvent[]>([]);
+  const [pastPosition, setPastPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
   const { player, refetch } = useFetchPlayer();
   const [error, setError] = useState(false);
@@ -110,11 +190,6 @@ export default function BoardMobile({
   const height = Math.max(...slots.map((s) => s.y)) - minY + TILE_HEIGHT + 350;
 
   const [openDiceModal, setOpenDiceModal] = useState(false);
-  const [openSuccessModal, setOpenSuccessModal] = useState({
-    open: false,
-    currentPosition,
-    newPosition,
-  });
   const [showGif, setShowGif] = useState(false);
   const [gifKey, setGifKey] = useState(0);
 
@@ -125,12 +200,16 @@ export default function BoardMobile({
     if (!player) return;
     try {
       const rollEvent = await rollDices(player.resources.rolls);
+      if (!rollEvent) return;
       console.log(rollEvent, "rollEvent");
-
-      setRoll(Number(rollEvent?.parsedJson.roll));
+      setPastPosition(currentPosition || 0);
+      setRoll(Number(rollEvent[rollEvent.length - 1].parsedJson.roll));
       setOpenDiceModal(true);
       setGifKey((prevKey) => prevKey + 1);
-      setNewPosition(Number(rollEvent?.parsedJson.new_position));
+      setNewPosition(
+        Number(rollEvent[rollEvent.length - 1].parsedJson.new_position)
+      );
+      setMultipleRolls(rollEvent);
       refetch();
     } catch (error) {
       console.log(error, "error");
@@ -150,13 +229,11 @@ export default function BoardMobile({
       setShowConfetti(false);
       const timeout = setTimeout(() => {
         setShowGif(false);
-        setOpenSuccessModal({ open: true, currentPosition, newPosition });
         setCurrentPosition(newPosition);
       }, 3000); // hide after 3 seconds
       return () => clearTimeout(timeout);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openDiceModal]);
+  }, [newPosition, openDiceModal, setCurrentPosition]);
 
   return (
     <>
@@ -164,15 +241,19 @@ export default function BoardMobile({
         className="relative bg-green-100 border border-black p-5 mx-auto h-fit rounded-2xl"
         style={{ width, height }}
       >
-        <img src={castleImg} className="absolute top-0 left-0 z-[125]" />
+        <img src={castleImg} className="absolute top-0 left-0 z-[116]" />
 
         {slots.map((slot, i) => {
           const isLight = i % 2 === 0;
           const tileSrc =
-            slot.type === "portal"
+            slot.type === "blue_portal"
               ? isLight
-                ? tileLightPortalImg
-                : tileDarkPortalImg
+                ? tileLightBluePortalImg
+                : tileDarkBluePortalImg
+              : slot.type === "red_portal"
+              ? isLight
+                ? tileLightRedPortalImg
+                : tileDarkRedPortalImg
               : isLight
               ? tileLightImg
               : tileDarkImg;
@@ -227,6 +308,12 @@ export default function BoardMobile({
           );
         })}
 
+        {isLoading && (
+          <div className="top-1/2 left-1/2">
+            <Spinner />
+          </div>
+        )}
+
         {currentTile && (
           <img
             src={boardBearImg}
@@ -245,7 +332,7 @@ export default function BoardMobile({
         )}
         <div
           className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
-				rounded-xl fixed left-[81%] bottom-[31%]
+					rounded-xl fixed left-[81%] bottom-[31%]
 				z-[300] translate-x-[-50%] p-4 border-[2px] border-[#005FCC]"
           onClick={handleDiceClick}
         >
@@ -278,6 +365,84 @@ export default function BoardMobile({
               >
                 {roll}
               </p>
+              <div className="font-funnel-regular text-lg flex flex-col overflow-y-scroll h-[120px] w-[326px] gap-y-2">
+                {multipleRolls.map((roll, index) => (
+                  <div
+                    className={`flex items-center justify-between  
+											${
+                        roll.parsedJson.landing_floor_type ===
+                        LandingFloorTypes.RedPortal
+                          ? "border-[#FF3542]"
+                          : "border-[#0EAE2E]"
+                      }
+									 px-4 py-2 border-[1px] rounded-lg relative`}
+                  >
+                    {roll.parsedJson.landing_floor_type ===
+                    LandingFloorTypes.RedPortal ? (
+                      <span className="font-funnel-regular absolute bottom-[-8%] text-sm left-[33%] text-[#FF3542]">
+                        -
+                        {index === 0
+                          ? Math.abs(
+                              Number(roll.parsedJson.new_position) -
+                                pastPosition
+                            )
+                          : Math.abs(
+                              Number(
+                                multipleRolls[index - 1].parsedJson.new_position
+                              ) - Number(roll.parsedJson.new_position)
+                            )}{" "}
+                        moves down
+                      </span>
+                    ) : (
+                      <span className="font-funnel-regular absolute bottom-[-8%] text-sm left-[33%] text-[#0EAE2E]">
+                        +
+                        {index === 0
+                          ? Math.abs(
+                              Number(roll.parsedJson.new_position) -
+                                pastPosition
+                            )
+                          : Math.abs(
+                              Number(
+                                multipleRolls[index - 1].parsedJson.new_position
+                              ) - Number(roll.parsedJson.new_position)
+                            )}{" "}
+                        moves up
+                      </span>
+                    )}
+                    <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                      {index === 0
+                        ? pastPosition
+                        : multipleRolls[index - 1].parsedJson.new_position}
+                    </span>
+                    moving to
+                    <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                      {index === 0
+                        ? pastPosition + Number(roll.parsedJson.roll)
+                        : Number(
+                            multipleRolls[index - 1].parsedJson.new_position
+                          ) + Number(roll.parsedJson.roll)}
+                    </span>
+                    {roll.parsedJson.landing_floor_type ===
+                      LandingFloorTypes.BluePortal && (
+                      <div className="flex items-center gap-2">
+                        <img src={bluePortalIcon} />
+                        <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                          {roll.parsedJson.new_position}
+                        </span>
+                      </div>
+                    )}
+                    {roll.parsedJson.landing_floor_type ===
+                      LandingFloorTypes.RedPortal && (
+                      <div className="flex items-center gap-2">
+                        <img src={redPortalIcon} />
+                        <span className="text-2xl text-[#FF3542] font-funnel-bold">
+                          {roll.parsedJson.new_position}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
               {showConfetti && <ReactConfetti width={326} height={326} />}
             </div>
           )}
@@ -289,18 +454,6 @@ export default function BoardMobile({
         wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4"
       >
         Error
-      </Modal>
-      <Modal
-        isOpen={openSuccessModal.open}
-        closeModal={() =>
-          setOpenSuccessModal({ ...openSuccessModal, open: false })
-        }
-        wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4 flex-col flex justify-center items-center"
-      >
-        <h1 className="font-funnel-medium text-lg">
-          You went from {openSuccessModal.currentPosition} to{" "}
-          {openSuccessModal.newPosition}!
-        </h1>
       </Modal>
     </>
   );
