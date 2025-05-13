@@ -22,12 +22,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <SuiClientProvider networks={networkConfig} defaultNetwork="testnet">
-        <WalletProvider
-          stashedWallet={{
-            name: "Your dApp name",
-            network: "testnet",
-          }}
-        >
+        <WalletProvider slushWallet={{ name: "Rise of Pip" }}>
           <App />
         </WalletProvider>
       </SuiClientProvider>
