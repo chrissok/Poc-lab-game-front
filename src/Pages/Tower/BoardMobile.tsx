@@ -330,14 +330,6 @@ export default function Board({
             }}
           />
         )}
-        <div
-          className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
-					rounded-xl fixed left-[81%] bottom-[31%]
-				z-[300] translate-x-[-50%] p-4 border-[2px] border-[#005FCC]"
-          onClick={handleDiceClick}
-        >
-          <img src={diceImg} className="w-10 h-10" />
-        </div>
       </div>
       <Modal
         isOpen={openDiceModal}
@@ -455,6 +447,26 @@ export default function Board({
       >
         Error
       </Modal>
+      <div
+        className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
+				rounded-xl absolute left-[50px] top-[130px]
+				z-[300] translate-x-[-50%] p-2 border-[2px] border-[#005FCC]"
+        onClick={handleDiceClick}
+      >
+        <img src={diceImg} className="w-5 h-5" />
+      </div>
+      {player?.resources.rolls && player.resources.rolls > 1 && (
+        <p
+          className="font-super-comic text-red-600"
+          style={{
+            textShadow: "0px 4px 0px #000",
+            WebkitTextStrokeWidth: "0.2px",
+            WebkitTextStrokeColor: "#FFF",
+          }}
+        >
+          {player?.resources.rolls}
+        </p>
+      )}
     </>
   );
 }

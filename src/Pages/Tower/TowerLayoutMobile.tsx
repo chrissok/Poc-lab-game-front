@@ -2,14 +2,30 @@ import { useEffect, useRef, useState } from "react";
 import { Fonts } from "@/TwClassnames/Fonts";
 import usePlayer from "@/Hooks/usePlayer";
 import BoardMobile from "./BoardMobile";
+import { usePlayerBoard } from "@/Hooks/usePlayerBoard";
+import { usePlayerLeaderboard } from "@/Hooks/usePlayersLeaderboard";
+import Spinner from "@/Components/Spinner";
+import { truncateAddress } from "@/Utils/format";
 
 function TowerLayoutMobile() {
-  const [currentPosition, setCurrentPosition] = useState(5);
   const { player } = usePlayer();
 
-  const boardContainerRef = useRef<HTMLDivElement>(null);
+  const { data: playerBoard, isLoading } = usePlayerBoard(player.id);
+  const { data: playersLeaderBoard, isLoading: isLoadingLeaderboard } =
+    usePlayerLeaderboard();
 
+  const boardContainerRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  const [currentPosition, setCurrentPosition] = useState<number>(1);
+
+  useEffect(() => {
+    const loadPlayerBoard = async () => {
+      if (!playerBoard) return;
+      setCurrentPosition(playerBoard.position);
+    };
+    loadPlayerBoard();
+  }, [playerBoard]);
 
   useEffect(() => {
     const targetTile = tileRefs.current[currentPosition];
@@ -18,11 +34,8 @@ function TowerLayoutMobile() {
     }
   }, [currentPosition]);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const players: any[] = [1, 1, 1, 1, 1, 1, 22, 2, 2, 2, 2, 22, 2, 2];
-
   return (
-    <div className="flex mx-auto flex-col bg-gradient-to-b from-white to-[#BAC1CC] w-fit">
+    <div className="flex mx-auto flex-col bg-gradient-to-b from-white to-[#BAC1CC]">
       <div className="flex gap-3 m-2">
         <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
@@ -49,7 +62,7 @@ function TowerLayoutMobile() {
 				overflow-y-hidden overflow-x-hidden m-2"
       >
         <BoardMobile
-          isLoading={false}
+          isLoading={isLoading}
           setTileRef={(el, index) => (tileRefs.current[index] = el)}
           currentPosition={currentPosition}
           setCurrentPosition={setCurrentPosition}
@@ -67,20 +80,28 @@ function TowerLayoutMobile() {
         </div>
 
         <div className="flex flex-col gap-4 bg-white rounded-2xl h-[50vh] overflow-y-scroll">
-          {players.map((_, i) => (
-            <div
-              key={i}
-              className="p-4 flex bg-white justify-between items-center"
-            >
-              <div className="flex items-center gap-2">
-                <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
-                <p className="font-super-comic text-base">Chris</p>
+          {isLoadingLeaderboard ? (
+            <Spinner />
+          ) : (
+            playersLeaderBoard?.map((player, i) => (
+              <div
+                key={i}
+                className="p-4 flex bg-white justify-between items-center"
+              >
+                <div className="flex items-center gap-2">
+                  <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
+                  <p className="font-super-comic text-base">
+                    {truncateAddress(player.player_address)}
+                  </p>
+                </div>
+                <p
+                  className={`${Fonts.pip.super_cartoon.h4} text-pip-blue-dark`}
+                >
+                  {player.position}
+                </p>
               </div>
-              <p className={`${Fonts.pip.super_cartoon.h4} text-pip-blue-dark`}>
-                {currentPosition}
-              </p>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
     </div>

@@ -2,14 +2,14 @@ import QuestSlot from "./QuestSlot";
 
 function QuestSlotsMobile() {
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex items-center justify-center gap-2">
+    <div className="flex flex-col items-center mx-2">
+      <div className="flex items-center justify-center gap-1">
         <LeftCircles />
         <h1
           className="font-super-comic text-sn"
           style={{
             textShadow: "0px 1px 0px #000",
-            WebkitTextStrokeWidth: "0.1px",
+            WebkitTextStrokeWidth: "0.5px",
             WebkitTextStrokeColor: "#FFF",
           }}
         >
@@ -17,7 +17,7 @@ function QuestSlotsMobile() {
         </h1>
         <RightCircles />
       </div>
-      <div className="flex justify-between gap-3 mt-2">
+      <div className="flex justify-between gap-1 mt-2 mx-2">
         <QuestSlot slot={1} />
         <QuestSlot slot={2} />
         <QuestSlot slot={3} />

@@ -23,73 +23,76 @@ function PlayerMobile() {
   if (!player) return false;
 
   return (
-    <div className="relative flex flex-col h-[89vh]">
-      <img
-        src={background}
-        alt="Background"
-        className="absolute top-0 left-0 object-cover h-full -z-10"
-      />
-      <div className="flex items-center justify-between relative p-2">
-        <div className="flex items-center">
-          <img src={batteryIcon} className="w-[22px] h-[41px]" />
-          <h3
-            className={`font-super-comic text-xl`}
-            style={{
-              textShadow: "0px 1px 0px #000",
-              WebkitTextStrokeWidth: "2px",
-              WebkitTextStrokeColor: "#FFF",
-            }}
-          >
-            X{player.resources.energy}
-          </h3>
-        </div>
-        <div className="flex items-center">
-          <img src={diceIcon} className="w-[41px] h-[41px]" />
-          <h3
-            className={`font-super-comic text-xl`}
-            style={{
-              textShadow: "0px 1px 0px #000",
-              WebkitTextStrokeWidth: "2px",
-              WebkitTextStrokeColor: "#FFF",
-            }}
-          >
-            X{player.resources.energy}
-          </h3>
-        </div>
-        <div className="flex items-center">
-          <img src={focusIcon} className="w-[29px] h-[41px]" />
-          <h3
-            className={`font-super-comic text-xl`}
-            style={{
-              textShadow: "0px 1px 0px #000",
-              WebkitTextStrokeWidth: "2px",
-              WebkitTextStrokeColor: "#FFF",
-            }}
-          >
-            X{player.resources.energy}
-          </h3>
-        </div>
-      </div>
-      <div className="flex flex-1 justify-between p-2">
-        <div className="flex justify-between flex-col">
-          <div className="flex flex-col gap-y-3">
-            {Object.entries(player.stats).map(([key, value]) => (
-              <StatBox stat={key} value={value.toString()} key={key} />
-            ))}
+    <>
+      <div className="relative flex flex-col h-[560px]">
+        <img
+          src={background}
+          alt="Background"
+          className="absolute top-0 left-0 object-cover h-full -z-10"
+        />
+        <img
+          width={188}
+          height={260}
+          src={avatar}
+          className="absolute bottom-0 left-1/3"
+        />
+        <div className="flex items-center justify-between relative p-2">
+          <div className="flex items-center">
+            <img src={batteryIcon} className="w-[22px] h-[41px]" />
+            <h3
+              className={`font-super-comic text-xl`}
+              style={{
+                textShadow: "0px 1px 0px #000",
+                WebkitTextStrokeWidth: "2px",
+                WebkitTextStrokeColor: "#FFF",
+              }}
+            >
+              X{player.resources.energy}
+            </h3>
+          </div>
+          <div className="flex items-center">
+            <img src={diceIcon} className="w-[41px] h-[41px]" />
+            <h3
+              className={`font-super-comic text-xl`}
+              style={{
+                textShadow: "0px 1px 0px #000",
+                WebkitTextStrokeWidth: "2px",
+                WebkitTextStrokeColor: "#FFF",
+              }}
+            >
+              X{player.resources.rolls}
+            </h3>
+          </div>
+          <div className="flex items-center">
+            <img src={focusIcon} className="w-[29px] h-[41px]" />
+            <h3
+              className={`font-super-comic text-xl`}
+              style={{
+                textShadow: "0px 1px 0px #000",
+                WebkitTextStrokeWidth: "2px",
+                WebkitTextStrokeColor: "#FFF",
+              }}
+            >
+              X{player.resources.focus}
+            </h3>
           </div>
         </div>
-        <ClaimDailyRewardContainer />
+        <div className="flex flex-1 justify-between p-2">
+          <div className="flex justify-between flex-col">
+            <div className="flex flex-col gap-y-3">
+              {Object.entries(player.stats).map(([key, value]) => (
+                <StatBox stat={key} value={value.toString()} key={key} />
+              ))}
+            </div>
+          </div>
+          <ClaimDailyRewardContainer />
+        </div>
       </div>
-      <img
-        width={188}
-        height={260}
-        src={avatar}
-        className="absolute top-[47%] left-1/3"
-      />
+
       <div className="bg-[linear-gradient(172deg,_#B3D4FB_6.32%,_#F5FAFF_94.18%)] p-2">
         <QuestSlotsMobile />
       </div>
-    </div>
+    </>
   );
 }
 
