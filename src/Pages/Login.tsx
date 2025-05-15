@@ -1,15 +1,20 @@
 import { ConnectButton } from "@mysten/dapp-kit";
 import "@mysten/dapp-kit/dist/index.css";
+import logo from "./big-logo.png";
 
 const Login: React.FC = () => {
   return (
-    <div style={{
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      height: "100vh"
-    }}>
-      <ConnectButton />
+    <div className="flex justify-center items-center h-screen flex-col gap-y-4">
+      <img className="" width={640} height={690} src={logo} />
+      <ConnectButton
+        style={{
+          backgroundColor: "#FFE432",
+          fontFamily: "FunnelDisplay-Regular",
+          border: "2px solid #632B02",
+          color: "#632B02",
+          fontWeight: 700,
+        }}
+      />
     </div>
   );
 };

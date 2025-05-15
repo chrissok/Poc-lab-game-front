@@ -54,8 +54,11 @@ function useClaimDailyReward() {
 
       // Report transaction effects to the wallet and refresh any local state if needed.
       reportTransactionEffects(executeResult.rawEffects!.toString());
-    } catch (err) {
-      console.error("Error during claimReceipt transaction:", err);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      console.log(err);
+
+      throw new Error(err);
     }
   };
 
