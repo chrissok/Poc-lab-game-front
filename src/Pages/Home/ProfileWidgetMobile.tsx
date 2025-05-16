@@ -7,6 +7,7 @@ import { Events } from "@/TwClassnames/Events";
 import { tw } from "@/Utils/tailwindIntel";
 import { useLocation, useNavigate } from "react-router-dom";
 import LevelUpLayoutMobile from "./LevelUp/LevelUpLayoutMobile";
+import { truncateAddress } from "@/Utils/format";
 
 function ProfileWidgetMobile() {
   const { player } = usePlayer();
@@ -39,7 +40,7 @@ function ProfileWidgetMobile() {
             <div
               className={`${Fonts.Text.Paragraph.Bold} text-pip-white h-[21px]`}
             >
-              Chris
+              {truncateAddress(player.id)}
             </div>
             {levels >= 1 && (
               <div

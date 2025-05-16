@@ -7,6 +7,7 @@ import { Events } from "@/TwClassnames/Events";
 import { tw } from "@/Utils/tailwindIntel";
 import LevelUpLayout from "../Home/LevelUp/LevelUpLayout";
 import { useLocation, useNavigate } from "react-router-dom";
+import { truncateAddress } from "@/Utils/format";
 
 function ProfileWidget() {
   const { player } = usePlayer();
@@ -39,7 +40,7 @@ function ProfileWidget() {
             <div
               className={`${Fonts.Text.Paragraph.Bold} text-pip-white h-[21px]`}
             >
-              Chris
+              {truncateAddress(player.id)}
             </div>
             {levels >= 1 && (
               <div

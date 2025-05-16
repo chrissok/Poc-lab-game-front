@@ -72,7 +72,7 @@ function TowerLayoutMobile() {
         <div className="p-4 flex bg-white rounded-2xl justify-between items-center">
           <div className="flex items-center gap-2">
             <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
-            <p className="font-super-comic text-base">Chris</p>
+            <p className="font-super-comic text-base">You</p>
           </div>
           <p className={`${Fonts.pip.super_cartoon.h4} text-pip-blue-dark`}>
             {currentPosition}

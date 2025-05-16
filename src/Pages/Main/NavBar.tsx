@@ -2,48 +2,67 @@ import { Route } from "@/Constants/NavBar";
 import { Fonts } from "@/TwClassnames/Fonts";
 import { Link } from "react-router-dom";
 import logo from "./pip-logo.png";
+import settings from "./settings.svg";
 import ProfileWidget from "./ProfileWidget";
+import { useState } from "react";
+import Modal from "@/Components/Modal";
 
 function NavBar({ routes }: { routes: Route[] }) {
-  return (
-    <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-10 justify-between">
-      {/* Left: Logo and profile */}
-      <div className="flex gap-6 items-center w-fit">
-        <div className="mb-[-40px]">
-          <img
-            src={logo}
-            width={80}
-            height={80}
-            className="object-scale-down w-[94px] h-[101px] min-w-[94px]"
-          />
-        </div>
-        <ProfileWidget />
-      </div>
+  const [openProfile, setOpenProfile] = useState(false);
 
-      {/* Center: Routes nav - absolutely centered */}
-      <div className="flex justify-center px-5 gap-8">
-        {routes.map((route, index) => (
-          <Link to={route.route} className="text-center" key={index}>
-            {route.label === "Weekly Challenge" ? (
-              <WeeklyChallengeButton />
-            ) : (
-              <div className="flex flex-col items-center group">
-                <div
-                  className={`flex items-center justify-center gap-1 ${Fonts.Headings.Title.Bold} group-hover:text-blue-600 group`}
-                >
+  return (
+    <>
+      <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-10 justify-between">
+        {/* Left: Logo and profile */}
+        <div className="flex gap-6 items-center w-fit">
+          <div className="mb-[-40px]">
+            <img
+              src={logo}
+              width={80}
+              height={80}
+              className="object-scale-down w-[94px] h-[101px] min-w-[94px]"
+            />
+          </div>
+          <ProfileWidget />
+        </div>
+
+        {/* Center: Routes nav - absolutely centered */}
+        <div className="flex justify-center px-5 gap-8">
+          {routes.map((route, index) => (
+            <Link to={route.route} className="text-center" key={index}>
+              {route.label === "Weekly Challenge" ? (
+                <WeeklyChallengeButton />
+              ) : (
+                <div className="flex flex-col items-center group">
                   <div
-                    className={`whitespace-nowrap mt-6 ${Fonts.pip.super_cartoon.h4}`}
+                    className={`flex items-center justify-center gap-1 ${Fonts.Headings.Title.Bold} group-hover:text-blue-600 group`}
                   >
-                    {route.label}
+                    <div
+                      className={`whitespace-nowrap mt-6 ${Fonts.pip.super_cartoon.h4}`}
+                    >
+                      {route.label}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </Link>
-        ))}
+              )}
+            </Link>
+          ))}
+        </div>
+        <div className="w-[20%] flex justify-end">
+          <img
+            src={settings}
+            className="hover:cursor-pointer"
+            onClick={() => setOpenProfile(true)}
+          />
+        </div>
       </div>
-      <div className="w-[20%]"></div>
-    </div>
+
+      <Modal
+        isOpen={openProfile}
+        closeModal={() => setOpenProfile(false)}
+        wrapperStyle="w-[480px] h-[526px] bg-white rounded-xl p-4"
+      ></Modal>
+    </>
   );
 }
 export default NavBar;

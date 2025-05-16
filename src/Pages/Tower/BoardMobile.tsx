@@ -350,7 +350,7 @@ export default function Board({
             />
           ) : (
             <div className="flex flex-col items-center justify-center">
-              <p className="font-funnel-bold text-lg">You rolled</p>
+              <p className="font-funnel-bold text-lg mt-5">You rolled</p>
               <p
                 className="font-super-comic text-pip-blue-dark text-[140px]"
                 style={{
@@ -361,7 +361,7 @@ export default function Board({
               >
                 {roll}
               </p>
-              <div className="font-funnel-regular text-lg flex flex-col overflow-y-scroll h-[120px] w-[326px] gap-y-2">
+              <div className="font-funnel-regular text-lg flex flex-col overflow-y-scroll h-[120px] w-[315px] gap-y-2">
                 {multipleRolls.map((roll, index) => (
                   <div
                     className={`flex items-center justify-between  
