@@ -3,14 +3,14 @@ import { routes } from "@/Constants/NavBar";
 import NavBar from "./NavBar";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { PlayerProvider } from "@/Contexts/PlayerContext";
-import RegisterPlayer from "../Home/Register";
+import Onboarding from "../Onboarding";
 
 const MainLayout: React.FC = () => {
   const { player } = useFetchPlayer();
   return (
-    <div className="flex flex-col">
-      <div className="flex-grow rounded-lg mt-6 w-max-[1980px]">
-        {player && (
+    <>
+      {player && (
+        <div className="flex-grow rounded-lg mt-6 w-max-[1980px]">
           <PlayerProvider>
             <Router>
               <div className="h-[80px]">
@@ -24,10 +24,10 @@ const MainLayout: React.FC = () => {
               {/* Bottom Navbar */}
             </Router>
           </PlayerProvider>
-        )}
-        {!player && <RegisterPlayer />}
-      </div>
-    </div>
+        </div>
+      )}
+      {!player && <Onboarding />}
+    </>
   );
 };
 

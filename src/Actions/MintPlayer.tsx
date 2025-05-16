@@ -19,9 +19,8 @@ export const mintPlayer = async (
     }
 
     return response.json();
-  } catch (error: unknown) {
-    const message =
-      error instanceof Error ? error.message : "Failed to mint player";
-    throw new Error(message);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } catch (error: any) {
+    throw new Error(error.message);
   }
 };

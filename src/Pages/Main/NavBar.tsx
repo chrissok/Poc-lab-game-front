@@ -6,6 +6,7 @@ import settings from "./settings.svg";
 import ProfileWidget from "./ProfileWidget";
 import { useState } from "react";
 import Modal from "@/Components/Modal";
+import Settings from "./Settings";
 
 function NavBar({ routes }: { routes: Route[] }) {
   const [openProfile, setOpenProfile] = useState(false);
@@ -60,8 +61,10 @@ function NavBar({ routes }: { routes: Route[] }) {
       <Modal
         isOpen={openProfile}
         closeModal={() => setOpenProfile(false)}
-        wrapperStyle="w-[480px] h-[526px] bg-white rounded-xl p-4"
-      ></Modal>
+        wrapperStyle="w-[480px] h-[626px] bg-white rounded-xl"
+      >
+        <Settings />
+      </Modal>
     </>
   );
 }
