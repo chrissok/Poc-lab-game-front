@@ -6,7 +6,7 @@ function QuestSlotsMobile() {
       <div className="flex items-center justify-center gap-1">
         <LeftCircles />
         <h1
-          className="font-super-comic text-sn"
+          className="font-super-comic text-sm"
           style={{
             textShadow: "0px 1px 0px #000",
             WebkitTextStrokeWidth: "0.5px",
