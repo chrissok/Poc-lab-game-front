@@ -62,9 +62,9 @@ function useRollDices() {
       if (executeResult.events && executeResult.events.length > 0) {
         return executeResult.events as PlayerMovedEvent[];
       }
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
-      throw new Error("Error during rollDice transaction");
+      throw new Error(err.message);
     }
   };
 

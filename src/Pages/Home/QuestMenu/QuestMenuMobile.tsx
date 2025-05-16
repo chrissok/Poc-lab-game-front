@@ -71,11 +71,11 @@ function QuestMenuMobile({ slot }: { slot: number }) {
           <h1 className={`${Fonts.pip.super_cartoon.h2} text-center p-5`}>
             Quests
           </h1>
-          <div className="my-3 overflow-y-scroll h-[300px]">
-            <div className="bg-pip-gray-100 py-2 px-6">
-              <h2 className={`${Fonts.pip.h3.bold}`}>Available</h2>
-            </div>
-            <div className="grid grid-cols-2 ssm:grid-cols-3 sm-md:grid-cols-4 gap-2 mt-2 p-5">
+          <div className="bg-pip-gray-100 py-2 px-6">
+            <h2 className={`${Fonts.pip.h3.bold}`}>Available</h2>
+          </div>
+          <div className="overflow-y-scroll h-[270px]">
+            <div className="grid grid-cols-2 ssm:grid-cols-3 sm-md:grid-cols-4 gap-2 p-5">
               {availableQuests.map((quest) => (
                 <QuestItemMobile
                   questId={quest.quest_id}
@@ -90,9 +90,11 @@ function QuestMenuMobile({ slot }: { slot: number }) {
               ))}
             </div>
           </div>
-          <div className="mt-5 p-5 overflow-y-scroll h-[300px]">
-            <h2 className={Fonts.Headings.Title.Bold}>Unavailable</h2>
-            <div className="grid grid-cols-2 ssm:grid-cols-3 sm-md:grid-cols-4 gap-2 mt-2">
+          <div className="bg-pip-gray-100 py-2 px-6">
+            <h2 className={`${Fonts.pip.h3.bold}`}>Unavailable</h2>
+          </div>
+          <div className="p-5 overflow-y-scroll h-[300px]">
+            <div className="grid grid-cols-2 ssm:grid-cols-3 sm-md:grid-cols-4 gap-2">
               {unavailableQuests.map((quest) => (
                 <QuestItemMobile
                   questId={quest.quest_id}

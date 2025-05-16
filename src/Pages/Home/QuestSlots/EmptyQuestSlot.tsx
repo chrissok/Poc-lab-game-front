@@ -82,7 +82,7 @@ function MobileSlot({
   return (
     <>
       <div
-        className="w-[123px] h-[104px]
+        className="w-[123px] h-[124px]
 			border-[4px] border-pip-white bg-pip-dark-400 p-4
 			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2"
       >

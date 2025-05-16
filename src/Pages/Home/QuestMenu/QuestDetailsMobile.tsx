@@ -43,13 +43,13 @@ function QuestDetailsMobile({
   };
 
   return (
-    <div className="pt-4 px-4">
+    <div className="pt-4 px-4 h-screen overflow-y-scroll">
       <div className="flex justify-between w-[300px]">
         <div className="" onClick={onClose}>
           <GoBackButton />
         </div>
         {quest && (
-          <div className="justify-center w-full flex">
+          <div className="justify-center w-full flex mt-5">
             <h1 className={`${Fonts.pip.super_cartoon.h2} text-center`}>
               {quest.name}
             </h1>

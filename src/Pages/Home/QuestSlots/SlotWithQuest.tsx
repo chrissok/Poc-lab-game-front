@@ -11,6 +11,7 @@ import chestIcon from "./chest.png";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import useWindowWidth from "@/Hooks/useWindowWidth";
 import QuestMenuMobile from "../QuestMenu/QuestMenuMobile";
+import AnimationModalMobile from "./AnimationModalMobile";
 
 const SlotWithQuest = ({
   slot,
@@ -226,7 +227,7 @@ const MobileSlot = ({
   return (
     <>
       <div
-        className="w-[123px] h-[104px] border-[4px] border-pip-gray-200 bg-pip-white p-1
+        className="w-[123px] h-[124px] border-[4px] border-pip-gray-200 bg-pip-white p-1
         backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
       >
         <p
@@ -311,9 +312,9 @@ const MobileSlot = ({
       <Modal
         isOpen={openAnimationModal}
         closeModal={() => setOpenAnimationModal(false)}
-        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[350px] h-[600px]`}
       >
-        {openAnimationModal && <AnimationModal questItem={questItem} />}
+        {openAnimationModal && <AnimationModalMobile questItem={questItem} />}
       </Modal>
     </>
   );

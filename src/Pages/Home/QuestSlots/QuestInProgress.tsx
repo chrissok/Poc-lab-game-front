@@ -109,7 +109,7 @@ function MobileProgressSlot({
   remainingTime: number;
 }) {
   return (
-    <div className="w-[123px] h-[104px] border-[4px] border-pip-gray-200 bg-pip-white p-4 backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center">
+    <div className="w-[123px] h-[124px] border-[4px] border-pip-gray-200 bg-pip-white p-4 backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center">
       <img src={chestIcon} width={40} height={42} />
       <div className={`${Events.Hover} mx-3`}>
         <div className="w-[110px] h-2 bg-pip-gray-100 rounded-full overflow-hidden mt-1">

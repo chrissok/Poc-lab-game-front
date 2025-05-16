@@ -18,6 +18,7 @@ import ReactConfetti from "react-confetti";
 import useRollDices, { PlayerMovedEvent } from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import Spinner from "@/Components/Spinner";
+import ErrorModal from "@/Components/ErrorModal";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
@@ -181,7 +182,7 @@ export default function Board({
   const [pastPosition, setPastPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
   const { player, refetch } = useFetchPlayer();
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
 
   const minX = Math.min(...slots.map((s) => s.x));
   const minY = Math.min(...slots.map((s) => s.y));
@@ -197,6 +198,7 @@ export default function Board({
 
   const handleDiceClick = async () => {
     setRoll(0);
+    setError("");
     if (!player) return;
     try {
       const rollEvent = await rollDices(player.resources.rolls);
@@ -210,11 +212,13 @@ export default function Board({
         Number(rollEvent[rollEvent.length - 1].parsedJson.new_position)
       );
       setMultipleRolls(rollEvent);
+
       refetch();
-    } catch (error) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
       console.log(error, "error");
       setOpenDiceModal(false);
-      setError(true);
+      setError(error.message);
     }
   };
 
@@ -260,7 +264,7 @@ export default function Board({
 
           return (
             <div
-              key={i}
+              key={i + slot.x}
               className="absolute"
               ref={(el) => setTileRef(el, i)}
               style={{
@@ -334,7 +338,7 @@ export default function Board({
       <Modal
         isOpen={openDiceModal}
         closeModal={handleCloseModal}
-        wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4"
+        wrapperStyle="w-[326px] h-[356px] bg-white rounded-xl p-4"
       >
         <div className="flex flex-col items-center justify-center h-full">
           {showGif && !error ? (
@@ -440,13 +444,11 @@ export default function Board({
           )}
         </div>
       </Modal>
-      <Modal
-        isOpen={error}
-        closeModal={() => setError(false)}
-        wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4"
-      >
-        Error
-      </Modal>
+      <ErrorModal
+        isOpen={error !== ""}
+        closeModal={() => setError("")}
+        error={error}
+      />
       <div
         className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
 				rounded-xl absolute left-[50px] top-[130px]
