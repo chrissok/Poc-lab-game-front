@@ -237,7 +237,7 @@ function LevelUpLayoutMobile({
             style={{ width: `${progressPercentage}%` }}
           >
             <div
-              className={`${Fonts.pip.body.emphasized} flex items-center justify-center`}
+              className={`${Fonts.pip.body.emphasized} flex items-center justify-center absolute left-[42%]`}
             >
               {player.xp}/{xpToLevelUp(player.level, 1)} XP
             </div>

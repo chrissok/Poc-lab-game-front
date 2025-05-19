@@ -29,5 +29,11 @@ export const claimDailyRewardStruct = `${packageId}::${claimModule}::claim_daily
 export const receiptStruct = `${packageId}::${questModule}::Receipt`;
 export const claimReceiptStruct = `${packageId}::${questModule}::${claim_timed_quest_reward}`;
 export const goldStruct = `${suiPackageId}::${coinModule}::${coinType}<${packageId}::${goldModule}::GOLD>`;
+export const goldCoinType = `${packageId}::gold::GOLD`;
+export const buyGoldStruct = `${packageId}::gold::buy_with_sui`;
 
-export const SUI_RANDOM_OBJECT_ID= "0x0000000000000000000000000000000000000000000000000000000000000008"
+export const SUI_RANDOM_OBJECT_ID =
+  "0x0000000000000000000000000000000000000000000000000000000000000008";
+
+export const refreshEnergyStruct = (energyType: "small" | "medium" | "large") =>
+  `${packageId}::${playerModule}::refresh_energy_${energyType}`;

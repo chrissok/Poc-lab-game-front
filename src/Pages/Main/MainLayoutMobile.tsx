@@ -4,7 +4,7 @@ import NavBarMobile from "./NavBarMobile";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { PlayerProvider } from "@/Contexts/PlayerContext";
 import TopNavBarMobile from "./TopNavBarMobile";
-import RegisterPlayer from "../Home/Register";
+import OnboardingMobile from "../OnboardingMobile";
 
 const MainLayoutMobile: React.FC = () => {
   const { player } = useFetchPlayer();
@@ -31,7 +31,7 @@ const MainLayoutMobile: React.FC = () => {
           </Router>
         </PlayerProvider>
       )}
-      {!player && <RegisterPlayer />}
+      {!player && <OnboardingMobile />}
     </>
   );
 };

@@ -34,7 +34,8 @@ function ProfileWidgetMobile() {
   return (
     <>
       <div className="p-1 flex rounded-3xl items-center bg-pip-blue-base border-pip-blue-dark w-[163px] gap-2 h-[48px] border-[2px]">
-        <div className="rounded-full bg-pip-white w-[36px] h-[36px]"></div>
+        {/* <div className="rounded-full bg-pip-white w-[36px] h-[36px]"></div> */}
+        <div className="rounded-full bg-pip-white mr-2"></div>
         <div className="flex flex-col justify-center">
           <div className="flex items-center justify-between">
             <div

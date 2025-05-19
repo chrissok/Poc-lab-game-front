@@ -5,16 +5,21 @@ import batteryIcon from "./battery-icon.png";
 import diceIcon from "./dice_small.png";
 import background from "./background_mobile2.png";
 import focusIcon from "./focus-icon.png";
-import useGetClaims from "@/Hooks/useGetClaims";
 import ClaimDailyRewardContainer from "./ClaimDailyRewardContainer";
 import avatar from "./bear.png";
 import QuestSlotsMobile from "./QuestSlots/QuestSlotsMobile";
+import Modal from "@/Components/Modal";
+import { tw } from "@/Utils/tailwindIntel";
+import EnergyBuyItem from "./EnergyBuyItem";
+import { useState } from "react";
+import useGold from "@/Hooks/useGold";
+import smallCoin from "./small_coin.png";
 
 function PlayerMobile() {
   const { player, isLoading: isLoadingPlayer } = usePlayer();
-  const { claims } = useGetClaims();
+  const [openEnergyModal, setOpenEnergyModal] = useState(false);
 
-  console.log(claims);
+  const { gold } = useGold();
 
   if (isLoadingPlayer) {
     return <Spinner />;
@@ -49,6 +54,13 @@ function PlayerMobile() {
             >
               X{player.resources.energy}
             </h3>
+            <div
+              onClick={() => setOpenEnergyModal(true)}
+              className="bg-white rounded-full
+						 h-5 w-5 flex items-center justify-center font-super-comic ml-1"
+            >
+              +
+            </div>
           </div>
           <div className="flex items-center">
             <img src={diceIcon} className="w-[41px] h-[41px]" />
@@ -92,6 +104,31 @@ function PlayerMobile() {
       <div className="bg-[linear-gradient(172deg,_#B3D4FB_6.32%,_#F5FAFF_94.18%)] p-2">
         <QuestSlotsMobile />
       </div>
+      <Modal
+        isOpen={openEnergyModal}
+        closeModal={() => setOpenEnergyModal(false)}
+        wrapperStyle={tw`bg-white rounded-3xl w-[688px] h-fit`}
+      >
+        <p className="font-super-comic text-xl text-center py-4 border-b-[1px]">
+          Buy Energy
+        </p>
+        <div className="bg-[rgba(239,_248,_255,_1)] py-2">
+          <div className="flex flex-col w-fit mx-auto">
+            <div className="font-funnel-medium text-pip-dark-400 text-sm">
+              Your balance
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="font-super-comic text-3xl">{gold}</div>
+              <img src={smallCoin} width={24} height={24} />
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 m-4 gap-4">
+          <EnergyBuyItem type="small" />
+          <EnergyBuyItem type="medium" />
+          <EnergyBuyItem type="large" />
+        </div>
+      </Modal>
     </>
   );
 }
