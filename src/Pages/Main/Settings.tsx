@@ -6,7 +6,6 @@ import { useDisconnectWallet } from "@mysten/dapp-kit";
 
 function Settings() {
   const { player } = usePlayer();
-
   const { mutate: disconnect } = useDisconnectWallet();
 
   return (
@@ -22,8 +21,8 @@ function Settings() {
         <LevelProgressBar />
       </div>
       <div
-        className="p-2 bg-pip-gray-100 border-[2px] border-[#FFFFFF66] w-[90%] text-center 
-			font-funnel-bold rounded-xl cursor-pointer hover:bg-pip-gray-200"
+        className={`p-2 bg-pip-gray-100 border-[2px] border-[#FFFFFF66] w-[90%] text-center 
+			font-funnel-bold rounded-xl cursor-pointer hover:bg-pip-gray-200`}
         onClick={() => disconnect()}
       >
         Log Out

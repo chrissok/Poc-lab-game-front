@@ -7,11 +7,13 @@ import { useState } from "react";
 import Modal from "@/Components/Modal";
 import { tw } from "@/Utils/tailwindIntel";
 import GoldBuyItem from "./GoldBuyItem";
+import useWindowWidth from "@/Hooks/useWindowWidth";
 
 function GoldWidget() {
   const { gold, isRefetching } = useGold();
   const [openGoldModal, setOpenGoldModal] = useState(false);
   const { player } = usePlayer();
+  const isMobile = useWindowWidth();
 
   const formatGold = (goldAmount: number) => {
     if (goldAmount >= 1e6) {
@@ -28,8 +30,10 @@ function GoldWidget() {
   return (
     <>
       <div
-        className="p-2 pl-4 flex rounded-[100px] items-center border-[1px]
-			border-pip-gray-200 bg-pip-white w-[172px] justify-center h-[40px] relative"
+        className={`p-2 pl-4 flex rounded-[100px] items-center border-[1px]
+			border-pip-gray-200 bg-pip-white ${
+        isMobile ? "w-[130px]" : "w-[172px]"
+      } justify-center h-[40px] relative`}
       >
         <div className="flex items-center gap-2">
           {isRefetching ? (

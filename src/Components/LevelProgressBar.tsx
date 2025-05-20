@@ -3,12 +3,13 @@ import useXp, { xpToLevelUp } from "@/Hooks/useXp";
 import { Fonts } from "@/TwClassnames/Fonts";
 import { useEffect, useState } from "react";
 import lightningIcon from "../Pages/Home/QuestSlots/lightning.png";
+import useWindowWidth from "@/Hooks/useWindowWidth";
 
 function LevelProgressBar() {
   const [progressPercentage, setProgressPercentage] = useState(0);
   const { player } = usePlayer();
   const { percentage } = useXp(player.level, player.xp);
-
+  const isMobile = useWindowWidth();
   useEffect(() => {
     setProgressPercentage(percentage);
   }, [percentage]);
@@ -18,7 +19,11 @@ function LevelProgressBar() {
       {/* Level progress bar */}
       <div className="p-2 border-[2px] border-pip-gray-200 rounded-[100px] flex items-center bg-pip-white">
         <img src={lightningIcon} />
-        <div className="h-[23px] w-[410px] bg-pip-yellow-tint rounded-[100px]">
+        <div
+          className={`h-[23px]  ${
+            isMobile ? "w-[310px]" : "w-[410px]"
+          } bg-pip-yellow-tint rounded-[100px]`}
+        >
           {/* Filled portion based on progressPercentage */}{" "}
           <div
             className={`${Fonts.pip.body.emphasized} absolute flex items-center justify-center left-[42%]`}
