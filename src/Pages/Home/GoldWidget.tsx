@@ -19,7 +19,7 @@ function GoldWidget() {
     } else if (goldAmount >= 1e5) {
       return `${Math.floor(goldAmount / 1e3)}k`;
     } else {
-      return goldAmount.toLocaleString();
+      return goldAmount;
     }
   };
 
