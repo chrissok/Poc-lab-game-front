@@ -4,9 +4,9 @@ import { goldManagerId, claimReceiptStruct } from "@/smartContractInterface";
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useFetchPlayer from "./useFetchPlayer";
 
-function useClaimReceipt(receiptId: string, slot: number) {
+function useClaimReceipt(receiptId: string) {
   const client = useSuiClient();
-  const { player, refetch } = useFetchPlayer();
+  const { player } = useFetchPlayer();
   const { mutateAsync: signTransaction } = useSignTransaction();
 
   const claimReceipt = async () => {
@@ -43,8 +43,8 @@ function useClaimReceipt(receiptId: string, slot: number) {
       console.log("Execution result:", executeResult);
       if (executeResult && executeResult.effects?.deleted) {
         if (typeof window !== "undefined") {
-          localStorage.removeItem(`${player.id}_quest_slot_${slot}_receipt_id`);
-          refetch();
+          // localStorage.removeItem(`${player.id}_quest_slot_${slot}_receipt_id`);
+          return true;
         }
       }
 

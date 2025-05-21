@@ -1,6 +1,12 @@
 import usePlayer from "@/Hooks/usePlayer";
 import { Fonts } from "@/TwClassnames/Fonts";
 import focusIcon from "./focus-icon.png";
+import { useState } from "react";
+import Modal from "@/Components/Modal";
+import { tw } from "@/Utils/tailwindIntel";
+import smallCoin from "./small_coin.png";
+import useGold from "@/Hooks/useGold";
+import FocusBuyItem from "./FocusBuyItem";
 
 function FocusProgressBar() {
   const { player } = usePlayer();
@@ -8,6 +14,9 @@ function FocusProgressBar() {
   const focus = player.resources.focus;
   const max_focus = player.resources.max_focus;
   const focusPercentage = Math.min((focus / max_focus) * 100, 100);
+
+  const [openFocusModal, setOpenFocusModal] = useState(false);
+  const { gold } = useGold();
 
   return (
     <>
@@ -69,7 +78,39 @@ function FocusProgressBar() {
             />
           </div>
         </div>
+        <div
+          className="rounded-full border-[2px] font-funnel-bold border-pip-gray-200
+				bg-white h-[20px] flex items-center p-1 hover:bg-pip-gray-200 hover:cursor-pointer"
+          onClick={() => setOpenFocusModal(true)}
+        >
+          +
+        </div>
       </div>
+      <Modal
+        isOpen={openFocusModal}
+        closeModal={() => setOpenFocusModal(false)}
+        wrapperStyle={tw`bg-white rounded-3xl w-[688px] h-fit`}
+      >
+        <p className="font-super-comic text-xl text-center py-4 border-b-[1px]">
+          Buy Focus
+        </p>
+        <div className="bg-[rgba(239,_248,_255,_1)] py-2">
+          <div className="flex flex-col w-fit mx-auto">
+            <div className="font-funnel-medium text-pip-dark-400 text-sm">
+              Your balance
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="font-super-comic text-3xl">{gold}</div>
+              <img src={smallCoin} width={24} height={24} />
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 m-4 gap-4">
+          <FocusBuyItem type="small" />
+          <FocusBuyItem type="medium" />
+          <FocusBuyItem type="large" />
+        </div>
+      </Modal>
     </>
   );
 }

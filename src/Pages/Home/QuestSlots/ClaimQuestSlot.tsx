@@ -3,23 +3,38 @@ import chestIcon from "./chest.png";
 import { Events } from "@/TwClassnames/Events";
 import { Fonts } from "@/TwClassnames/Fonts";
 import useWindowWidth from "@/Hooks/useWindowWidth";
+import AnimationModal from "./AnimationModal";
+import { Quest, quests } from "@/Constants/Quests";
+import { useState } from "react";
+import Modal from "@/Components/Modal";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import { tw } from "@/Utils/tailwindIntel";
 
 const ClaimQuestSlot = ({
   slot,
   receiptId,
+  questId,
 }: {
   slot: number;
   receiptId: string;
+  questId: string;
 }) => {
-  const { claimReceipt } = useClaimReceipt(receiptId, slot);
+  const { claimReceipt } = useClaimReceipt(receiptId);
+
   const isMobile = useWindowWidth();
+
+  const questItem = quests.find((q) => q.quest_id === questId);
 
   return (
     <>
       {isMobile ? (
-        <MobileSlot claimReceipt={claimReceipt} />
+        <MobileSlot claimReceipt={claimReceipt} quest={questItem} slot={slot} />
       ) : (
-        <DesktopSlot claimReceipt={claimReceipt} />
+        <DesktopSlot
+          claimReceipt={claimReceipt}
+          quest={questItem}
+          slot={slot}
+        />
       )}
     </>
   );
@@ -27,7 +42,34 @@ const ClaimQuestSlot = ({
 
 export default ClaimQuestSlot;
 
-function DesktopSlot({ claimReceipt }: { claimReceipt: () => Promise<void> }) {
+function DesktopSlot({
+  claimReceipt,
+  quest,
+  slot,
+}: {
+  claimReceipt: () => Promise<true | undefined>;
+  slot: number;
+  quest: Quest | undefined;
+}) {
+  const [openModal, setOpenModal] = useState(false);
+  const { player, refetch } = useFetchPlayer();
+
+  const handleClaim = async () => {
+    try {
+      const response = await claimReceipt();
+      if (response) {
+        setOpenModal(true);
+        setTimeout(() => {
+          localStorage.removeItem(
+            `${player?.id}_quest_slot_${slot}_receipt_id`
+          );
+        }, 6000);
+      }
+      refetch();
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <>
       <div
@@ -38,7 +80,7 @@ function DesktopSlot({ claimReceipt }: { claimReceipt: () => Promise<void> }) {
         <img src={chestIcon} width={40} height={42} className="mb-2" />
 
         <div
-          onClick={claimReceipt}
+          onClick={handleClaim}
           className={`bg-pip-yellow-base mt-2 rounded-lg py-[5px] text-center hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
 				w-[104px]	h-[30px] border-pip-yellow-dark border-[2px] relative flex items-center justify-center`}
         >
@@ -47,11 +89,46 @@ function DesktopSlot({ claimReceipt }: { claimReceipt: () => Promise<void> }) {
           </p>
         </div>
       </div>
+      <Modal
+        closeModal={() => setOpenModal(false)}
+        isOpen={openModal}
+        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit`}
+      >
+        {openModal && <AnimationModal questItem={quest} />}
+      </Modal>
     </>
   );
 }
 
-function MobileSlot({ claimReceipt }: { claimReceipt: () => Promise<void> }) {
+function MobileSlot({
+  claimReceipt,
+  quest,
+  slot,
+}: {
+  claimReceipt: () => Promise<true | undefined>;
+  quest: Quest | undefined;
+  slot: number;
+}) {
+  const [openModal, setOpenModal] = useState(false);
+  const { player, refetch } = useFetchPlayer();
+
+  const handleClaim = async () => {
+    try {
+      const response = await claimReceipt();
+      if (response) {
+        setOpenModal(true);
+        setTimeout(() => {
+          localStorage.removeItem(
+            `${player?.id}_quest_slot_${slot}_receipt_id`
+          );
+        }, 6000);
+      }
+      refetch();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <>
       <div
@@ -62,7 +139,7 @@ function MobileSlot({ claimReceipt }: { claimReceipt: () => Promise<void> }) {
         <img src={chestIcon} width={40} height={42} className="" />
 
         <div
-          onClick={claimReceipt}
+          onClick={handleClaim}
           className={`bg-pip-yellow-base mt-2 rounded-lg py-[5px] text-center hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
 				w-[104px]	h-[30px] border-pip-yellow-dark border-[2px] relative flex items-center justify-center`}
         >
@@ -71,6 +148,9 @@ function MobileSlot({ claimReceipt }: { claimReceipt: () => Promise<void> }) {
           </p>
         </div>
       </div>
+      <Modal closeModal={() => setOpenModal(false)} isOpen={openModal}>
+        {openModal && <AnimationModal questItem={quest} />}
+      </Modal>
     </>
   );
 }

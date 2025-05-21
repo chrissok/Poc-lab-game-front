@@ -31,7 +31,11 @@ function QuestStateHandler({
       {questId ? (
         receiptId ? (
           isQuestCompleted ? (
-            <ClaimQuestSlot slot={slot} receiptId={receiptId} />
+            <ClaimQuestSlot
+              slot={slot}
+              receiptId={receiptId}
+              questId={questId}
+            />
           ) : (
             questReceipt && (
               <>
