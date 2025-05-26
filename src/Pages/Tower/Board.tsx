@@ -21,7 +21,7 @@ import Spinner from "@/Components/Spinner";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
-export const BOARD_OFFSET = 70;
+export const BOARD_OFFSET = 10;
 
 enum LandingFloorTypes {
   Normal = 0,
@@ -195,11 +195,15 @@ export default function Board({
 
   const { rollDices } = useRollDices();
 
+  const [selectedRolls, setSelectedRolls] = useState(
+    player?.resources.rolls || 0
+  );
+
   const handleDiceClick = async () => {
     setRoll(0);
     if (!player) return;
     try {
-      const rollEvent = await rollDices(player.resources.rolls);
+      const rollEvent = await rollDices(selectedRolls);
       if (!rollEvent) return;
       console.log(rollEvent, "rollEvent");
       setPastPosition(currentPosition || 0);
@@ -210,7 +214,7 @@ export default function Board({
         Number(rollEvent[rollEvent.length - 1].parsedJson.new_position)
       );
       setMultipleRolls(rollEvent);
-      refetch();
+      await refetch();
     } catch (error) {
       console.log(error, "error");
       setOpenDiceModal(false);
@@ -234,6 +238,10 @@ export default function Board({
       return () => clearTimeout(timeout);
     }
   }, [newPosition, openDiceModal, setCurrentPosition]);
+
+  const hasRolls = player?.resources.rolls && player?.resources.rolls > 0;
+  const canAddRoll = hasRolls && selectedRolls < player?.resources.rolls;
+  const canTakeRoll = hasRolls && selectedRolls > 0;
 
   return (
     <>
@@ -298,7 +306,7 @@ export default function Board({
                 (currentTile.index !== slot.index &&
                   slot.type === "normal")) && (
                 <div
-                  className={`${Fonts.pip.super_cartoon.h4} absolute z-[200] w-full h-full bottom-[10%] left-[95%]	
+                  className={`${Fonts.pip.super_cartoon.h4} absolute z-[200] w-full h-full bottom-[10%] left-[45%]	
 								[text-shadow:0px_3px_0px_#FFF] text-center flex items-center skew-x-12 perspective-600px rotateX-60deg`}
                 >
                   {slot.index}
@@ -330,21 +338,58 @@ export default function Board({
             }}
           />
         )}
-        <div
-          className={`rounded-xl fixed left-[66%] bottom-[22%]
-				z-[300] translate-x-[-50%] p-4 border-[2px] 
-				 ${
-           player?.resources.rolls && player?.resources.rolls > 0
-             ? "bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer border-[#005FCC]"
-             : "cursor-not-allowed bg-[#97999c] border-[#4e5153]"
-         }`}
-          onClick={
-            player?.resources.rolls && player?.resources.rolls > 0
-              ? handleDiceClick
-              : () => null
-          }
-        >
-          <img src={diceImg} className="w-10 h-10" />
+        <div className="flex items-center fixed left-[63%] bottom-[22%] z-[300] translate-x-[-50%] gap-2">
+          <div
+            className={`font-super-comic text-2xl 
+					 rounded-full w-10 h-10 flex items-center justify-center ${
+             canTakeRoll
+               ? "border-[#163a64] bg-[#0075FF] hover:bg-[#005FCC] text-pip-yellow-base cursor-pointer"
+               : "cursor-not-allowed bg-[#97999c] border-[#4e5153] text-pip-gray-200"
+           }
+					  border-[2px] `}
+            onClick={
+              canTakeRoll
+                ? () => setSelectedRolls(selectedRolls - 1)
+                : undefined
+            }
+          >
+            -
+          </div>
+          <div
+            className={`rounded-xl p-4 border-[2px] relative
+						${
+              hasRolls
+                ? "bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer border-[#005FCC]"
+                : "cursor-not-allowed bg-[#97999c] border-[#4e5153]"
+            }`}
+            onClick={hasRolls ? handleDiceClick : () => null}
+          >
+            <div
+              className="text-2xl absolute font-super-comic -top-[18px] right-0"
+              style={{
+                textShadow: "0px 4px 0px #000",
+                WebkitTextStrokeWidth: "2px",
+                WebkitTextStrokeColor: "#FFF",
+              }}
+            >
+              X{selectedRolls}
+            </div>
+            <img src={diceImg} className="w-10 h-10" />
+          </div>
+          <div
+            className={`font-super-comic text-2xl 
+					 rounded-full w-10 h-10 flex items-center justify-center ${
+             canAddRoll
+               ? "border-[#163a64] bg-[#0075FF] hover:bg-[#005FCC] text-pip-yellow-base cursor-pointer"
+               : "cursor-not-allowed bg-[#97999c] border-[#4e5153] text-pip-gray-200"
+           }
+					  border-[2px] `}
+            onClick={
+              canAddRoll ? () => setSelectedRolls(selectedRolls + 1) : undefined
+            }
+          >
+            +
+          </div>
         </div>
       </div>
       <Modal
