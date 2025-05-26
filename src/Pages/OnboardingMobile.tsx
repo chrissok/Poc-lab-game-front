@@ -5,14 +5,20 @@ import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { useCurrentAccount } from "@mysten/dapp-kit";
 import { mintPlayer } from "@/Actions/MintPlayer";
 import ErrorModal from "@/Components/ErrorModal";
+import { Events } from "@/TwClassnames/Events";
 
-function OnboardingMobile() {
-  const { refetch } = useFetchPlayer();
+function OnboardingMobile({
+  setCloseOnboarding,
+}: {
+  setCloseOnboarding: React.Dispatch<React.SetStateAction<boolean>>;
+}) {
+  const { refetch, player, isLoading } = useFetchPlayer();
   const account = useCurrentAccount();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (player || isLoading) return;
     const handleMintPlayer = async () => {
       setLoading(true);
       try {
@@ -30,7 +36,7 @@ function OnboardingMobile() {
       }
     };
     handleMintPlayer();
-  }, [account, refetch]);
+  }, [account, refetch, player, isLoading]);
 
   return (
     <>
@@ -43,13 +49,21 @@ function OnboardingMobile() {
         {loading && <Spinner />}
       </div>
       <div className="flex">
-        <div className="w-full relative flex-colF">
+        <div className="w-full relative flex-col">
           <img
             src={onboardingImg1}
             className="absolute h-screen object-cover border-r-[1px] border-r-[#f0b562] -z-10"
           />
-          <div className="h-[85vh]"></div>
-          <div className="flex flex-col px-6 text-center">
+          <div className="h-[70vh]"></div>
+          <div
+            className={`bg-pip-yellow-base mb-16 rounded-lg text-center mx-auto
+						hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
+				w-[200px] h-[34px] border-pip-yellow-dark border-[2px] flex items-center justify-center`}
+            onClick={() => setCloseOnboarding(true)}
+          >
+            Start Playing!
+          </div>
+          <div className="flex flex-col px-6 text-center ">
             <h1 className="text-white font-super-comic text-4xl gap-y-3">
               Complete Quests
             </h1>

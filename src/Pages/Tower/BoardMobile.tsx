@@ -450,10 +450,18 @@ export default function Board({
         error={error}
       />
       <div
-        className="bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer 
-				rounded-xl absolute left-[50px] top-[130px]
-				z-[300] translate-x-[-50%] p-2 border-[2px] border-[#005FCC]"
-        onClick={handleDiceClick}
+        className={`rounded-xl absolute left-[50px] top-[130px]
+				z-[300] translate-x-[-50%] p-2 border-[2px]
+						 ${
+               player?.resources.rolls && player?.resources.rolls > 0
+                 ? "bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer border-[#005FCC]"
+                 : "cursor-not-allowed bg-[#97999c] border-[#4e5153]"
+             }`}
+        onClick={
+          player?.resources.rolls && player?.resources.rolls > 0
+            ? handleDiceClick
+            : () => null
+        }
       >
         <img src={diceImg} className="w-5 h-5" />
       </div>

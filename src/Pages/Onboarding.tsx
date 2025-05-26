@@ -8,14 +8,20 @@ import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { useCurrentAccount } from "@mysten/dapp-kit";
 import { mintPlayer } from "@/Actions/MintPlayer";
 import ErrorModal from "@/Components/ErrorModal";
+import { Events } from "@/TwClassnames/Events";
 
-function Onboarding() {
-  const { refetch } = useFetchPlayer();
+function Onboarding({
+  setCloseOnboarding,
+}: {
+  setCloseOnboarding: React.Dispatch<React.SetStateAction<boolean>>;
+}) {
+  const { refetch, player, isLoading } = useFetchPlayer();
   const account = useCurrentAccount();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (player || isLoading) return;
     const handleMintPlayer = async () => {
       setLoading(true);
       try {
@@ -33,7 +39,7 @@ function Onboarding() {
       }
     };
     handleMintPlayer();
-  }, [account, refetch]);
+  }, [account, refetch, player, isLoading]);
 
   return (
     <>
@@ -106,6 +112,14 @@ function Onboarding() {
               Embark on an unforgettable adventure. Your journey .
             </p>
           </div>
+        </div>
+        <div
+          className={`bg-pip-yellow-base mt-2 rounded-lg text-center
+						hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
+				w-[200px] top-1/2 left-[45%] h-[34px] border-pip-yellow-dark border-[2px] flex items-center justify-center absolute`}
+          onClick={() => setCloseOnboarding(true)}
+        >
+          Start Playing!
         </div>
       </div>
     </>

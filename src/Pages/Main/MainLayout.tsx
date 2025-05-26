@@ -4,12 +4,14 @@ import NavBar from "./NavBar";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { PlayerProvider } from "@/Contexts/PlayerContext";
 import Onboarding from "../Onboarding";
+import { useState } from "react";
 
 const MainLayout: React.FC = () => {
   const { player } = useFetchPlayer();
+  const [closeOnboarding, setCloseOnboarding] = useState(false);
   return (
     <>
-      {player && (
+      {player && closeOnboarding && (
         <div className="flex-grow rounded-lg mt-6 w-max-[1980px]">
           <PlayerProvider>
             <Router>
@@ -26,7 +28,9 @@ const MainLayout: React.FC = () => {
           </PlayerProvider>
         </div>
       )}
-      {!player && <Onboarding />}
+      {!closeOnboarding && (
+        <Onboarding setCloseOnboarding={setCloseOnboarding} />
+      )}
     </>
   );
 };

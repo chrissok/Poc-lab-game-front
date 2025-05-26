@@ -5,12 +5,14 @@ import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { PlayerProvider } from "@/Contexts/PlayerContext";
 import TopNavBarMobile from "./TopNavBarMobile";
 import OnboardingMobile from "../OnboardingMobile";
+import { useState } from "react";
 
 const MainLayoutMobile: React.FC = () => {
   const { player } = useFetchPlayer();
+  const [closeOnboarding, setCloseOnboarding] = useState(false);
   return (
     <>
-      {player && (
+      {player && closeOnboarding && (
         <PlayerProvider>
           <Router>
             <TopNavBarMobile />
@@ -31,7 +33,9 @@ const MainLayoutMobile: React.FC = () => {
           </Router>
         </PlayerProvider>
       )}
-      {!player && <OnboardingMobile />}
+      {!closeOnboarding && (
+        <OnboardingMobile setCloseOnboarding={setCloseOnboarding} />
+      )}
     </>
   );
 };
