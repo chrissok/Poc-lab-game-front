@@ -44,6 +44,7 @@ function QuestStateHandler({
                   duration={questReceipt.duration}
                   slot={slot}
                   receiptId={receiptId}
+                  questId={questId}
                 />
               </>
             )

@@ -11,11 +11,13 @@ const QuestInProgress = ({
   duration,
   slot,
   receiptId,
+  questId,
 }: {
   timestamp: number;
   duration: string;
   slot: number;
   receiptId: string;
+  questId: string;
 }) => {
   const durationMs = Number(duration);
   const [progress, setProgress] = useState(0);
@@ -42,7 +44,7 @@ const QuestInProgress = ({
   return (
     <>
       {progress >= 100 ? (
-        <ClaimQuestSlot receiptId={receiptId} slot={slot} />
+        <ClaimQuestSlot receiptId={receiptId} slot={slot} questId={questId} />
       ) : isMobile ? (
         <MobileProgressSlot progress={progress} remainingTime={remainingTime} />
       ) : (
