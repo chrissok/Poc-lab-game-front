@@ -47,9 +47,11 @@ function QuestDetails({
   return (
     <div className="pt-4 px-4 max-h-[90vh] overflow-y-auto">
       <div className="flex justify-between w-full">
-        <div className="" onClick={onClose}>
-          <GoBackButton />
-        </div>
+        {!noButton && (
+          <div className="" onClick={onClose}>
+            <GoBackButton />
+          </div>
+        )}
         {quest && (
           <div className="justify-center w-full flex">
             <h1 className={`${Fonts.pip.super_cartoon.h2} text-center`}>

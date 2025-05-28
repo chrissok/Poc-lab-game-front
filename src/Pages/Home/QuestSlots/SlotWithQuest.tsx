@@ -41,7 +41,10 @@ const SlotWithQuest = ({
     await refetch();
   };
 
-  const handleSwapQuest = () => {
+  const handleSwapQuest = (
+    event: React.MouseEvent<HTMLDivElement, MouseEvent>
+  ) => {
+    event.stopPropagation();
     setOpenModal(true);
   };
 
@@ -103,7 +106,7 @@ const DesktopSlot = ({
   questItem: Quest | undefined;
   canStartQuest: boolean;
   startQuestHandler: () => void;
-  handleSwapQuest: () => void;
+  handleSwapQuest: (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
   openModal: boolean;
   setOpenModal: (open: boolean) => void;
   openAnimationModal: boolean;
@@ -114,9 +117,12 @@ const DesktopSlot = ({
   return (
     <>
       <div
-        className="w-[164px] h-[184px] border-[4px] border-pip-gray-200 bg-pip-white p-4
+        className="w-[164px] h-[184px] border-[4px] border-pip-gray-200 bg-pip-white p-4 cursor-pointer
         backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
-        onClick={() => setOpenDetails(true)}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpenDetails(true);
+        }}
       >
         <img src={chestIcon} width={40} height={42} className="mb-2" />
         <p className={`${Fonts.pip.super_cartoon.h4} text-center text-sm`}>
@@ -237,7 +243,7 @@ const MobileSlot = ({
   questItem: Quest | undefined;
   canStartQuest: boolean;
   startQuestHandler: () => void;
-  handleSwapQuest: () => void;
+  handleSwapQuest: (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
   openModal: boolean;
   setOpenModal: (open: boolean) => void;
   openAnimationModal: boolean;
@@ -249,7 +255,10 @@ const MobileSlot = ({
       <div
         className="w-[123px] h-[124px] border-[4px] border-pip-gray-200 bg-pip-white p-1
         backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
-        onClick={() => setOpenDetails(true)}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpenDetails(true);
+        }}
       >
         <p
           className={`${Fonts.pip.super_cartoon.h4} text-center text-sm mt-1 overflow-y-auto`}
@@ -317,7 +326,7 @@ const MobileSlot = ({
           </p>
         </div>
 
-        <div className={`${Events.Hover}`} onClick={handleSwapQuest}>
+        <div className={`${Events.Hover}`} onClick={(e) => handleSwapQuest(e)}>
           <p className={`${Fonts.pip.body.small}`}>Swap</p>
         </div>
       </div>
