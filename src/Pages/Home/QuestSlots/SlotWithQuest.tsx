@@ -12,6 +12,7 @@ import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import useWindowWidth from "@/Hooks/useWindowWidth";
 import QuestMenuMobile from "../QuestMenu/QuestMenuMobile";
 import AnimationModalMobile from "./AnimationModalMobile";
+import QuestDetails from "../QuestMenu/QuestDetails";
 
 const SlotWithQuest = ({
   slot,
@@ -108,11 +109,14 @@ const DesktopSlot = ({
   openAnimationModal: boolean;
   setOpenAnimationModal: (open: boolean) => void;
 }) => {
+  const [openDetails, setOpenDetails] = useState(false);
+
   return (
     <>
       <div
         className="w-[164px] h-[184px] border-[4px] border-pip-gray-200 bg-pip-white p-4
         backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
+        onClick={() => setOpenDetails(true)}
       >
         <img src={chestIcon} width={40} height={42} className="mb-2" />
         <p className={`${Fonts.pip.super_cartoon.h4} text-center text-sm`}>
@@ -199,6 +203,21 @@ const DesktopSlot = ({
       >
         {openAnimationModal && <AnimationModal questItem={questItem} />}
       </Modal>
+
+      <Modal
+        isOpen={openDetails}
+        closeModal={() => setOpenDetails(false)}
+        wrapperStyle={tw`bg-white rounded-3xl w-[680px] h-fit pb-2`}
+      >
+        <QuestDetails
+          onClose={() => {
+            setOpenDetails(false);
+          }}
+          questId={questItem?.quest_id || "1"}
+          slot={slot}
+          noButton={true}
+        />
+      </Modal>
     </>
   );
 };
@@ -224,11 +243,13 @@ const MobileSlot = ({
   openAnimationModal: boolean;
   setOpenAnimationModal: (open: boolean) => void;
 }) => {
+  const [openDetails, setOpenDetails] = useState(false);
   return (
     <>
       <div
         className="w-[123px] h-[124px] border-[4px] border-pip-gray-200 bg-pip-white p-1
         backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
+        onClick={() => setOpenDetails(true)}
       >
         <p
           className={`${Fonts.pip.super_cartoon.h4} text-center text-sm mt-1 overflow-y-auto`}
@@ -315,6 +336,21 @@ const MobileSlot = ({
         wrapperStyle={tw`bg-white rounded-3xl w-[350px] h-[600px]`}
       >
         {openAnimationModal && <AnimationModalMobile questItem={questItem} />}
+      </Modal>
+
+      <Modal
+        isOpen={openDetails}
+        closeModal={() => setOpenDetails(false)}
+        wrapperStyle={tw`bg-white rounded-3xl w-[680px] h-fit pb-2`}
+      >
+        <QuestDetails
+          onClose={() => {
+            setOpenDetails(false);
+          }}
+          questId={questItem?.quest_id || "1"}
+          slot={slot}
+          noButton={true}
+        />
       </Modal>
     </>
   );

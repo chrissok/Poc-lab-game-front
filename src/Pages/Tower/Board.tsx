@@ -21,7 +21,7 @@ import Spinner from "@/Components/Spinner";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
-export const BOARD_OFFSET = 10;
+export const BOARD_OFFSET = 5;
 
 enum LandingFloorTypes {
   Normal = 0,
@@ -195,9 +195,15 @@ export default function Board({
 
   const { rollDices } = useRollDices();
 
-  const [selectedRolls, setSelectedRolls] = useState(
-    player?.resources.rolls || 0
-  );
+  const [selectedRolls, setSelectedRolls] = useState(0);
+
+  useEffect(() => {
+    if (player) {
+      if (player?.resources.rolls > 0) {
+        setSelectedRolls(1);
+      }
+    }
+  }, [player]);
 
   const handleDiceClick = async () => {
     setRoll(0);
@@ -205,7 +211,6 @@ export default function Board({
     try {
       const rollEvent = await rollDices(selectedRolls);
       if (!rollEvent) return;
-      console.log(rollEvent, "rollEvent");
       setPastPosition(currentPosition || 0);
       setRoll(Number(rollEvent[rollEvent.length - 1].parsedJson.roll));
       setOpenDiceModal(true);
@@ -246,7 +251,7 @@ export default function Board({
   return (
     <>
       <div
-        className="relative bg-green-100 border border-black p-5 mx-auto h-fit rounded-2xl"
+        className="relative bg-green-100 p-5 mx-auto h-fit rounded-2xl"
         style={{ width, height }}
       >
         <img src={castleImg} className="absolute top-0 left-[10%] z-[116]" />

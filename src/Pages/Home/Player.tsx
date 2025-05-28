@@ -9,6 +9,7 @@ import background from "./background.png";
 import ClaimDailyRewardContainer from "./ClaimDailyRewardContainer";
 import { Fonts } from "@/TwClassnames/Fonts";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import QuestSlots from "./QuestSlots/QuestSlots";
 
 function Player() {
   const { player, isLoading: isLoadingPlayer } = useFetchPlayer();
@@ -20,7 +21,7 @@ function Player() {
   if (!player) return false;
 
   return (
-    <>
+    <div className="h-full">
       <img
         src={background}
         alt="Background"
@@ -31,7 +32,7 @@ function Player() {
         alt="bear"
         width={465}
         height={648}
-        className="absolute top-[30%] left-[36%]"
+        className="absolute bottom-5 left-[36%]"
       />
       <div className="flex items-center justify-between relative mx-6">
         <div className=""></div>
@@ -71,7 +72,10 @@ function Player() {
           <ClaimDailyRewardContainer />
         </div>
       </div>
-    </>
+      <div className="absolute bottom-5 left-[35%]">
+        <QuestSlots />
+      </div>
+    </div>
   );
 }
 

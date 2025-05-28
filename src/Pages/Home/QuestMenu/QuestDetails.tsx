@@ -18,12 +18,14 @@ function QuestDetails({
   onClose,
   questId,
   slot,
-  disable,
+  disable = false,
+  noButton = false,
 }: {
   onClose: VoidFunction;
   questId: string;
   slot: number;
-  disable: boolean;
+  disable?: boolean;
+  noButton?: boolean;
 }) {
   const { player } = useFetchPlayer();
 
@@ -43,8 +45,8 @@ function QuestDetails({
   };
 
   return (
-    <div className="pt-4 px-4">
-      <div className="flex justify-between w-[560px]">
+    <div className="pt-4 px-4 max-h-[90vh] overflow-y-auto">
+      <div className="flex justify-between w-full">
         <div className="" onClick={onClose}>
           <GoBackButton />
         </div>
@@ -61,10 +63,10 @@ function QuestDetails({
         <h2 className={Fonts.pip.h3.bold}>Rewards</h2>
         <div className="flex flex-wrap gap-3 mt-1">
           {quest &&
-            Object.entries(quest.rewards.fields).map(([key, value], index) => (
+            Object.entries(quest.rewards.fields).map(([key, value]) => (
               <div
                 className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
-                key={index}
+                key={key}
               >
                 <div
                   className={`h-[120px] flex justify-center items-center rounded-lg bg-pip-rose-tint mb-2 ${
@@ -95,93 +97,93 @@ function QuestDetails({
         <h2 className={Fonts.pip.h3.bold}>Requirements</h2>
         <div className="flex flex-wrap gap-3 mt-1">
           {quest &&
-            Object.entries(quest.requirements.fields).map(
-              ([key, value], index) => (
-                <>
-                  {Number(value) > 1 && (
+            Object.entries(quest.requirements.fields).map(([key, value]) => (
+              <>
+                {Number(value) > 1 && (
+                  <div
+                    className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2"
+                    key={key}
+                  >
+                    <div className="h-[120px] rounded-lg bg-pip-rose-tint mb-2"></div>
                     <div
-                      className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2"
-                      key={index}
-                    >
-                      <div className="h-[120px] rounded-lg bg-pip-rose-tint mb-2"></div>
-                      <div
-                        style={{
-                          WebkitTextStrokeWidth: "2px",
-                          WebkitTextStrokeColor: "#FFF",
-                        }}
-                        className={`${Fonts.pip.super_cartoon.h4} text-lg justify-center
+                      style={{
+                        WebkitTextStrokeWidth: "2px",
+                        WebkitTextStrokeColor: "#FFF",
+                      }}
+                      className={`${Fonts.pip.super_cartoon.h4} text-lg justify-center
 												 [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
-                      >
-                        + {value}
-                        {key}
-                      </div>
+                    >
+                      + {value}
+                      {key}
                     </div>
-                  )}
-                </>
-              )
-            )}
+                  </div>
+                )}
+              </>
+            ))}
         </div>
       </div>
 
-      <div className="relative  self-end">
-        <div
-          className={` p-3 rounded-lg my-3 border-[2px] border-pip-yellow-dark
+      {!noButton && (
+        <div className="relative  self-end">
+          <div
+            className={` p-3 rounded-lg my-3 border-[2px] border-pip-yellow-dark
 					  ${
               disable
                 ? "bg-pip-gray-200 cursor-not-allowed"
                 : `${Events.Hover} hover:bg-pip-yellow-tint bg-pip-yellow-base`
             }`}
-          onClick={disable ? undefined : addToSlot}
-        >
-          <p
-            className={`${Fonts.pip.h3.bold} text-pip-yellow-dark text-center`}
+            onClick={disable ? undefined : addToSlot}
           >
-            Add to quest slot
-          </p>
+            <p
+              className={`${Fonts.pip.h3.bold} text-pip-yellow-dark text-center`}
+            >
+              Add to quest slot
+            </p>
+          </div>
+
+          <svg
+            width="136"
+            height="50"
+            viewBox="0 0 136 50"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="absolute top-0 right-[20%]"
+          >
+            <g style={{ mixBlendMode: "hard-light" }}>
+              <rect
+                x="124"
+                y="-63.3501"
+                width="13"
+                height="248"
+                transform="rotate(30 124 -63.3501)"
+                fill="white"
+                fillOpacity="0.6"
+              />
+            </g>
+          </svg>
+
+          <svg
+            width="136"
+            height="50"
+            viewBox="0 0 136 50"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="absolute top-0 right-[17%]"
+          >
+            <g style={{ mixBlendMode: "hard-light" }}>
+              <rect
+                x="124.742"
+                y="-69.8501"
+                width="13"
+                height="248"
+                transform="rotate(30 124.742 -69.8501)"
+                fill="white"
+                fillOpacity="0.4"
+              />
+            </g>
+          </svg>
         </div>
-
-        <svg
-          width="136"
-          height="50"
-          viewBox="0 0 136 50"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute top-0 right-[20%]"
-        >
-          <g style={{ mixBlendMode: "hard-light" }}>
-            <rect
-              x="124"
-              y="-63.3501"
-              width="13"
-              height="248"
-              transform="rotate(30 124 -63.3501)"
-              fill="white"
-              fillOpacity="0.6"
-            />
-          </g>
-        </svg>
-
-        <svg
-          width="136"
-          height="50"
-          viewBox="0 0 136 50"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute top-0 right-[17%]"
-        >
-          <g style={{ mixBlendMode: "hard-light" }}>
-            <rect
-              x="124.742"
-              y="-69.8501"
-              width="13"
-              height="248"
-              transform="rotate(30 124.742 -69.8501)"
-              fill="white"
-              fillOpacity="0.4"
-            />
-          </g>
-        </svg>
-      </div>
+      )}
     </div>
   );
 }

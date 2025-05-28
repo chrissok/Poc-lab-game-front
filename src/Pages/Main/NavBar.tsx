@@ -13,7 +13,7 @@ function NavBar({ routes }: { routes: Route[] }) {
 
   return (
     <>
-      <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-10 justify-between">
+      <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-10 justify-between z-[1000]">
         {/* Left: Logo and profile */}
         <div className="flex gap-6 items-center w-fit">
           <div className="mb-[-40px]">

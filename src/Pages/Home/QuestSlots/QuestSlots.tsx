@@ -5,7 +5,16 @@ function QuestSlots() {
     <div className="flex flex-col items-center mt-12">
       <div className="flex items-center justify-center gap-2">
         <LeftCircles />
-        <h1 className="">Take a quest</h1>
+        <h1
+          className="font-super-comic text-xl"
+          style={{
+            textShadow: "0px 1px 0px #000",
+            WebkitTextStrokeWidth: "1px",
+            WebkitTextStrokeColor: "#FFF",
+          }}
+        >
+          Take a quest
+        </h1>
         <RightCircles />
       </div>
       <div className="flex justify-between gap-3 mt-2">

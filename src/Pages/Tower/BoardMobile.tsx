@@ -196,9 +196,15 @@ export default function Board({
 
   const { rollDices } = useRollDices();
 
-  const [selectedRolls, setSelectedRolls] = useState(
-    player?.resources.rolls || 0
-  );
+  const [selectedRolls, setSelectedRolls] = useState(0);
+
+  useEffect(() => {
+    if (player) {
+      if (player?.resources.rolls > 0) {
+        setSelectedRolls(1);
+      }
+    }
+  }, [player]);
 
   const hasRolls = player?.resources.rolls && player?.resources.rolls > 0;
   const canAddRoll = hasRolls && selectedRolls < player?.resources.rolls;
