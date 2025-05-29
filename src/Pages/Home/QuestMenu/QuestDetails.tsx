@@ -20,8 +20,10 @@ function QuestDetails({
   slot,
   disable = false,
   noButton = false,
+  goBack,
 }: {
   onClose: VoidFunction;
+  goBack?: VoidFunction;
   questId: string;
   slot: number;
   disable?: boolean;
@@ -48,7 +50,7 @@ function QuestDetails({
     <div className="pt-4 px-4 max-h-[90vh] overflow-y-auto">
       <div className="flex justify-between w-full">
         {!noButton && (
-          <div className="" onClick={onClose}>
+          <div className="" onClick={goBack || onClose}>
             <GoBackButton />
           </div>
         )}

@@ -5,7 +5,15 @@ import QuestDetails from "./QuestDetails";
 import { quests } from "@/Constants/Quests";
 import usePlayer from "@/Hooks/usePlayer";
 
-function QuestMenu({ slot }: { slot: number }) {
+function QuestMenu({
+  slot,
+  onSwap,
+  swapQuestId,
+}: {
+  slot: number;
+  swapQuestId?: string;
+  onSwap?: VoidFunction;
+}) {
   const { player } = usePlayer();
   const [openQuest, setOpenQuest] = useState(false);
   const [selectedQuest, setSelectedQuest] = useState("");
@@ -59,10 +67,15 @@ function QuestMenu({ slot }: { slot: number }) {
           onClose={() => {
             setOpenQuest(false);
             setSelectedQuest("");
+            if (onSwap) {
+              onSwap();
+            }
           }}
           questId={selectedQuest}
           disable={
-            !isQuestAvailable(quests.find((q) => q.quest_id === selectedQuest)!)
+            !isQuestAvailable(
+              quests.find((q) => q.quest_id === selectedQuest)!
+            ) || swapQuestId === selectedQuest
           }
           slot={slot}
         />

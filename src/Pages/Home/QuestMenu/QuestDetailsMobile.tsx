@@ -19,8 +19,10 @@ function QuestDetailsMobile({
   questId,
   slot,
   disable,
+  goBack,
 }: {
   onClose: VoidFunction;
+  goBack?: VoidFunction;
   questId: string;
   slot: number;
   disable: boolean;
@@ -45,7 +47,7 @@ function QuestDetailsMobile({
   return (
     <div className="pt-4 px-4 h-screen overflow-y-scroll">
       <div className="flex justify-between w-[300px]">
-        <div className="" onClick={onClose}>
+        <div className="" onClick={goBack || onClose}>
           <GoBackButton />
         </div>
         {quest && (
@@ -60,10 +62,10 @@ function QuestDetailsMobile({
         <h2 className={Fonts.pip.h3.bold}>Rewards</h2>
         <div className="flex flex-wrap gap-3 mt-1">
           {quest &&
-            Object.entries(quest.rewards.fields).map(([key, value], index) => (
+            Object.entries(quest.rewards.fields).map(([key, value]) => (
               <div
                 className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
-                key={index}
+                key={key}
               >
                 <div
                   className={`h-[120px] flex justify-center items-center rounded-lg bg-pip-rose-tint mb-2 ${

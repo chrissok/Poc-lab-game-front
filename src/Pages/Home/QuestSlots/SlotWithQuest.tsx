@@ -24,7 +24,7 @@ const SlotWithQuest = ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   refetch: any;
 }) => {
-  const [openModal, setOpenModal] = useState(false);
+  const [openSwapModal, setOpenSwapModal] = useState(false);
   const [openAnimationModal, setOpenAnimationModal] = useState(false);
   const { startQuest } = useStartQuest(quest, slot);
   const { player } = useFetchPlayer();
@@ -45,7 +45,7 @@ const SlotWithQuest = ({
     event: React.MouseEvent<HTMLDivElement, MouseEvent>
   ) => {
     event.stopPropagation();
-    setOpenModal(true);
+    setOpenSwapModal(true);
   };
 
   if (!player) return null;
@@ -67,8 +67,8 @@ const SlotWithQuest = ({
           canStartQuest={canStartQuest}
           startQuestHandler={startQuestHandler}
           handleSwapQuest={handleSwapQuest}
-          openModal={openModal}
-          setOpenModal={setOpenModal}
+          openSwapModal={openSwapModal}
+          setOpenModal={setOpenSwapModal}
           openAnimationModal={openAnimationModal}
           setOpenAnimationModal={setOpenAnimationModal}
         />
@@ -79,8 +79,8 @@ const SlotWithQuest = ({
           canStartQuest={canStartQuest}
           startQuestHandler={startQuestHandler}
           handleSwapQuest={handleSwapQuest}
-          openModal={openModal}
-          setOpenModal={setOpenModal}
+          openSwapModal={openSwapModal}
+          setOpenModal={setOpenSwapModal}
           openAnimationModal={openAnimationModal}
           setOpenAnimationModal={setOpenAnimationModal}
         />
@@ -97,7 +97,7 @@ const DesktopSlot = ({
   canStartQuest,
   startQuestHandler,
   handleSwapQuest,
-  openModal,
+  openSwapModal,
   setOpenModal,
   openAnimationModal,
   setOpenAnimationModal,
@@ -107,7 +107,7 @@ const DesktopSlot = ({
   canStartQuest: boolean;
   startQuestHandler: () => void;
   handleSwapQuest: (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
-  openModal: boolean;
+  openSwapModal: boolean;
   setOpenModal: (open: boolean) => void;
   openAnimationModal: boolean;
   setOpenAnimationModal: (open: boolean) => void;
@@ -195,11 +195,15 @@ const DesktopSlot = ({
       </div>
 
       <Modal
-        isOpen={openModal}
+        isOpen={openSwapModal}
         closeModal={() => setOpenModal(false)}
         wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[720px] h-[768px]`}
       >
-        <QuestMenu slot={slot} />
+        <QuestMenu
+          slot={slot}
+          swapQuestId={questItem?.quest_id}
+          onSwap={() => setOpenModal(false)}
+        />
       </Modal>
 
       <Modal
@@ -234,7 +238,7 @@ const MobileSlot = ({
   canStartQuest,
   startQuestHandler,
   handleSwapQuest,
-  openModal,
+  openSwapModal: openModal,
   setOpenModal,
   openAnimationModal,
   setOpenAnimationModal,
@@ -244,7 +248,7 @@ const MobileSlot = ({
   canStartQuest: boolean;
   startQuestHandler: () => void;
   handleSwapQuest: (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
-  openModal: boolean;
+  openSwapModal: boolean;
   setOpenModal: (open: boolean) => void;
   openAnimationModal: boolean;
   setOpenAnimationModal: (open: boolean) => void;
@@ -336,7 +340,11 @@ const MobileSlot = ({
         closeModal={() => setOpenModal(false)}
         wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[720px] h-[768px]`}
       >
-        <QuestMenuMobile slot={slot} />
+        <QuestMenuMobile
+          slot={slot}
+          swapQuestId={questItem?.quest_id}
+          onSwap={() => setOpenModal(false)}
+        />
       </Modal>
 
       <Modal
