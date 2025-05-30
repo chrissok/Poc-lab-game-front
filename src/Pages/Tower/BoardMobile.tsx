@@ -202,13 +202,14 @@ export default function Board({
     if (player) {
       if (player?.resources.rolls > 0) {
         setSelectedRolls(1);
+      } else {
+        setSelectedRolls(0);
       }
     }
   }, [player]);
-
   const hasRolls = player?.resources.rolls && player?.resources.rolls > 0;
   const canAddRoll = hasRolls && selectedRolls < player?.resources.rolls;
-  const canTakeRoll = hasRolls && selectedRolls > 0;
+  const canTakeRoll = hasRolls && selectedRolls > 1;
 
   const handleDiceClick = async () => {
     setRoll(0);
@@ -236,9 +237,10 @@ export default function Board({
     }
   };
 
-  const handleCloseModal = () => {
+  const handleCloseModal = async () => {
     setOpenDiceModal(false);
     setShowGif(false); // Reset GIF state when modal closes
+    await refetch();
   };
 
   useEffect(() => {
@@ -488,11 +490,7 @@ export default function Board({
               ? "bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer border-[#005FCC]"
               : "cursor-not-allowed bg-[#97999c] border-[#4e5153]"
           }`}
-          onClick={
-            player?.resources.rolls && player?.resources.rolls > 0
-              ? handleDiceClick
-              : () => null
-          }
+          onClick={selectedRolls > 0 ? handleDiceClick : () => null}
         >
           <div
             className="absolute font-super-comic -top-[18px] right-0"

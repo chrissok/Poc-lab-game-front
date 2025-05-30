@@ -32,7 +32,10 @@ const SlotWithQuest = ({
 
   const questItem = quests.find((q) => q.quest_id === quest);
 
-  const startQuestHandler = async () => {
+  const startQuestHandler = async (
+    event: React.MouseEvent<HTMLDivElement, MouseEvent>
+  ) => {
+    event.stopPropagation();
     if (questItem?.quest_type === "instant") {
       await startQuest(() => setOpenAnimationModal(true), true);
     } else {
@@ -105,7 +108,9 @@ const DesktopSlot = ({
   slot: number;
   questItem: Quest | undefined;
   canStartQuest: boolean;
-  startQuestHandler: () => void;
+  startQuestHandler: (
+    event: React.MouseEvent<HTMLDivElement, MouseEvent>
+  ) => void;
   handleSwapQuest: (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
   openSwapModal: boolean;
   setOpenModal: (open: boolean) => void;
@@ -246,7 +251,9 @@ const MobileSlot = ({
   slot: number;
   questItem: Quest | undefined;
   canStartQuest: boolean;
-  startQuestHandler: () => void;
+  startQuestHandler: (
+    event: React.MouseEvent<HTMLDivElement, MouseEvent>
+  ) => void;
   handleSwapQuest: (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
   openSwapModal: boolean;
   setOpenModal: (open: boolean) => void;

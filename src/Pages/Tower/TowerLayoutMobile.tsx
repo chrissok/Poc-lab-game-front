@@ -59,7 +59,7 @@ function TowerLayoutMobile() {
       <div
         ref={boardContainerRef}
         className="h-[50vh] rounded-2xl border-[4px] border-white 
-				overflow-y-hidden overflow-x-hidden m-2"
+				overflow-y-scroll overflow-x-hidden m-2"
       >
         <BoardMobile
           isLoading={isLoading}
