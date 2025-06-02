@@ -22,16 +22,25 @@ function Onboarding({
 
   useEffect(() => {
     if (player || isLoading) return;
+
     const handleMintPlayer = async () => {
       setLoading(true);
+
       try {
         if (!account) {
           throw new Error("No wallet connected");
         }
         await mintPlayer(account.address);
+        console.log(isLoading, "isLoading");
+
+        console.log(player);
+
+        console.log("loading");
 
         await refetch(); // Refresh player data after minting
         setLoading(false);
+        console.log(player);
+
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } catch (err: any) {
         setError(err.message);
@@ -48,8 +57,8 @@ function Onboarding({
         isOpen={error !== ""}
         error={error}
       />
-      <div className="absolute left-[49%] bottom-1/2">
-        {loading && <Spinner />}
+      <div className="absolute left-[49%] bottom-1/2 z-[1000]">
+        {(loading || !player) && <Spinner />}
       </div>
       <div className="flex">
         <div className="w-1/4 relative flex-colF">
@@ -113,14 +122,18 @@ function Onboarding({
             </p>
           </div>
         </div>
-        <div
-          className={`bg-pip-yellow-base mt-2 rounded-lg text-center
+        {player && (
+          <div
+            className={`bg-pip-yellow-base mt-2 rounded-lg text-center
 						hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
 				w-[200px] top-1/2 left-[45%] h-[34px] border-pip-yellow-dark border-[2px] flex items-center justify-center absolute`}
-          onClick={() => setCloseOnboarding(true)}
-        >
-          Start Playing!
-        </div>
+            onClick={() => {
+              setCloseOnboarding(true);
+            }}
+          >
+            Start Playing!
+          </div>
+        )}
       </div>
     </>
   );

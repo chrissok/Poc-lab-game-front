@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useState } from "react";
 import ReactDOM from "react-dom";
 import CloseModalButton from "./CloseModalButton";
 
-type ModalProps = {
+export type ModalProps = {
   isOpen: boolean;
   closeModal: VoidFunction;
   children: ReactNode;

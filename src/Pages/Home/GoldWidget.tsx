@@ -81,9 +81,10 @@ function GoldWidget() {
           </div>
         </div>
         <div className="grid grid-cols-3 m-4 gap-4 xs	:grid-cols-2">
-          <GoldBuyItem amount={20} />
-          <GoldBuyItem amount={200} />
-          <GoldBuyItem amount={300} />
+          <GoldBuyItem goldAmount={100} suiAmount={1} />
+          <GoldBuyItem goldAmount={200} suiAmount={2} />
+          <GoldBuyItem goldAmount={300} suiAmount={5} />
+          <GoldBuyItem goldAmount={3000} suiAmount={10} />
         </div>
       </Modal>
     </>

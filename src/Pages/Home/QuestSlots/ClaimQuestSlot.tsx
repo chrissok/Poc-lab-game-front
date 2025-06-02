@@ -9,6 +9,7 @@ import { useState } from "react";
 import Modal from "@/Components/Modal";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { tw } from "@/Utils/tailwindIntel";
+import useGold from "@/Hooks/useGold";
 
 const ClaimQuestSlot = ({
   slot,
@@ -53,6 +54,7 @@ function DesktopSlot({
 }) {
   const [openModal, setOpenModal] = useState(false);
   const { player, refetch } = useFetchPlayer();
+  const { refetch: refetchGold } = useGold();
 
   const handleClaim = async () => {
     try {
@@ -63,9 +65,10 @@ function DesktopSlot({
           localStorage.removeItem(
             `${player?.id}_quest_slot_${slot}_receipt_id`
           );
-        }, 6000);
+        }, 11000);
       }
-      refetch();
+      await refetch();
+      await refetchGold();
     } catch (error) {
       console.log(error);
     }
@@ -121,7 +124,7 @@ function MobileSlot({
           localStorage.removeItem(
             `${player?.id}_quest_slot_${slot}_receipt_id`
           );
-        }, 6000);
+        }, 21000);
       }
       refetch();
     } catch (error) {

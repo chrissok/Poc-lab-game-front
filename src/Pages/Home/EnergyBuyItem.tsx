@@ -4,6 +4,8 @@ import { Events } from "@/TwClassnames/Events";
 import smallCoin from "./small_coin.png";
 import useRefreshEnergy from "@/Hooks/useRefreshEnergy";
 import useWindowWidth from "@/Hooks/useWindowWidth";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import useGold from "@/Hooks/useGold";
 
 type EnergyTypes = "small" | "medium" | "large";
 
@@ -12,12 +14,19 @@ const cost = { small: "30", medium: "50", large: "90" };
 
 function EnergyBuyItem({ type }: { type: EnergyTypes }) {
   const { refreshEnergy } = useRefreshEnergy();
+  const { gold } = useGold();
+  const { player } = useFetchPlayer();
 
   const isMobile = useWindowWidth();
 
   const handleClick = async () => {
     await refreshEnergy(type);
   };
+
+  const canBuy =
+    player?.resources.energy &&
+    player?.resources.energy < 100 &&
+    gold > cost[type];
 
   return (
     <div
@@ -43,71 +52,67 @@ function EnergyBuyItem({ type }: { type: EnergyTypes }) {
       </div>
 
       <div
-        className={`bg-pip-yellow-base mt-2 rounded-lg text-center
-								hover:bg-[#E6E6E6] ${Events.Hover}
-							transition-all duration-300 ease-in-out relative
-						w-full h-[34px] border-pip-yellow-dark border-[2px]s flex items-center justify-center`}
-        onClick={handleClick}
+        className={`mt-2 rounded-lg text-center transition-all duration-300 ease-in-out relative w-full h-[34px] border-[2px] flex items-center justify-center
+          ${
+            canBuy
+              ? `bg-pip-yellow-base hover:bg-[#E6E6E6] ${Events.Hover} border-pip-yellow-dark`
+              : "bg-gray-300 border-gray-400 cursor-not-allowed opacity-75"
+          }`}
+        onClick={canBuy ? handleClick : undefined}
       >
-        <svg
-          width="101"
-          height="34"
-          viewBox="0 0 101 34"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute left-[0.7%]"
-        >
-          <g style={{ mixBlendMode: "hard-light" }}>
-            <rect
-              x="89.7417"
-              y="-69.8828"
-              width="13"
-              height="248"
-              transform="rotate(30 89.7417 -69.8828)"
-              fill="white"
-              fillOpacity="0.4"
-            />
-          </g>
-        </svg>
-
-        <svg
-          width="113"
-          height="34"
-          viewBox="0 0 113 34"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="absolute left-[1%]"
-        >
-          <g style={{ mixBlendMode: "hard-light" }}>
-            <rect
-              x="101"
-              y="-63.3828"
-              width="13"
-              height="248"
-              transform="rotate(30 101 -63.3828)"
-              fill="white"
-              fillOpacity="0.6"
-            />
-          </g>
-        </svg>
+        {/* Shine effects only when enabled */}
+        {canBuy && (
+          <>
+            <svg
+              width="101"
+              height="34"
+              // ... existing props ...
+              className="absolute left-[0.7%]"
+            >
+              {/* ... existing content ... */}
+            </svg>
+            <svg
+              width="113"
+              height="34"
+              // ... existing props ...
+              className="absolute left-[1%]"
+            >
+              {/* ... existing content ... */}
+            </svg>
+          </>
+        )}
 
         {isMobile ? (
           <div className="flex items-center gap-1">
             <div
-              className={`${Fonts.Headings.Subtitle.Book} text-pip-yellow-dark py-2`}
+              className={`${Fonts.Headings.Subtitle.Book} ${
+                canBuy ? "text-pip-yellow-dark" : "text-gray-500"
+              } py-2`}
             >
               Buy for {cost[type]}
             </div>
-            <img src={smallCoin} width={18} height={18} />
+            <img
+              src={smallCoin}
+              width={18}
+              height={18}
+              className={canBuy ? "" : "opacity-60"}
+            />
           </div>
         ) : (
           <div className="flex items-center gap-1">
             <div
-              className={`${Fonts.Headings.Subtitle.Book} text-pip-yellow-dark py-2`}
+              className={`${Fonts.Headings.Subtitle.Book} ${
+                canBuy ? "text-pip-yellow-dark" : "text-gray-500"
+              } py-2`}
             >
               Buy for {cost[type]}
             </div>
-            <img src={smallCoin} width={18} height={18} />
+            <img
+              src={smallCoin}
+              width={18}
+              height={18}
+              className={canBuy ? "" : "opacity-60"}
+            />
           </div>
         )}
       </div>

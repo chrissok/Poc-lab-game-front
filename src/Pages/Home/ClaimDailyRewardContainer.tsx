@@ -7,12 +7,14 @@ import { Events } from "@/TwClassnames/Events";
 import { Fonts } from "@/TwClassnames/Fonts";
 import { useState, useEffect } from "react";
 import ErrorModal from "@/Components/ErrorModal";
+import SuccessModal from "@/Components/SuccessModal";
 
 function ClaimDailyRewardContainer() {
   const { player, isLoading: isLoadingPlayer } = usePlayer();
   const { claimDailyReward } = useClaimDailyReward();
   const { claims } = useGetClaims();
   const [loadingClaim, setLoadingClaim] = useState(false);
+  const [openSuccessModal, setOpenSuccessModal] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState("");
   const [error, setError] = useState("");
   const [disabled, setDisabled] = useState(false);
@@ -70,6 +72,7 @@ function ClaimDailyRewardContainer() {
     try {
       await claimDailyReward();
       setLoadingClaim(false);
+      setOpenSuccessModal(true);
       setError("");
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
@@ -171,6 +174,11 @@ function ClaimDailyRewardContainer() {
           </div>
         </div>
       </div>
+      <SuccessModal
+        isOpen={openSuccessModal}
+        closeModal={() => setOpenSuccessModal(false)}
+        text="Claimed Reward!"
+      />
     </>
   );
 }

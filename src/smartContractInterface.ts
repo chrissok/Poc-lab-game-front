@@ -2,6 +2,8 @@ const packageId = import.meta.env.VITE_PACKAGE_ID;
 export const playerObjectId = import.meta.env.VITE_PLAYER_OBJECT_ADDRESS;
 export const questManagerId = import.meta.env.VITE_QUEST_MANAGER_ADDRESS;
 export const goldManagerId = import.meta.env.VITE_GOLD_MANAGER_ADDRESS;
+export const playerManagerId = import.meta.env
+  .VITE_PLAYER_MANAGER_OBJECT_ADDRESS;
 export const claimsId = import.meta.env.VITE_CLAIMS_ADDRESS;
 
 // This should come from our backend
@@ -37,3 +39,6 @@ export const SUI_RANDOM_OBJECT_ID =
 
 export const refreshEnergyStruct = (energyType: "small" | "medium" | "large") =>
   `${packageId}::${playerModule}::refresh_energy_${energyType}`;
+
+export const refreshFocusStruct = (focusType: "small" | "medium" | "large") =>
+  `${packageId}::${playerModule}::refresh_focus_${focusType}`;

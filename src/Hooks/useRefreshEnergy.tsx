@@ -43,38 +43,23 @@ function useRefreshEnergy() {
       }
 
       const tx = new Transaction();
-      let operationCoinId: string;
 
-      // Check if we need to merge coins
-      const hasAdequateCoin = coins.some(
-        (c) => BigInt(c.balance) >= requiredCost
-      );
+      // Merge all coins into the first one
+      const [primaryCoin, ...coinsToMerge] = coins;
 
-      if (!hasAdequateCoin) {
-        // Merge all coins into the first one
-        const [primaryCoin, ...coinsToMerge] = coins;
-        operationCoinId = primaryCoin.coinObjectId;
-
-        coinsToMerge.forEach((coin) => {
-          tx.moveCall({
-            target: "0x2::coin::join",
-            typeArguments: [goldCoinType],
-            arguments: [
-              tx.object(primaryCoin.coinObjectId),
-              tx.object(coin.coinObjectId),
-            ],
-          });
+      coinsToMerge.forEach((coin) => {
+        tx.moveCall({
+          target: "0x2::coin::join",
+          typeArguments: [goldCoinType],
+          arguments: [
+            tx.object(primaryCoin.coinObjectId),
+            tx.object(coin.coinObjectId),
+          ],
         });
-      } else {
-        // Use the first adequate coin
-        const adequateCoin = coins.find(
-          (c) => BigInt(c.balance) >= requiredCost
-        )!;
-        operationCoinId = adequateCoin.coinObjectId;
-      }
+      });
 
       // Split required amount from the operation coin
-      const [goldCoin] = tx.splitCoins(tx.object(operationCoinId), [
+      const [goldCoin] = tx.splitCoins(tx.object(coins[0].coinObjectId), [
         tx.pure.u64(requiredCost.toString()),
       ]);
 

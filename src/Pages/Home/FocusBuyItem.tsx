@@ -2,8 +2,8 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import focusPotion from "./focus-big.png";
 import { Events } from "@/TwClassnames/Events";
 import smallCoin from "./small_coin.png";
-import useRefreshEnergy from "@/Hooks/useRefreshEnergy";
 import useWindowWidth from "@/Hooks/useWindowWidth";
+import useRefreshFocus from "@/Hooks/useRefreshFocus";
 
 type FocusTypes = "small" | "medium" | "large";
 
@@ -11,12 +11,12 @@ const amount = { small: "25", medium: "50", large: "100" };
 const cost = { small: "30", medium: "50", large: "90" };
 
 function FocusBuyItem({ type }: { type: FocusTypes }) {
-  const { refreshEnergy } = useRefreshEnergy();
+  const { refreshFocus } = useRefreshFocus();
 
   const isMobile = useWindowWidth();
 
   const handleClick = async () => {
-    await refreshEnergy(type);
+    await refreshFocus(type);
   };
 
   return (

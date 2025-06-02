@@ -4,7 +4,7 @@ import {
   useSuiClient,
   useCurrentAccount,
 } from "@mysten/dapp-kit";
-import { goldManagerId, buyGoldStruct } from "@/smartContractInterface"; // Changed to function reference
+import { goldManagerId, buyGoldStruct } from "@/smartContractInterface";
 import useGold from "./useGold";
 import useFetchPlayer from "./useFetchPlayer";
 
@@ -18,38 +18,51 @@ function useBuyGold() {
   const buyGold = async (amount: number) => {
     try {
       if (!player || !account) throw new Error("Player or account not found");
-      const requiredCost = amount * 1_000_000_000; // 1 SUI = 1e9 MIST
 
-      // Get all SUI coins and select ones with sufficient balance
+      // Use BigInt for precise arithmetic
+      const requiredCost = amount * 1_000_000_000;
+
+      const GAS_BUDGET = 50_000_000; // Reserve 0.05 SUI for gas
+
+      // Get all SUI coins
       const { data: coins } = await client.getCoins({
         owner: account.address,
         coinType: "0x2::sui::SUI",
       });
-
-      // Check if user has enough balance
+      // Calculate total balance
       const totalBalance = coins.reduce(
-        (sum, coin) => sum + Number(coin.balance),
-        0
+        (sum, coin) => sum + BigInt(coin.balance),
+        0n
       );
-      if (totalBalance < requiredCost) {
-        throw new Error("Insufficient SUI balance");
-      }
 
+      // Check sufficient balance (payment + gas)
+      if (totalBalance < requiredCost + GAS_BUDGET) {
+        throw new Error("Insufficient balance to cover payment and gas");
+      }
       const tx = new Transaction();
 
-      // Use the first coin as gas payment (will handle merging if needed)
-      const [paymentCoin] = tx.splitCoins(tx.gas, [
+      tx.setGasBudget(Number(GAS_BUDGET));
+
+      const [primaryCoin, ...coinsToMerge] = coins;
+      const primaryCoinRef = tx.object(primaryCoin.coinObjectId);
+
+      console.log(coinsToMerge);
+
+      // Split required amount from primary coin
+      const [splitCoin] = tx.splitCoins(primaryCoinRef, [
         tx.pure.u64(requiredCost.toString()),
+        GAS_BUDGET,
       ]);
 
-      // Main transaction logic - verify argument order matches contract function
-      tx.moveCall({
-        target: buyGoldStruct, // Should be formatted as "package::module::function"
-        arguments: [
-          tx.object(goldManagerId), // Typically the first argument is the admin/cap object
-          paymentCoin, // Payment coin should match contract parameter order
-        ],
+      console.log(splitCoin, "splitCoin");
+
+      // Use the split coin for payment
+      const goldBought = tx.moveCall({
+        target: buyGoldStruct,
+        arguments: [tx.object(goldManagerId), splitCoin],
       });
+
+      tx.transferObjects([goldBought], tx.pure.address(account.address));
 
       // Sign and execute
       const { bytes, signature } = await signTransaction({
@@ -66,12 +79,13 @@ function useBuyGold() {
       await refetchPlayer();
       await refetchGold();
     } catch (err) {
-      console.error("Transaction failed:", err);
-      throw err;
+      throw new Error(
+        err instanceof Error ? err.message : "Transaction failed"
+      );
     }
   };
 
-  return { buyGold }; // Fixed function name
+  return { buyGold };
 }
 
 export default useBuyGold;
