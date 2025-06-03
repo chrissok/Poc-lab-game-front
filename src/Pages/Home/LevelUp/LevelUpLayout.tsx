@@ -7,16 +7,14 @@ import diamondSrc from "./diamond.png";
 import lightningIcon from "./lightning.png";
 import useLevelUp from "@/Hooks/useLevelUp";
 import { xpToLevelUp } from "@/Hooks/useXp";
-import { Player } from "@/vite-env";
 import Spinner from "@/Components/Spinner";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 function LevelUpLayout({
-  player,
   levels,
   percentage,
   onSuccess,
 }: {
   levels: number;
-  player: Player;
   percentage: number;
   onSuccess: VoidFunction;
 }) {
@@ -27,15 +25,17 @@ function LevelUpLayout({
   const [allocatedPoints, setAllocatedPoints] = useState(0);
   const pointsToAllocate = levels * 4;
 
+  const { player } = useFetchPlayer();
+
   const { levelUp } = useLevelUp();
 
-  const initialStats = player.stats;
+  const initialStats = player?.stats;
 
   const [stats, setStats] = useState({
-    saltiness: player.stats.saltiness,
-    sourness: player.stats.sourness,
-    sweetness: player.stats.sweetness,
-    spicy: player.stats.spicy,
+    saltiness: player?.stats.saltiness,
+    sourness: player?.stats.sourness,
+    sweetness: player?.stats.sweetness,
+    spicy: player?.stats.spicy,
   });
 
   const [progressPercentage, setProgressPercentage] = useState(0);
@@ -54,6 +54,18 @@ function LevelUpLayout({
 
   const handleConfirm = async () => {
     setLoading(true);
+    if (
+      !initialStats ||
+      !stats.saltiness ||
+      !stats.sweetness ||
+      !stats.sourness ||
+      !stats.spicy ||
+      !initialStats.saltiness ||
+      !initialStats.sweetness ||
+      !initialStats.sourness ||
+      !initialStats.spicy
+    )
+      return;
     try {
       const pointsAdded = {
         saltiness: Math.abs(stats.saltiness - initialStats.saltiness),
@@ -78,6 +90,8 @@ function LevelUpLayout({
       setError(true);
     }
   };
+
+  if (!player) return <Spinner />;
 
   if (loading)
     return (
@@ -107,11 +121,7 @@ function LevelUpLayout({
         >
           Success!
         </div>
-        <Button
-          disabled={allocatedPoints !== pointsToAllocate}
-          label="Go Back"
-          onClick={() => onSuccess()}
-        />
+        <Button label="Keep Playing!" onClick={() => onSuccess()} />
       </div>
     );
 

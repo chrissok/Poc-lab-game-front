@@ -61,11 +61,6 @@ function DesktopSlot({
       const response = await claimReceipt();
       if (response) {
         setOpenModal(true);
-        setTimeout(() => {
-          localStorage.removeItem(
-            `${player?.id}_quest_slot_${slot}_receipt_id`
-          );
-        }, 11000);
       }
       await refetch();
       await refetchGold();
@@ -97,7 +92,16 @@ function DesktopSlot({
         isOpen={openModal}
         wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit`}
       >
-        {openModal && <AnimationModal questItem={quest} />}
+        {openModal && (
+          <AnimationModal
+            questItem={quest}
+            onClose={() =>
+              localStorage.removeItem(
+                `${player?.id}_quest_slot_${slot}_receipt_id`
+              )
+            }
+          />
+        )}
       </Modal>
     </>
   );

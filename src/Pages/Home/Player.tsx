@@ -2,7 +2,7 @@ import Spinner from "@/Components/Spinner";
 import StatBox from "./StatBox";
 import FocusProgressBar from "./FocusProgressBar";
 import EnergyProgressBar from "./EnergyProgressBar";
-import rollIcon from "./roll-icon.png";
+import dice from "./dice.png";
 import GoldWidget from "./GoldWidget";
 import avatar from "./bear.png";
 import background from "./background.png";
@@ -39,7 +39,7 @@ function Player() {
         <div className="flex items-center gap-16 ml-28">
           <FocusProgressBar />
           <div className="flex flex-col items-center ">
-            <img src={rollIcon} />
+            <img src={dice} width={44} height={45} />
             <p
               className={`absolute ${Fonts.pip.super_cartoon.h4} top-[60%]`}
               style={{
@@ -62,7 +62,7 @@ function Player() {
           <div className="flex flex-col">
             <div className="flex flex-col gap-y-4">
               {Object.entries(player.stats).map(([key, value]) => (
-                <StatBox stat={key} value={value.toString()} key={key} />
+                <StatBox stat={key} value={value?.toString() || ""} key={key} />
               ))}
             </div>
           </div>

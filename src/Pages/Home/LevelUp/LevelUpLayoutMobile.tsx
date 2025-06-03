@@ -131,11 +131,7 @@ function LevelUpLayoutMobile({
         >
           Success!
         </div>
-        <Button
-          disabled={allocatedPoints !== pointsToAllocate}
-          label="Go Back"
-          onClick={() => onSuccess()}
-        />
+        <Button label="Keep Playing!" onClick={() => onSuccess()} />
       </div>
     );
 

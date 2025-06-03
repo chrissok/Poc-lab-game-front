@@ -10,11 +10,7 @@ const App: React.FC = () => {
   const isMobile = useWindowWidth();
 
   if (!account) {
-    return (
-      <div className="flex-grow">
-        <Login />
-      </div>
-    );
+    return <Login />;
   }
 
   return (

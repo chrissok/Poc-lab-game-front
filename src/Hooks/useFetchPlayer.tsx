@@ -35,10 +35,10 @@ type PlayerObject = {
 };
 
 export type Stats = {
-  sweetness: number;
-  sourness: number;
-  saltiness: number;
-  spicy: number;
+  sweetness: number | undefined;
+  sourness: number | undefined;
+  saltiness: number | undefined;
+  spicy: number | undefined;
 };
 
 export type Resources = {
@@ -95,10 +95,7 @@ function useFetchPlayer() {
       const moveStruct = resp.data[0].data as SuiObjectData;
 
       if (!isMoveObject(moveStruct?.content)) {
-        console.error(
-          "Content is not a move object",
-          moveStruct?.content
-        );
+        console.error("Content is not a move object", moveStruct?.content);
         return null;
       }
 
@@ -115,7 +112,8 @@ function useFetchPlayer() {
         } as Stats,
         resources: {
           energy: Number(playerObject.fields.resources.fields.energy),
-          last_energy_update: playerObject.fields.resources.fields.last_energy_update,
+          last_energy_update:
+            playerObject.fields.resources.fields.last_energy_update,
           focus: Number(playerObject.fields.resources.fields.focus),
           max_energy: Number(playerObject.fields.resources.fields.max_energy),
           max_focus: Number(playerObject.fields.resources.fields.max_focus),

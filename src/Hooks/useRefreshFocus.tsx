@@ -6,9 +6,9 @@ import {
 } from "@mysten/dapp-kit";
 import {
   goldManagerId,
-  refreshEnergyStruct,
   goldCoinType,
   playerManagerId,
+  refreshFocusStruct,
 } from "@/smartContractInterface";
 import useGold from "./useGold";
 import useFetchPlayer from "./useFetchPlayer";
@@ -78,10 +78,9 @@ function useRefreshFocus() {
         tx.pure.u64(requiredCost.toString()),
       ]);
 
-      console.log(coins);
       // Main transaction logic
       tx.moveCall({
-        target: refreshEnergyStruct(focusType),
+        target: refreshFocusStruct(focusType),
         arguments: [
           tx.object(player.id),
           goldCoin,
@@ -104,9 +103,9 @@ function useRefreshFocus() {
 
       await refetchPlayer();
       await refetchGold();
-    } catch (err) {
-      console.error("Transaction failed:", err);
-      throw err;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      throw new Error(err);
     }
   };
 

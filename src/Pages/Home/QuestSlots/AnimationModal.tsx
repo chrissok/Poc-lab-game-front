@@ -12,6 +12,7 @@ import blue_background from "./blue-background.png";
 import { tw } from "@/Utils/tailwindIntel";
 import ReactConfetti from "react-confetti";
 import useXp, { xpToLevelUp } from "@/Hooks/useXp";
+import Button from "@/Components/Button";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -19,7 +20,13 @@ const rewardsStyles = {
   xp: { bg: tw`bg-pip-rose-tint`, icon: xpIcon },
 };
 
-function AnimationModal({ questItem }: { questItem?: Quest }) {
+function AnimationModal({
+  questItem,
+  onClose,
+}: {
+  questItem?: Quest;
+  onClose?: VoidFunction;
+}) {
   const [showSpinner, setShowSpinner] = useState(true);
   const [progressPercentage, setProgressPercentage] = useState(0);
   const { player, refetch } = usePlayer();
@@ -131,6 +138,7 @@ function AnimationModal({ questItem }: { questItem?: Quest }) {
               src={blue_background}
               className="absolute top-0 left-0 z-[-1] rounded-t-3xl"
             />
+            {onClose && <Button onClick={onClose} label="Keep Playing!" />}
           </>
         )}
       </div>

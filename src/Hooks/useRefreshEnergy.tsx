@@ -8,10 +8,11 @@ import {
   goldManagerId,
   refreshEnergyStruct,
   goldCoinType,
+  playerManagerId,
 } from "@/smartContractInterface";
-import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useGold from "./useGold";
 import useFetchPlayer from "./useFetchPlayer";
+import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 
 const cost = { small: 30, medium: 50, large: 90 };
 
@@ -69,6 +70,7 @@ function useRefreshEnergy() {
         arguments: [
           tx.object(player.id),
           goldCoin,
+          tx.object(playerManagerId),
           tx.object(goldManagerId),
           tx.object(SUI_CLOCK_OBJECT_ID),
         ],
