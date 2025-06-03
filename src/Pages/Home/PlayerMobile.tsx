@@ -102,7 +102,7 @@ function PlayerMobile() {
           <div className="flex justify-between flex-col">
             <div className="flex flex-col gap-y-3">
               {Object.entries(player.stats).map(([key, value]) => (
-                <StatBox stat={key} value={value.toString()} key={key} />
+                <StatBox stat={key} value={value?.toString() || ""} key={key} />
               ))}
             </div>
           </div>

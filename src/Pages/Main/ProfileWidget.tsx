@@ -77,7 +77,6 @@ function ProfileWidget() {
         wrapperStyle={tw`bg-white p-8 rounded-3xl w-[488px] h-fit`}
       >
         <LevelUpLayout
-          player={player}
           onSuccess={() => setOpenModal(false)}
           levels={levels}
           percentage={percentage}
