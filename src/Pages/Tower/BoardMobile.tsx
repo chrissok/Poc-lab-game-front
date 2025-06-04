@@ -216,9 +216,8 @@ export default function Board({
     setError("");
     if (!player) return;
     try {
-      const rollEvent = await rollDices(player.resources.rolls);
+      const rollEvent = await rollDices(selectedRolls);
       if (!rollEvent) return;
-      console.log(rollEvent, "rollEvent");
       setPastPosition(currentPosition || 0);
       setRoll(Number(rollEvent[rollEvent.length - 1].parsedJson.roll));
       setOpenDiceModal(true);
@@ -520,7 +519,7 @@ export default function Board({
           +
         </div>
       </div>
-      {player?.resources.rolls && player.resources.rolls > 1 && (
+      {/* {player?.resources.rolls && player.resources.rolls > 1 && (
         <p
           className="font-super-comic text-red-600"
           style={{
@@ -531,7 +530,7 @@ export default function Board({
         >
           {player?.resources.rolls}
         </p>
-      )}
+      )} */}
     </>
   );
 }

@@ -1,129 +1,57 @@
-import { Fonts } from "@/TwClassnames/Fonts";
+import Spinner from "@/Components/Spinner";
+import { usePlayerLeaderboard } from "@/Hooks/usePlayersLeaderboard";
 import { truncateAddress } from "@/Utils/format";
-import avatarImage from "./bearSmall.png";
 
-function LeaderboardMobile() {
-  // const { data, isLoading, isError } = useQuery({
-  //   queryKey: ["players"],
-  //   queryFn: fetchPlayers,
-  // });
-  const data = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+function Leaderboard() {
+  const { data: playersLeaderBoard, isLoading: isLoadingLeaderboard } =
+    usePlayerLeaderboard();
+
+  const sortedPlayers = playersLeaderBoard
+    ?.slice() // make a shallow copy to avoid mutating original
+    .sort((a, b) => {
+      if (b.level !== a.level) {
+        return b.level - a.level;
+      }
+      return b.xp - a.xp;
+    });
 
   return (
-    <>
-      <div className="flex flex-col max-h-[75vh]">
-        <div className="">
-          <div className="flex flex-col">
-            <div className="mx-auto">
-              <img
-                src={avatarImage}
-                width={68}
-                height={78}
-                className="object-cover rotate-[28deg]"
-              />
-              <div className="flex gap-2 mt-3">
-                <div className="rounded-full bg-shadow w-[35px] h-[35px] text-center flex items-center justify-center">
-                  <p className={Fonts.Display.Display3.Light}>1</p>
-                </div>
-                <div className="flex flex-col gap-y-1">
-                  <p className={Fonts.Text.Paragraph.Medium}>
-                    {truncateAddress(
-                      "0x3facd6eb8fe07a293c9315485ec1c77c38d7d28112cfec394b9b23da0599ce52"
-                    )}
-                  </p>
-                  <p
-                    className={`${Fonts.Text.Paragraph.Medium} text-low-contrast`}
-                  >
-                    1000 XP
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="">
-              <img
-                src={avatarImage}
-                width={68}
-                height={78}
-                className="object-cover rotate-[-13deg]"
-              />
-              <div className="flex gap-2 mt-3">
-                <div className="rounded-full bg-shadow w-[35px] h-[35px] text-center flex items-center justify-center">
-                  <p className={Fonts.Display.Display3.Light}>1</p>
-                </div>
-                <div className="flex flex-col gap-y-1">
-                  <p className={Fonts.Text.Paragraph.Medium}>
-                    {truncateAddress(
-                      "0x3facd6eb8fe07a293c9315485ec1c77c38d7d28112cfec394b9b23da0599ce52"
-                    )}
-                  </p>
-                  <p
-                    className={`${Fonts.Text.Paragraph.Medium} text-low-contrast`}
-                  >
-                    1000 XP
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="relative">
-              <div className="h-[130px]">
-                <div className="absolute right-[15%] top-[-20%]">
-                  <img
-                    src={avatarImage}
-                    width={68}
-                    height={78}
-                    className=" object-cover  rotate-[28deg]"
-                  />
-                  <div className="flex gap-2 mt-3">
-                    <div className="rounded-full bg-shadow w-[35px] h-[35px] text-center flex items-center justify-center">
-                      <p className={Fonts.Display.Display3.Light}>1</p>
-                    </div>
-                    <div className="flex flex-col gap-y-1">
-                      <p className={Fonts.Text.Paragraph.Medium}>
-                        {truncateAddress(
-                          "0x3facd6eb8fe07a293c9315485ec1c77c38d7d28112cfec394b9b23da0599ce52"
-                        )}
-                      </p>
-                      <p
-                        className={`${Fonts.Text.Paragraph.Medium} text-low-contrast`}
-                      >
-                        1000 XP
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <div className="rounded-2xl bg-gradient-to-b from-[#f9fbff] to-[#c6e1ff] pt-12 h-screen">
+      <div className="flex flex-col gap-4 bg-white w-[95%] mx-auto rounded-t-2xl">
+        <div className="w-full bg-pip-gray-100 flex justify-end items-center px-4 py-2 rounded-t-2xl gap-6">
+          <div className=""></div>
+          <div className="font-funnel-medium text-pip-dark-400 mr-4">
+            PLAYER
           </div>
+          <div className="font-funnel-medium text-pip-dark-400">XP</div>
+          <div className="font-funnel-medium text-pip-dark-400">LEVEL</div>
         </div>
-        <div className="">
-          <h1 className={Fonts.Headings.Subtitle.Book}>Players Leaderboard</h1>
-          <div className="overflow-y-scroll max-h-full pr-10">
-            {data?.map((_, index) => (
+
+        {/* Scrollable player list */}
+        <div className="overflow-y-auto h-[60vh]">
+          {isLoadingLeaderboard ? (
+            <Spinner />
+          ) : (
+            sortedPlayers?.map((player, i) => (
               <div
-                className="flex p-3 mb-3 rounded-md justify-between items-center"
-                key={index}
+                key={i}
+                className="p-4 flex bg-white justify-between items-center border-b"
               >
-                <div className={Fonts.Text.Paragraph.Medium}> 1</div>
-                <div className="rounded-full w-[34px] h-[34px] bg-low-contrast"></div>
-                <div className={Fonts.Text.Paragraph.Medium}>
-                  {truncateAddress(
-                    "0x3facd6eb8fe07a293c9315485ec1c77c38d7d28112cfec394b9b23da0599ce52"
-                  )}
-                </div>
-                <div>
-                  <p
-                    className={`${Fonts.Text.Paragraph.Medium} text-low-contrast`}
-                  >
-                    {100} XP
-                  </p>
-                </div>
+                <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
+                <p className="font-funnel-medium text-base">
+                  {truncateAddress(player.player_address)}
+                </p>
+                <p className="font-funnel-medium text-base text-center">
+                  {player.xp}
+                </p>
+                <p className="font-funnel-medium">{player.level}</p>
               </div>
-            ))}
-          </div>
+            ))
+          )}
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
-export default LeaderboardMobile;
+export default Leaderboard;

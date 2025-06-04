@@ -46,17 +46,26 @@ function DesktopSlot({
     <>
       <div
         className="w-[164px] h-[184px]
-			border-[4px] border-pip-white bg-pip-dark-400 p-4
+			border-[4px] border-[#6C7278] bg-[#2C2C30] p-4
 			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2"
       >
         <div
           onClick={() => setOpenModal(true)}
           className={`rounded-2xl p-3 px-6 flex flex-col gap-y-[10px] items-center w-[170px] ${Events.Hover}`}
         >
-          <img src={PlusIcon} className="w-[40px] h-[40px]" />
-          <p className={`${Fonts.Headings.Subtitle.Book} text-pip-white`}>
-            Add Quest
-          </p>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+          >
+            <path
+              d="M25.8824 14.1176V0H14.1176V14.1176H0V25.8824H14.1176V40H25.8824V25.8824H40V14.1176H25.8824Z"
+              fill="#FBFBFB"
+            />
+          </svg>
+          <p className={`font-super-comic text-pip-white`}>Add Quest</p>
         </div>
       </div>
       <Modal
@@ -83,7 +92,7 @@ function MobileSlot({
     <>
       <div
         className="w-[123px] h-[124px]
-			border-[4px] border-pip-white bg-pip-dark-400 p-4
+			border-[4px] border-[#6C7278] bg-[#2C2C30] p-4
 			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2"
       >
         <div

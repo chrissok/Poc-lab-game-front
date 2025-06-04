@@ -1,6 +1,7 @@
 import { quests } from "@/Constants/Quests";
 import { Events } from "@/TwClassnames/Events";
 import { Fonts } from "@/TwClassnames/Fonts";
+import bg from "./quest-card.png";
 
 function QuestItem({
   onClick,
@@ -15,15 +16,16 @@ function QuestItem({
       className="flex flex-col gap-y-3 w-[213px] h-[223px] border-[2px] border-[#EFEFEF] 
 		rounded-xl items-center justify-center p-5 relative"
     >
-      <p className={`${Fonts.pip.super_cartoon.h4} h-[63px] text-center`}>
+      <img className="absolute w-full h-full z-0" src={bg} />
+      <p className={`${Fonts.pip.super_cartoon.h4} h-[63px] text-center z-10`}>
         {quest?.name}
       </p>
       <div
         onClick={onClick}
         className={`bg-pip-yellow-base mt-2 rounded-lg text-center
-              hover:bg-[#E6E6E6] ${Events.Hover}
-					  transition-all duration-300 ease-in-out
-					w-full h-[34px] border-pip-yellow-dark border-[2px]s flex items-center justify-center`}
+					hover:bg-[#E6E6E6] ${Events.Hover}
+					transition-all duration-300 ease-in-out
+					w-full h-[34px] border-pip-yellow-dark border-[2px]s flex items-center justify-center z-10`}
       >
         <svg
           width="101"
@@ -68,12 +70,12 @@ function QuestItem({
         </svg>
 
         <p
-          className={`${Fonts.Headings.Subtitle.Book} text-pip-yellow-dark py-2`}
+          className={`${Fonts.Headings.Subtitle.Book} text-pip-yellow-dark py-2 z-10`}
         >
           Explore
         </p>
       </div>
-      <div className="">
+      <div className="z-10">
         {quest?.quest_type === "instant" && (
           <p className={`${Fonts.pip.caption.medium}`}>Instant earning</p>
         )}

@@ -18,6 +18,7 @@ import ReactConfetti from "react-confetti";
 import useRollDices, { PlayerMovedEvent } from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import Spinner from "@/Components/Spinner";
+import ErrorModal from "@/Components/ErrorModal";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
@@ -181,7 +182,8 @@ export default function Board({
   const [pastPosition, setPastPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
   const { player, refetch } = useFetchPlayer();
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
+  const [errorModal, setErrorModal] = useState(false);
 
   const minX = Math.min(...slots.map((s) => s.x));
   const minY = Math.min(...slots.map((s) => s.y));
@@ -209,6 +211,8 @@ export default function Board({
 
   const handleDiceClick = async () => {
     setRoll(0);
+    setErrorModal(false);
+    setError("");
     if (!player) return;
     try {
       const rollEvent = await rollDices(selectedRolls);
@@ -222,10 +226,10 @@ export default function Board({
       );
       setMultipleRolls(rollEvent);
       await refetch();
-    } catch (error) {
-      console.log(error, "error");
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (error: any) {
       setOpenDiceModal(false);
-      setError(true);
+      setError(error.message);
     }
   };
 
@@ -509,13 +513,11 @@ export default function Board({
           )}
         </div>
       </Modal>
-      <Modal
-        isOpen={error}
-        closeModal={() => setError(false)}
-        wrapperStyle="w-[326px] h-[326px] bg-white rounded-xl p-4"
-      >
-        Error
-      </Modal>
+      <ErrorModal
+        isOpen={errorModal}
+        closeModal={() => setErrorModal(false)}
+        error={error}
+      />
     </>
   );
 }

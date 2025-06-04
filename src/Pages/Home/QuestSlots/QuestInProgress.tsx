@@ -97,7 +97,7 @@ function DesktopProgressSlot({
           e.stopPropagation();
           setOpenDetails(true);
         }}
-        className="w-[164px] h-[184px] border-[4px] border-pip-gray-200 bg-pip-white 
+        className="w-[164px] h-[184px] bg-gradient-to-b from-blue-200 to-white 
 			backdrop-blur-lg rounded-2xl flex flex-col justify-between items-center cursor-pointer"
       >
         <div
@@ -161,7 +161,7 @@ function MobileProgressSlot({
           e.stopPropagation();
           setOpenDetails(true);
         }}
-        className="w-[123px] h-[124px] border-[4px] border-pip-gray-200 bg-pip-white p-4
+        className="w-[123px] h-[124px] bg-gradient-to-b from-blue-200 to-white p-4
 			 backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center cursor-pointer"
       >
         <img src={chestIcon} width={40} height={42} />

@@ -122,7 +122,7 @@ const DesktopSlot = ({
   return (
     <>
       <div
-        className="w-[164px] h-[184px] border-[4px] border-pip-gray-200 bg-pip-white p-4 cursor-pointer
+        className="w-[164px] h-[184px]  bg-gradient-to-b from-blue-200 to-white p-4 cursor-pointer
         backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
         onClick={(e) => {
           e.stopPropagation();

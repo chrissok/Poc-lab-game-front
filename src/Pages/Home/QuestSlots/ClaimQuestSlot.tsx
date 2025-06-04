@@ -72,7 +72,7 @@ function DesktopSlot({
     <>
       <div
         className="w-[164px] h-[184px]
-		border-[4px] border-pip-gray-200 bg-pip-white p-4
+		bg-gradient-to-b from-blue-200 to-white p-4
 		backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
       >
         <img src={chestIcon} width={40} height={42} className="mb-2" />
