@@ -5,7 +5,6 @@ import { tw } from "@/Utils/tailwindIntel";
 import { useState } from "react";
 import QuestMenu from "../QuestMenu/QuestMenu";
 import useWindowWidth from "@/Hooks/useWindowWidth";
-import PlusIcon from "./Union.png";
 import QuestMenuMobile from "../QuestMenu/QuestMenuMobile";
 
 const EmptyQuestSlot = ({ slot }: { slot: number }) => {
@@ -99,7 +98,18 @@ function MobileSlot({
           onClick={() => setOpenModal(true)}
           className={`rounded-2xl p-3 px-6 flex flex-col gap-y-[10px] items-center w-[170px] ${Events.Hover}`}
         >
-          <img src={PlusIcon} className="w-[40px] h-[40px]" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+          >
+            <path
+              d="M25.8824 14.1176V0H14.1176V14.1176H0V25.8824H14.1176V40H25.8824V25.8824H40V14.1176H25.8824Z"
+              fill="#FBFBFB"
+            />
+          </svg>
           <p className={`${Fonts.Headings.Subtitle.Book} text-pip-white`}>
             Add Quest
           </p>

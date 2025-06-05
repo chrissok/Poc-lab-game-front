@@ -1,6 +1,7 @@
 import { quests } from "@/Constants/Quests";
 import { Events } from "@/TwClassnames/Events";
 import { Fonts } from "@/TwClassnames/Fonts";
+import bg from "./quest-card.png";
 
 function QuestItemMobile({
   onClick,
@@ -15,14 +16,15 @@ function QuestItemMobile({
       className="flex flex-col gap-y-3 w-[123px] h-[153px] border-[2px] border-[#EFEFEF] 
 		rounded-xl items-center justify-center p-2 relative"
     >
+      <img src={bg} className="absolute z-0  w-[123px] h-[153px]" />
       <p
-        className={`${Fonts.pip.super_cartoon.h4} text-sm text-center overflow-y-auto`}
+        className={`${Fonts.pip.super_cartoon.h4} text-sm text-center overflow-y-auto z-10`}
       >
         {quest?.name}
       </p>
       <div
         onClick={onClick}
-        className={`bg-pip-yellow-base rounded-lg text-center
+        className={`bg-pip-yellow-base rounded-lg text-center z-10
               hover:bg-[#E6E6E6] ${Events.Hover}
 					  transition-all duration-300 ease-in-out
 					w-full h-[34px] border-pip-yellow-dark border-[2px]s flex items-center justify-center`}
@@ -70,12 +72,12 @@ function QuestItemMobile({
         </svg>
 
         <p
-          className={`${Fonts.Headings.Subtitle.Book} text-pip-yellow-dark py-2`}
+          className={`${Fonts.Headings.Subtitle.Book} text-pip-yellow-dark py-2 z-10`}
         >
           Explore
         </p>
       </div>
-      <div className="">
+      <div className="z-10">
         {quest?.quest_type === "instant" && (
           <p className={`${Fonts.pip.caption.medium}`}>Instant earning</p>
         )}

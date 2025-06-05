@@ -7,11 +7,28 @@ import xpIcon from "./flame.png";
 import diceIcon from "./dice.png";
 import { tw } from "@/Utils/tailwindIntel";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import focusBig from "./focus-big.png";
+import diamond from "../LevelUp/diamond.png";
+import bigBattery from "./big-battery.png";
+import lemon from "../../Home/lemon.png";
+import salt from "../../Home/salt.png";
+import chilly from "../../Home/chilly.png";
+import sweet from "../../Home/sweet.png";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
   rolls: { bg: tw`bg-pip-white`, icon: diceIcon },
   xp: { bg: "bg-pip-rose-tint", icon: xpIcon },
+};
+
+const requirementStyles = {
+  energy: { bg: tw`bg-blue-100`, icon: bigBattery },
+  focus: { bg: tw`bg-violet-200`, icon: focusBig },
+  spicy: { bg: tw`bg-pip-red-tint`, icon: chilly },
+  sweetness: { bg: tw`bg-pip-rose-tint`, icon: sweet },
+  saltiness: { bg: tw`bg-blue-50`, icon: salt },
+  sourness: { bg: tw`bg-pip-yellow-tint`, icon: lemon },
+  level: { bg: tw`bg-slate-300`, icon: diamond },
 };
 
 function QuestDetailsMobile({
@@ -104,7 +121,22 @@ function QuestDetailsMobile({
                       className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2"
                       key={index}
                     >
-                      <div className="h-[120px] rounded-lg bg-pip-rose-tint mb-2"></div>
+                      <div
+                        className={`h-[120px] flex justify-center items-center rounded-lg  mb-2 ${
+                          requirementStyles[
+                            key as keyof typeof requirementStyles
+                          ]?.bg
+                        }`}
+                      >
+                        <img
+                          src={
+                            requirementStyles[
+                              key as keyof typeof requirementStyles
+                            ]?.icon
+                          }
+                          alt="reward icon"
+                        />
+                      </div>
                       <div
                         style={{
                           WebkitTextStrokeWidth: "2px",

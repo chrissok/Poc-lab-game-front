@@ -3,8 +3,16 @@ import { Events } from "@/TwClassnames/Events";
 import { Fonts } from "@/TwClassnames/Fonts";
 import GoBackButton from "./GoBackButton";
 import goldIcon from "../../Home/big-coin.png";
+import lemon from "../../Home/lemon.png";
+import salt from "../../Home/salt.png";
+import chilly from "../../Home/chilly.png";
+import sweet from "../../Home/sweet.png";
+import questBg from "./quest-header.png";
 import xpIcon from "./flame.png";
 import diceIcon from "./dice.png";
+import focusBig from "./focus-big.png";
+import diamond from "../LevelUp/diamond.png";
+import bigBattery from "./big-battery.png";
 import { tw } from "@/Utils/tailwindIntel";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
@@ -12,6 +20,16 @@ const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
   rolls: { bg: tw`bg-pip-white`, icon: diceIcon },
   xp: { bg: "bg-pip-rose-tint", icon: xpIcon },
+};
+
+const requirementStyles = {
+  energy: { bg: tw`bg-blue-100`, icon: bigBattery },
+  focus: { bg: tw`bg-violet-200`, icon: focusBig },
+  spicy: { bg: tw`bg-pip-red-tint`, icon: chilly },
+  sweetness: { bg: tw`bg-pip-rose-tint`, icon: sweet },
+  saltiness: { bg: tw`bg-blue-50`, icon: salt },
+  sourness: { bg: tw`bg-pip-yellow-tint`, icon: lemon },
+  level: { bg: tw`bg-slate-300`, icon: diamond },
 };
 
 function QuestDetails({
@@ -62,7 +80,13 @@ function QuestDetails({
           </div>
         )}
       </div>
-      <div className="w-full bg-shadow h-[180px] rounded-2xl mt-3"></div>
+      <img
+        className="w-full h-[180px] rounded-2xl mt-3 object-cover"
+        src={questBg}
+        width={180}
+        height={180}
+      />
+      <h1></h1>
       <div className="mt-3 w-full gap-y-1 flex flex-col items-center">
         <h2 className={Fonts.pip.h3.bold}>Rewards</h2>
         <div className="flex flex-wrap gap-3 mt-1">
@@ -108,17 +132,30 @@ function QuestDetails({
                     className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2"
                     key={key + value}
                   >
-                    <div className="h-[120px] rounded-lg bg-pip-rose-tint mb-2"></div>
+                    <div
+                      className={`h-[120px] flex justify-center items-center rounded-lg mb-2 ${
+                        requirementStyles[key as keyof typeof requirementStyles]
+                          ?.bg
+                      }`}
+                    >
+                      <img
+                        src={
+                          requirementStyles[
+                            key as keyof typeof requirementStyles
+                          ]?.icon
+                        }
+                        alt="reward icon"
+                      />
+                    </div>
                     <div
                       style={{
-                        WebkitTextStrokeWidth: "2px",
+                        WebkitTextStrokeWidth: "1px",
                         WebkitTextStrokeColor: "#FFF",
                       }}
-                      className={`${Fonts.pip.super_cartoon.h4} text-lg justify-center
+                      className={`${Fonts.pip.super_cartoon.h4} text-sm justify-center
 												 [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
                     >
-                      + {value}
-                      {key}
+                      + {value} {key}
                     </div>
                   </div>
                 )}

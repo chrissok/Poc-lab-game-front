@@ -8,12 +8,15 @@ import Modal from "@/Components/Modal";
 import { tw } from "@/Utils/tailwindIntel";
 import GoldBuyItem from "./GoldBuyItem";
 import useWindowWidth from "@/Hooks/useWindowWidth";
+import useSuiBalance from "@/Hooks/useSuiBalance";
 
 function GoldWidget() {
   const { gold, isRefetching } = useGold();
   const [openGoldModal, setOpenGoldModal] = useState(false);
   const { player } = usePlayer();
   const isMobile = useWindowWidth();
+
+  const { sui } = useSuiBalance();
 
   const formatGold = (goldAmount: number) => {
     if (goldAmount >= 1e6) {
@@ -80,6 +83,17 @@ function GoldWidget() {
             </div>
           </div>
         </div>
+        {typeof sui === "number" && sui < 1_000_000_000 ? (
+          <div className="font-funnel-bold text-red-500 py-5 text-center">
+            Insufficient balance to cover payment and gas.{" "}
+            <a
+              href="https://www.binance.com/en/how-to-buy/sui"
+              className="text-blue-600"
+            >
+              How to buy sui
+            </a>
+          </div>
+        ) : null}
         <div className="grid grid-cols-3 m-4 gap-4 xs	:grid-cols-2">
           <GoldBuyItem goldAmount={100} suiAmount={1} />
           <GoldBuyItem goldAmount={200} suiAmount={2} />
