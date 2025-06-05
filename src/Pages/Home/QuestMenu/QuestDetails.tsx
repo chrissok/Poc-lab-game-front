@@ -70,7 +70,7 @@ function QuestDetails({
             Object.entries(quest.rewards.fields).map(([key, value]) => (
               <div
                 className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
-                key={key}
+                key={key + value}
               >
                 <div
                   className={`h-[120px] flex justify-center items-center rounded-lg bg-pip-rose-tint mb-2 ${
@@ -106,7 +106,7 @@ function QuestDetails({
                 {Number(value) > 1 && (
                   <div
                     className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2"
-                    key={key}
+                    key={key + value}
                   >
                     <div className="h-[120px] rounded-lg bg-pip-rose-tint mb-2"></div>
                     <div

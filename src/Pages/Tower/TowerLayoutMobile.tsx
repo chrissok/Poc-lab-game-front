@@ -3,16 +3,16 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import usePlayer from "@/Hooks/usePlayer";
 import BoardMobile from "./BoardMobile";
 import { usePlayerBoard } from "@/Hooks/usePlayerBoard";
-import { usePlayerLeaderboard } from "@/Hooks/usePlayersLeaderboard";
 import Spinner from "@/Components/Spinner";
 import { truncateAddress } from "@/Utils/format";
+import { useTowerLeaderboard } from "@/Hooks/useTowerLeaderboard";
 
 function TowerLayoutMobile() {
   const { player } = usePlayer();
 
   const { data: playerBoard, isLoading } = usePlayerBoard(player.id);
-  const { data: playersLeaderBoard, isLoading: isLoadingLeaderboard } =
-    usePlayerLeaderboard();
+  const { data: towerLeaderboard, isLoading: isLoadingLeaderboard } =
+    useTowerLeaderboard();
 
   const boardContainerRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -83,7 +83,7 @@ function TowerLayoutMobile() {
           {isLoadingLeaderboard ? (
             <Spinner />
           ) : (
-            playersLeaderBoard?.map((player, i) => (
+            towerLeaderboard?.map((player, i) => (
               <div
                 key={i}
                 className="p-4 flex bg-white justify-between items-center"
@@ -91,7 +91,7 @@ function TowerLayoutMobile() {
                 <div className="flex items-center gap-2">
                   <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
                   <p className="font-super-comic text-base">
-                    {truncateAddress(player.player_address)}
+                    {truncateAddress(player?.player_id.toString())}
                   </p>
                 </div>
                 <p

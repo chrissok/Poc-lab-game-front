@@ -19,6 +19,7 @@ import useRollDices, { PlayerMovedEvent } from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import Spinner from "@/Components/Spinner";
 import ErrorModal from "@/Components/ErrorModal";
+import { usePlayerBoard } from "@/Hooks/usePlayerBoard";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
@@ -174,6 +175,8 @@ export default function Board({
   setCurrentPosition: (position: number) => void;
   isLoading: boolean;
 }) {
+  const { player, refetch } = useFetchPlayer();
+  const { refetch: refetchPlayerBoard } = usePlayerBoard(player?.id || "");
   const slots = getIsometricPositions();
   const currentTile = slots.find((slot) => slot.index === currentPosition);
   const [roll, setRoll] = useState(0);
@@ -181,7 +184,6 @@ export default function Board({
   const [multipleRolls, setMultipleRolls] = useState<PlayerMovedEvent[]>([]);
   const [pastPosition, setPastPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
-  const { player, refetch } = useFetchPlayer();
   const [error, setError] = useState("");
   const [errorModal, setErrorModal] = useState(false);
 
@@ -226,6 +228,7 @@ export default function Board({
       );
       setMultipleRolls(rollEvent);
       await refetch();
+      await refetchPlayerBoard;
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       setOpenDiceModal(false);

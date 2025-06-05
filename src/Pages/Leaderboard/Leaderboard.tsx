@@ -56,7 +56,7 @@ function Leaderboard() {
               >
                 <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
                 <p className="font-funnel-medium text-base w-24 text-center">
-                  {truncateAddress(player.player_address)}
+                  {truncateAddress(player.player_id)}
                 </p>
                 <p className="font-funnel-medium text-base w-24 text-center">
                   {player.xp}

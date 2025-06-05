@@ -4,15 +4,15 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import usePlayer from "@/Hooks/usePlayer";
 import { truncateAddress } from "@/Utils/format";
 import { usePlayerBoard } from "@/Hooks/usePlayerBoard";
-import { usePlayerLeaderboard } from "@/Hooks/usePlayersLeaderboard";
 import Spinner from "@/Components/Spinner";
+import { useTowerLeaderboard } from "@/Hooks/useTowerLeaderboard";
 
 function TowerLayout() {
   const { player } = usePlayer();
 
   const { data: playerBoard, isLoading } = usePlayerBoard(player.id);
-  const { data: playersLeaderBoard, isLoading: isLoadingLeaderboard } =
-    usePlayerLeaderboard();
+  const { data: towerLeaderboard, isLoading: isLoadingLeaderboard } =
+    useTowerLeaderboard();
 
   const boardContainerRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -41,7 +41,7 @@ function TowerLayout() {
           {isLoadingLeaderboard ? (
             <Spinner />
           ) : (
-            playersLeaderBoard?.map((player, i) => (
+            towerLeaderboard?.map((player, i) => (
               <div
                 key={i}
                 className="p-4 flex bg-white justify-between items-center"
@@ -49,7 +49,7 @@ function TowerLayout() {
                 <div className="flex items-center gap-2">
                   <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
                   <p className="font-super-comic text-base">
-                    {truncateAddress(player.player_address)}
+                    {truncateAddress(player.player_id.toString())}
                   </p>
                 </div>
                 <p
@@ -78,7 +78,7 @@ function TowerLayout() {
       <div className="w-[10vw] flex flex-col gap-y-3 ml-3">
         <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
-            {playerBoard?.position}
+            {playerBoard?.position || 0}
           </p>
           <p className="font-funnel-bold text-bas text-center">Position</p>
         </div>

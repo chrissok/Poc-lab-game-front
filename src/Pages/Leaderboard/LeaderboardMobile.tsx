@@ -1,8 +1,10 @@
 import Spinner from "@/Components/Spinner";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { usePlayerLeaderboard } from "@/Hooks/usePlayersLeaderboard";
 import { truncateAddress } from "@/Utils/format";
 
 function Leaderboard() {
+  const { player } = useFetchPlayer();
   const { data: playersLeaderBoard, isLoading: isLoadingLeaderboard } =
     usePlayerLeaderboard();
 
@@ -17,6 +19,14 @@ function Leaderboard() {
 
   return (
     <div className="rounded-2xl bg-gradient-to-b from-[#f9fbff] to-[#c6e1ff] pt-12 h-screen">
+      <div className="p-4 flex bg-white justify-between items-center w-[98%] mx-auto rounded-xl mb-10">
+        <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
+        <p className="font-funnel-medium text-base text-center">
+          {truncateAddress(player?.id || "")}
+        </p>
+        <p className="font-funnel-medium text-base text-center">{player?.xp}</p>
+        <p className="font-funnel-medium text-center">{player?.level}</p>
+      </div>
       <div className="flex flex-col gap-4 bg-white w-[95%] mx-auto rounded-t-2xl">
         <div className="w-full bg-pip-gray-100 flex justify-end items-center px-4 py-2 rounded-t-2xl gap-6">
           <div className=""></div>
