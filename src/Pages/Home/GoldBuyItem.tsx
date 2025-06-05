@@ -139,7 +139,7 @@ function GoldBuyItem({
               <div
                 className={`${Fonts.Headings.Subtitle.Book} text-white py-2`}
               >
-                Buy for ${suiAmount} SUI
+                Buy for {suiAmount} SUI
               </div>
             )}
           </div>
