@@ -30,15 +30,15 @@ function useBuyGold() {
         coinType: "0x2::sui::SUI",
       });
       // Calculate total balance
-      const totalBalance = coins.reduce(
-        (sum, coin) => sum + BigInt(coin.balance),
-        0n
-      );
+      // const totalBalance = coins.reduce(
+      //   (sum, coin) => sum + BigInt(coin.balance),
+      //   0n
+      // );
 
       // Check sufficient balance (payment + gas)
-      if (totalBalance < requiredCost + GAS_BUDGET) {
-        throw new Error("Insufficient balance to cover payment and gas");
-      }
+      // if (totalBalance < requiredCost + GAS_BUDGET) {
+      //   throw new Error("Insufficient balance to cover payment and gas");
+      // }
       const tx = new Transaction();
 
       tx.setGasBudget(Number(GAS_BUDGET));

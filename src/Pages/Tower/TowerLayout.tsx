@@ -34,14 +34,28 @@ function TowerLayout() {
     }
   }, [currentPosition]);
 
+  const sortedLeaderboard = towerLeaderboard
+    ? [...towerLeaderboard].sort((a, b) => b.position - a.position)
+    : [];
+
   return (
     <div className="flex mx-auto w-fit">
       <div className="flex flex-col w-[400px] gap-y-3">
         <div className="flex flex-col gap-4 bg-white rounded-2xl h-[50vh] overflow-y-scroll">
+          <div className="w-full bg-pip-gray-100 flex justify-between items-center px-4 py-2 rounded-t-2xl">
+            <div className=""></div>
+            <div className="font-funnel-medium text-pip-dark-400 text-center w-24">
+              Player
+            </div>
+
+            <div className="font-funnel-medium text-pip-dark-400 w-24 text-center">
+              Position
+            </div>
+          </div>
           {isLoadingLeaderboard ? (
             <Spinner />
           ) : (
-            towerLeaderboard?.map((player, i) => (
+            sortedLeaderboard?.map((player, i) => (
               <div
                 key={i}
                 className="p-4 flex bg-white justify-between items-center"

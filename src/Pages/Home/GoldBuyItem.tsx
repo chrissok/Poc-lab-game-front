@@ -15,13 +15,13 @@ function GoldBuyItem({
   suiAmount: number;
 }) {
   const { buyGold } = useBuyGold();
-  const { sui, isRefetching, isLoading } = useSuiBalance();
+  const { isRefetching, isLoading } = useSuiBalance();
   const [openSuccessModal, setOpenSuccessModal] = useState(false);
   const [openErrorModal, setOpenErrorModal] = useState(false);
   const [error, setError] = useState("");
 
   const handleClick = async () => {
-    if (isLoading || isRefetching || !canBuy) return;
+    if (isLoading || isRefetching) return;
 
     try {
       await buyGold(suiAmount);
@@ -34,8 +34,8 @@ function GoldBuyItem({
     }
   };
 
-  const canBuy = sui && sui > suiAmount;
-  const isDisabled = isLoading || isRefetching || !canBuy;
+  // const canBuy = sui && sui > suiAmount;
+  const isDisabled = isLoading || isRefetching;
 
   return (
     <>
@@ -139,7 +139,7 @@ function GoldBuyItem({
               <div
                 className={`${Fonts.Headings.Subtitle.Book} text-white py-2`}
               >
-                {canBuy ? `Buy for ${suiAmount} SUI` : `Need ${suiAmount} SUI`}
+                Buy for ${suiAmount} SUI
               </div>
             )}
           </div>

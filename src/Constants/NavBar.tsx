@@ -27,18 +27,18 @@ export const routes = [
     element: <HomeLayout />,
   },
   {
-    icon: <LeaderboardSVG />,
-    activeIcon: <LeaderboardSVG active />,
-    label: "Leaderboard",
-    route: "/leaderboard",
-    element: <LeaderboardLayout />,
-  },
-  {
     icon: <WeeklyChallengeSVG />,
     activeIcon: <WeeklyChallengeSVG active />,
     label: "Weekly Challenge",
     route: "/tower",
     element: <Tower />,
+  },
+  {
+    icon: <LeaderboardSVG />,
+    activeIcon: <LeaderboardSVG active />,
+    label: "Leaderboard",
+    route: "/leaderboard",
+    element: <LeaderboardLayout />,
   },
   // {
   //   icon: <EarnSVG />,
