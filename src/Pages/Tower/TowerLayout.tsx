@@ -42,9 +42,8 @@ function TowerLayout() {
     <div className="flex mx-auto w-fit">
       <div className="flex flex-col w-[400px] gap-y-3">
         <div className="flex flex-col gap-4 bg-white rounded-2xl h-[50vh] overflow-y-scroll">
-          <div className="w-full bg-pip-gray-100 flex justify-between items-center px-4 py-2 rounded-t-2xl">
-            <div className=""></div>
-            <div className="font-funnel-medium text-pip-dark-400 text-center w-24">
+          <div className="w-full bg-pip-gray-100 flex justify-between items-center py-2 rounded-t-2xl">
+            <div className="font-funnel-medium text-pip-dark-400 ml-10">
               Player
             </div>
 
