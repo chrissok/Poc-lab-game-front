@@ -10,6 +10,8 @@ export default {
 			animation: {
 				'fade-out': 'fadeOut 1s ease-in-out forwards', // Matches duration
 				'scale-up': 'scaleUp 1s ease-in-out',
+				'bounce-slow': "bounce 3s infinite",
+				'bounce-very-slow': "bounce 5s infinite"
 			},
 			screens: {
 				'xs': '375px',

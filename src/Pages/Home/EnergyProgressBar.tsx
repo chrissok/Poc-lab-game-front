@@ -82,11 +82,24 @@ function EnergyProgressBar() {
           </div>
         </div>
         <div
-          className="rounded-full border-[2px] font-funnel-bold border-pip-gray-200
-				bg-white h-[20px] flex items-center p-1 hover:bg-pip-gray-200 hover:cursor-pointer"
+          className="rounded-full border-[2px] font-funnel-bold border-pip-gray-200 relative
+				bg-white h-[40px] w-[40px] flex items-center justify-center
+				  hover:bg-pip-gray-200 hover:cursor-pointer animate-bounce-very-slow group hover:brightness-110 
+					duration-300 transition-all ease-in-out"
           onClick={() => setOpenEnergyModal(true)}
         >
-          +
+          <div
+            className="absolute font-super-comic text-[14px] text-nowrap top-[-12px] text-[#00FF00] group-hover:scale-110
+						duration-300 transition-all ease-in-out"
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "1px",
+              WebkitTextStrokeColor: "#000",
+            }}
+          >
+            Buy Energy
+          </div>
+          <div className="text-2xl">+</div>
         </div>
       </div>
 

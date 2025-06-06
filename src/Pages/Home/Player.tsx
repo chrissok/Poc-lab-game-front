@@ -10,9 +10,11 @@ import ClaimDailyRewardContainer from "./ClaimDailyRewardContainer";
 import { Fonts } from "@/TwClassnames/Fonts";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import QuestSlots from "./QuestSlots/QuestSlots";
+import useSuiBalance from "@/Hooks/useSuiBalance";
 
 function Player() {
   const { player, isLoading: isLoadingPlayer } = useFetchPlayer();
+  const { sui } = useSuiBalance();
 
   if (isLoadingPlayer) {
     return <Spinner />;
@@ -67,9 +69,38 @@ function Player() {
             </div>
           </div>
         </div>
-
-        <div className="flex flex-col gap-y-4">
-          <ClaimDailyRewardContainer />
+        <div className="flex-col">
+          <div
+            className="w-full h-20 rounded-lg p-5 cursor-pointer mb-4 flex flex-col justify-center group items-start
+             bg-gradient-to-b from-blue-500  to-blue-200 border-[2px] border-blue-800
+             hover:scale-[1.03] hover:brightness-110 transition-all duration-600 
+             animate-bounce-slow"
+            onClick={() =>
+              window.open(
+                "https://my.slush.app/BuySellBottomSheet",
+                "_blank",
+                "noopener,noreferrer"
+              )
+            }
+          >
+            <p
+              className="font-super-comic text-xl text-white group-hover:scale-[1.10] transition-all duration-600"
+              style={{
+                textShadow: "0px 1px 0px #000",
+                WebkitTextStrokeWidth: "1px",
+                WebkitTextStrokeColor: "#000",
+              }}
+            >
+              Buy SUI
+            </p>
+            <div className="flex items-center">
+              <p className="font-funnel-medium">{sui?.toFixed(4)} SUI</p>
+            </div>
+          </div>
+          <div className="flex flex-col gap-y-4"></div>
+          <div className="flex flex-col gap-y-4">
+            <ClaimDailyRewardContainer />
+          </div>
         </div>
       </div>
       <div className="absolute bottom-5 left-[35%]">

@@ -3,6 +3,8 @@ import profileBear from "./profile_bear.png";
 import { truncateAddress } from "@/Utils/format";
 import LevelProgressBar from "@/Components/LevelProgressBar";
 import { useDisconnectWallet } from "@mysten/dapp-kit";
+import CopySvg from "./CopySvg";
+import toast from "react-hot-toast";
 
 function Settings() {
   const { player } = usePlayer();
@@ -14,8 +16,19 @@ function Settings() {
         Profile
       </div>
       <img src={profileBear} />
-      <div className="font-super-comic text-xl">
+      <div className="font-super-comic text-xl flex">
         {truncateAddress(player.id)}
+
+        <button
+          onClick={() => {
+            navigator.clipboard.writeText(player.id);
+            toast.success("Address copied to clipboard!");
+          }}
+          className="ml-1 hover:opacity-80 transition-opacity"
+          title="Copy address"
+        >
+          <CopySvg />
+        </button>
       </div>
       <div className="">
         <LevelProgressBar />
