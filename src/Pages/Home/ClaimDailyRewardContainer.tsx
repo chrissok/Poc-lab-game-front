@@ -91,7 +91,8 @@ function ClaimDailyRewardContainer() {
         />
       )}
       <div
-        className={`p-4 bg-gradient-to-b from-[#FFE326] to-[#FFFFFF] flex-col items-center w-[152px] h-[200px] border-[2px] border-pip-gray-200
+        className={`p-4 bg-gradient-to-b from-[#FFE326] to-[#FFFFFF] flex-col 
+					items-center w-[152px] h-[200px] border-[2px] border-pip-gray-200
 				${timeRemaining ? "" : `group ${Events.Hover}`}
 				rounded-2xl relative`}
       >

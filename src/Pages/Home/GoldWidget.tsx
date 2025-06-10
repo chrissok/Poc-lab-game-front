@@ -6,16 +6,13 @@ import { useState } from "react";
 import Modal from "@/Components/Modal";
 import { tw } from "@/Utils/tailwindIntel";
 import GoldBuyItem from "./GoldBuyItem";
-import useWindowWidth from "@/Hooks/useWindowWidth";
-import useSuiBalance from "@/Hooks/useSuiBalance";
+// import useWindowWidth from "@/Hooks/useWindowWidth";
 
 function GoldWidget() {
   const { gold, isRefetching } = useGold();
   const [openGoldModal, setOpenGoldModal] = useState(false);
   const { player } = usePlayer();
-  const isMobile = useWindowWidth();
-
-  const { sui } = useSuiBalance();
+  // const isMobile = useWindowWidth();
 
   const formatGold = (goldAmount: number) => {
     if (goldAmount >= 1e6) {
@@ -32,35 +29,22 @@ function GoldWidget() {
   return (
     <>
       <div
-        className={`p-2 py-6 pl-6 mb-2 flex rounded-[50px] items-center border-[2px] border-b-[white]
-			border-slate-700	 bg-pip-white ${
-        isMobile ? "w-[130px]" : "w-[172px]"
-      } justify-center h-[40px] relative`}
+        className="w-[160px] h-20 rounded-lg p-5 cursor-pointer mb-4 flex flex-col justify-center group items-start
+             bg-gradient-to-b from-[#FFE326] to-[#FFFFFF] border-[2px] border-pip-gray-200
+             hover:scale-[1.03] hover:brightness-110 transition-all duration-600 
+             animate-bounce-slow"
+        onClick={() => setOpenGoldModal(true)}
       >
-        <div className="group" onClick={() => setOpenGoldModal(true)}>
-          <span
-            className="font-super-comic text-2xl absolute bottom-[-14px] right-[-3px]
-						 group-hover:text-pip-dark-400 group-hover:cursor-pointer group-hover:scale-105 transition-all duration-300"
-            style={{
-              textShadow: "0px 1px 0px #000",
-              WebkitTextStrokeWidth: "1px",
-              WebkitTextStrokeColor: "#FFF",
-            }}
-          >
-            +
-          </span>
-          <div
-            className="absolute bottom-[-16px] left-[5px] font-super-comic group-hover:text-pip-dark-400
-						text-2xl text-nowrap group-hover:cursor-pointer group-hover:scale-105 transition-all duration-300"
-            style={{
-              textShadow: "0px 1px 0px #000",
-              WebkitTextStrokeWidth: "1px",
-              WebkitTextStrokeColor: "#FFF",
-            }}
-          >
-            Buy Gold
-          </div>
-        </div>
+        <p
+          className="font-super-comic text-xl text-white group-hover:scale-[1.10] text-nowrap transition-all duration-600"
+          style={{
+            textShadow: "0px 1px 0px #000",
+            WebkitTextStrokeWidth: "1px",
+            WebkitTextStrokeColor: "#000",
+          }}
+        >
+          Buy Gold
+        </p>
         <div className="flex items-center gap-2">
           {isRefetching ? (
             <div className="w-[10px] h-[10px] absolute top-[10px]">
@@ -68,8 +52,9 @@ function GoldWidget() {
             </div>
           ) : (
             <>
-              <div className="font-funnel-bold text-2xl">
-                {formatGold(gold)}
+              <div className="font-funnel-medium text-nowrap">
+                {" "}
+                Balance: {formatGold(gold)}
               </div>
               <img src={coinImage} className="object-cover" />
             </>
@@ -95,18 +80,6 @@ function GoldWidget() {
             </div>
           </div>
         </div>
-        {typeof sui === "number" && sui < 1_000_000_000 ? (
-          <div className="font-funnel-bold text-red-500 py-5 text-center">
-            Insufficient balance to cover payment and gas.{" "}
-            <a
-              href="https://my.slush.app/BuySellBottomSheet"
-              className="text-blue-600"
-              target="_blank"
-            >
-              How to buy sui
-            </a>
-          </div>
-        ) : null}
         <div className="grid grid-cols-3 m-4 gap-4 xs	:grid-cols-2">
           <GoldBuyItem goldAmount={100} suiAmount={1} />
           <GoldBuyItem goldAmount={200} suiAmount={2} />

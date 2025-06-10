@@ -85,7 +85,7 @@ function Onboarding({
           <div className="h-[85vh]"></div>
           <div className="flex flex-col px-6 text-center">
             <h1 className="text-white font-super-comic text-4xl gap-y-3">
-              Take on Weekly quests
+              Take on Weekly Challenge
             </h1>
             <p className="font-funnel-regular text-white">
               Embark on an unforgettable adventure. Your journey .

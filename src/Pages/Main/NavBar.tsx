@@ -54,12 +54,12 @@ function NavBar({ routes }: { routes: Route[] }) {
 
         <div className="w-[20%] flex justify-end items-center gap-x-4">
           <div
-            className="text-pip-blue-dark font-super-comic hover:bg-blue-500 text-xl p-3 rounded-lg  border-2 border-slate-700  bg-pip-blue-base
+            className="text-white font-super-comic hover:bg-blue-500 text-xl p-3 rounded-lg  border-2 border-slate-700  bg-pip-blue-base
 						cursor-pointer hover:scale-[1.03] transition-all duration-300 ease-in-out"
             style={{
               textShadow: "0px 1px 0px #000",
               WebkitTextStrokeWidth: "1px",
-              WebkitTextStrokeColor: "#FFF",
+              WebkitTextStrokeColor: "#000",
             }}
             onClick={() => setOpenRules(true)}
           >

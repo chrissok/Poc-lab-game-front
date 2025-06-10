@@ -1,7 +1,14 @@
 const TowerRules = () => {
   return (
     <div className="bg-white rounded-xl shadow-lg p-6 max-w-md border-2 border-indigo-100">
-      <h2 className="text-2xl font-bold text-indigo-700 mb-4 flex items-center">
+      <h2
+        className="text-2xl font-bold font-super-comic text-indigo-700 mb-4 flex items-center"
+        style={{
+          textShadow: "0px 1px 0px #000",
+          WebkitTextStrokeWidth: "0.5px",
+          WebkitTextStrokeColor: "#FFF",
+        }}
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           className="h-6 w-6 mr-2"

@@ -32,7 +32,8 @@ const Rules = () => {
             <p className="text-blue-900">
               Spend <span className="text-green-400 font-bold">Energy</span> for
               immediate rewards! Quick completion with higher risk - you might
-              win big rewards or lose your stake!
+              get lucky and get a big reward or you might fumble and end up with
+              scraps!
             </p>
           </div>
 
