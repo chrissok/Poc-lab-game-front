@@ -124,11 +124,16 @@ function Onboarding({
         </div>
         {player && (
           <div
-            className={`bg-pip-yellow-base mt-2 rounded-lg text-center
-						hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
-				w-[200px] top-1/2 left-[45%] h-[34px] border-pip-yellow-dark border-[2px] flex items-center justify-center absolute`}
+            className={`bg-pip-blue-base mt-2 rounded-lg text-center text-2xl hover:scale-105
+						hover:bg-blue-400 ${Events.Hover} transition-all duration-300 ease-in-out font-super-comic
+				w-[250px] top-1/2 left-[45%] h-[80px] border-pip-blue-dark border-4 flex items-center justify-center absolute`}
             onClick={() => {
               setCloseOnboarding(true);
+            }}
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "1px",
+              WebkitTextStrokeColor: "#FFF",
             }}
           >
             Start Playing!

@@ -6,6 +6,7 @@ import { truncateAddress } from "@/Utils/format";
 import { usePlayerBoard } from "@/Hooks/usePlayerBoard";
 import Spinner from "@/Components/Spinner";
 import { useTowerLeaderboard } from "@/Hooks/useTowerLeaderboard";
+import TowerRules from "./TowerRules";
 
 function TowerLayout() {
   const { player } = usePlayer();
@@ -39,55 +40,59 @@ function TowerLayout() {
     : [];
 
   return (
-    <div className="flex mx-auto w-fit">
-      <div className="flex flex-col w-[400px] gap-y-3">
-        <div className="flex flex-col gap-4 bg-white rounded-2xl h-[50vh] overflow-y-scroll">
-          <div className="w-full bg-pip-gray-100 flex justify-between items-center py-2 rounded-t-2xl">
-            <div className="font-funnel-medium text-pip-dark-400 ml-10">
-              Player
-            </div>
+    <div className="flex mx-auto w-full justify-around">
+      <div className="flex justify-between w-[980px]">
+        <div className="flex flex-col w-[400px] gap-y-10">
+          <div className="flex flex-col gap-4 bg-white rounded-2xl h-[25vh] overflow-y-scroll">
+            <div className="w-full bg-pip-gray-100 flex justify-between items-center py-2 rounded-t-2xl">
+              <div className="font-funnel-medium text-pip-dark-400 ml-10">
+                Player
+              </div>
 
-            <div className="font-funnel-medium text-pip-dark-400 w-24 text-center">
-              Position
+              <div className="font-funnel-medium text-pip-dark-400 w-24 text-center">
+                Position
+              </div>
             </div>
-          </div>
-          {isLoadingLeaderboard ? (
-            <Spinner />
-          ) : (
-            sortedLeaderboard?.map((player, i) => (
-              <div
-                key={i}
-                className="p-4 flex bg-white justify-between items-center"
-              >
-                <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
-                  <p className="font-super-comic text-base">
-                    {truncateAddress(player.player_id.toString())}
+            {isLoadingLeaderboard ? (
+              <Spinner />
+            ) : (
+              sortedLeaderboard?.map((player, i) => (
+                <div
+                  key={i}
+                  className="p-4 flex bg-white justify-between items-center"
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
+                    <p className="font-super-comic text-base">
+                      {truncateAddress(player.player_id.toString())}
+                    </p>
+                  </div>
+                  <p
+                    className={`${Fonts.pip.super_cartoon.h4} text-pip-blue-dark`}
+                  >
+                    {player.position}
                   </p>
                 </div>
-                <p
-                  className={`${Fonts.pip.super_cartoon.h4} text-pip-blue-dark`}
-                >
-                  {player.position}
-                </p>
-              </div>
-            ))
-          )}
+              ))
+            )}
+          </div>
+          <div className="w-[400px] h-[25vh]">
+            <TowerRules />
+          </div>
+        </div>
+
+        <div
+          ref={boardContainerRef}
+          className="h-[70vh] rounded-2xl border-[4px] border-white overflow-y-scroll overflow-x-hidden"
+        >
+          <Board
+            setTileRef={(el, index) => (tileRefs.current[index] = el)}
+            currentPosition={currentPosition}
+            setCurrentPosition={setCurrentPosition}
+            isLoading={isLoading}
+          />
         </div>
       </div>
-
-      <div
-        ref={boardContainerRef}
-        className="h-[70vh] rounded-2xl border-[4px] border-white overflow-y-scroll  overflow-x-hidden ml-3"
-      >
-        <Board
-          setTileRef={(el, index) => (tileRefs.current[index] = el)}
-          currentPosition={currentPosition}
-          setCurrentPosition={setCurrentPosition}
-          isLoading={isLoading}
-        />
-      </div>
-
       <div className="w-[10vw] flex flex-col gap-y-3 ml-3">
         <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">

@@ -96,6 +96,7 @@ function DesktopSlot({
         }}
         isOpen={openModal}
         wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit`}
+        disableClose
       >
         {openModal && (
           <AnimationModal

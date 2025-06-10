@@ -11,10 +11,13 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import QuestSlots from "./QuestSlots/QuestSlots";
 import useSuiBalance from "@/Hooks/useSuiBalance";
+import { useNavigate } from "react-router-dom";
 
 function Player() {
   const { player, isLoading: isLoadingPlayer } = useFetchPlayer();
   const { sui } = useSuiBalance();
+
+  const navigate = useNavigate();
 
   if (isLoadingPlayer) {
     return <Spinner />;
@@ -41,7 +44,13 @@ function Player() {
         <div className="flex items-center gap-16 ml-28">
           <FocusProgressBar />
           <div className="flex flex-col items-center ">
-            <img src={dice} width={44} height={45} />
+            <img
+              src={dice}
+              width={44}
+              height={45}
+              className="hover:scale-125 transition-all duration-300 cursor-pointer"
+              onClick={() => navigate("/tower")}
+            />
             <p
               className={`absolute ${Fonts.pip.super_cartoon.h4} top-[60%]`}
               style={{

@@ -353,7 +353,7 @@ export default function Board({
             }}
           />
         )}
-        <div className="flex items-center fixed left-[63%] bottom-[22%] z-[300] translate-x-[-50%] gap-2">
+        <div className="flex items-center fixed left-[930px] bottom-[22%] z-[300]  gap-2">
           <div
             className={`font-super-comic text-2xl 
 					 rounded-full w-10 h-10 flex items-center justify-center ${

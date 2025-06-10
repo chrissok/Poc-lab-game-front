@@ -7,9 +7,11 @@ import ProfileWidget from "./ProfileWidget";
 import { useState } from "react";
 import Modal from "@/Components/Modal";
 import Settings from "./Settings";
+import Rules from "./Rules";
 
 function NavBar({ routes }: { routes: Route[] }) {
   const [openProfile, setOpenProfile] = useState(false);
+  const [openRules, setOpenRules] = useState(false);
 
   return (
     <>
@@ -28,7 +30,7 @@ function NavBar({ routes }: { routes: Route[] }) {
         </div>
 
         {/* Center: Routes nav - absolutely centered */}
-        <div className="flex justify-center px-5 gap-8">
+        <div className="flex justify-center px-5 gap-8 ml-28">
           {routes.map((route, index) => (
             <Link to={route.route} className="text-center" key={index}>
               {route.label === "Weekly Challenge" ? (
@@ -49,7 +51,20 @@ function NavBar({ routes }: { routes: Route[] }) {
             </Link>
           ))}
         </div>
-        <div className="w-[20%] flex justify-end">
+
+        <div className="w-[20%] flex justify-end items-center gap-x-4">
+          <div
+            className="text-pip-blue-dark font-super-comic hover:bg-blue-500 text-xl p-3 rounded-lg  border-2 border-slate-700  bg-pip-blue-base
+						cursor-pointer hover:scale-[1.03] transition-all duration-300 ease-in-out"
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "1px",
+              WebkitTextStrokeColor: "#FFF",
+            }}
+            onClick={() => setOpenRules(true)}
+          >
+            How to play
+          </div>
           <img
             src={settings}
             className="hover:cursor-pointer"
@@ -61,9 +76,16 @@ function NavBar({ routes }: { routes: Route[] }) {
       <Modal
         isOpen={openProfile}
         closeModal={() => setOpenProfile(false)}
-        wrapperStyle="w-[480px] h-[626px] bg-white rounded-xl"
+        wrapperStyle="w-[480px] h-[580px] bg-white rounded-xl"
       >
         <Settings />
+      </Modal>
+      <Modal
+        isOpen={openRules}
+        closeModal={() => setOpenRules(false)}
+        wrapperStyle="w-[480px] h-[626px] bg-white rounded-xl"
+      >
+        <Rules />
       </Modal>
     </>
   );

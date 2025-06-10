@@ -215,8 +215,14 @@ const DesktopSlot = ({
         isOpen={openAnimationModal}
         closeModal={() => setOpenAnimationModal(false)}
         wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit`}
+        disableClose
       >
-        {openAnimationModal && <AnimationModal questItem={questItem} />}
+        {openAnimationModal && (
+          <AnimationModal
+            questItem={questItem}
+            onClose={() => setOpenAnimationModal(false)}
+          />
+        )}
       </Modal>
 
       <Modal

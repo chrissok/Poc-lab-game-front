@@ -1,6 +1,5 @@
 import SpinnerSmall from "@/Components/SpinnerSmall";
 import useGold from "@/Hooks/useGold";
-import { Fonts } from "@/TwClassnames/Fonts";
 import coinImage from "./coin.png";
 import usePlayer from "@/Hooks/usePlayer";
 import { useState } from "react";
@@ -33,11 +32,35 @@ function GoldWidget() {
   return (
     <>
       <div
-        className={`p-2 pl-4 flex rounded-[100px] items-center border-[1px]
-			border-pip-gray-200 bg-pip-white ${
+        className={`p-2 py-6 pl-6 mb-2 flex rounded-[50px] items-center border-[2px] border-b-[white]
+			border-slate-700	 bg-pip-white ${
         isMobile ? "w-[130px]" : "w-[172px]"
       } justify-center h-[40px] relative`}
       >
+        <div className="group" onClick={() => setOpenGoldModal(true)}>
+          <span
+            className="font-super-comic text-2xl absolute bottom-[-14px] right-[-3px]
+						 group-hover:text-pip-dark-400 group-hover:cursor-pointer group-hover:scale-105 transition-all duration-300"
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "1px",
+              WebkitTextStrokeColor: "#FFF",
+            }}
+          >
+            +
+          </span>
+          <div
+            className="absolute bottom-[-16px] left-[5px] font-super-comic group-hover:text-pip-dark-400
+						text-2xl text-nowrap group-hover:cursor-pointer group-hover:scale-105 transition-all duration-300"
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "1px",
+              WebkitTextStrokeColor: "#FFF",
+            }}
+          >
+            Buy Gold
+          </div>
+        </div>
         <div className="flex items-center gap-2">
           {isRefetching ? (
             <div className="w-[10px] h-[10px] absolute top-[10px]">
@@ -45,24 +68,13 @@ function GoldWidget() {
             </div>
           ) : (
             <>
-              <div className={Fonts.Text.Paragraph.Bold}>
+              <div className="font-funnel-bold text-2xl">
                 {formatGold(gold)}
               </div>
               <img src={coinImage} className="object-cover" />
             </>
           )}
         </div>
-        <span
-          className="font-super-comic text-4xl absolute bottom-[50%] right-0 hover:cursor-pointer hover:text-pip-dark-400"
-          onClick={() => setOpenGoldModal(true)}
-          style={{
-            textShadow: "0px 1px 0px #000",
-            WebkitTextStrokeWidth: "2px",
-            WebkitTextStrokeColor: "#FFF",
-          }}
-        >
-          +
-        </span>
       </div>
       <Modal
         isOpen={openGoldModal}
@@ -87,8 +99,9 @@ function GoldWidget() {
           <div className="font-funnel-bold text-red-500 py-5 text-center">
             Insufficient balance to cover payment and gas.{" "}
             <a
-              href="https://www.binance.com/en/how-to-buy/sui"
+              href="https://my.slush.app/BuySellBottomSheet"
               className="text-blue-600"
+              target="_blank"
             >
               How to buy sui
             </a>
