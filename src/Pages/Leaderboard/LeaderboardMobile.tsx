@@ -20,7 +20,6 @@ function Leaderboard() {
   return (
     <div className="rounded-2xl bg-gradient-to-b from-[#f9fbff] to-[#c6e1ff] pt-12 h-screen">
       <div className="p-4 flex bg-white justify-between items-center w-[98%] mx-auto rounded-xl mb-10">
-        <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
         <p className="font-funnel-medium text-base text-center">
           {truncateAddress(player?.id || "")}
         </p>
@@ -47,7 +46,6 @@ function Leaderboard() {
                 key={i}
                 className="p-4 flex bg-white justify-between items-center border-b"
               >
-                <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
                 <p className="font-funnel-medium text-base">
                   {truncateAddress(player.player_address)}
                 </p>

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Spinner from "@/Components/Spinner";
 import onboardingImg1 from "./onboarding-1.png";
 import onboardingImg2 from "./onboarding-2.png";
 import onboardingImg3 from "./onboarding-3.png";
@@ -57,8 +56,26 @@ function Onboarding({
         isOpen={error !== ""}
         error={error}
       />
-      <div className="absolute left-[49%] bottom-1/2 z-[1000]">
-        {(loading || !player) && <Spinner />}
+      <div className="absolute left-[40.5%] bottom-1/2 z-[1000]">
+        {(loading || !player) && (
+          <div className="flex flex-col items-center justify-center gap-y-4">
+            <p
+              className="text-white font-super-comic text-2xl"
+              style={{
+                textShadow: "0px 1px 0px #000",
+                WebkitTextStrokeWidth: "1px",
+                WebkitTextStrokeColor: "#000",
+              }}
+            >
+              Creating character...
+            </p>
+            <div className="flex flex-row gap-2">
+              <div className="w-3 h-3 rounded-full bg-white animate-bounce"></div>
+              <div className="w-3 h-3 rounded-full bg-white animate-bounce [animation-delay:-.3s]"></div>
+              <div className="w-3 h-3 rounded-full bg-white animate-bounce [animation-delay:-.5s]"></div>
+            </div>
+          </div>
+        )}
       </div>
       <div className="flex">
         <div className="w-1/4 relative flex-colF">

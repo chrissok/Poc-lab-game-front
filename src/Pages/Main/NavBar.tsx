@@ -30,26 +30,32 @@ function NavBar({ routes }: { routes: Route[] }) {
         </div>
 
         {/* Center: Routes nav - absolutely centered */}
-        <div className="flex justify-center px-5 gap-8 ml-28">
-          {routes.map((route, index) => (
-            <Link to={route.route} className="text-center" key={index}>
-              {route.label === "Weekly Challenge" ? (
-                <WeeklyChallengeButton />
-              ) : (
-                <div className="flex flex-col items-center group">
-                  <div
-                    className={`flex items-center justify-center gap-1 ${Fonts.Headings.Title.Bold} group-hover:text-blue-600 group`}
-                  >
+        <div className="flex justify-center px-5 gap-8 ml-36">
+          {routes.map((route, index) => {
+            const isActive = location.pathname === route.route;
+            return (
+              <Link to={route.route} className="text-center" key={index}>
+                {route.label === "Weekly Challenge" ? (
+                  <WeeklyChallengeButton />
+                ) : (
+                  <div className="flex flex-col items-center group">
                     <div
-                      className={`whitespace-nowrap mt-6 ${Fonts.pip.super_cartoon.h4}`}
+                      className={`flex items-center justify-center gap-1 font-super-comic text-xl 
+                      } ${
+                        isActive
+                          ? "text-blue-600"
+                          : "group-hover:text-blue-600 group"
+                      }`}
                     >
-                      {route.label}
+                      <div className={`whitespace-nowrap mt-3`}>
+                        {route.label}
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
-            </Link>
-          ))}
+                )}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="w-[20%] flex justify-end items-center gap-x-4">

@@ -1,9 +1,9 @@
 import Modal from "@/Components/Modal";
 import { useState } from "react";
-import GoldWidget from "../Home/GoldWidget";
 import ProfileWidgetMobile from "../Home/ProfileWidgetMobile";
 import Settings from "./Settings";
 import settings from "./settings.svg";
+import GoldWidgetMobile from "../Home/GoldWidgetMobile";
 
 function TopNavBarMobile() {
   const [openProfile, setOpenProfile] = useState(false);
@@ -11,7 +11,7 @@ function TopNavBarMobile() {
   return (
     <div className="flex p-2 items-center justify-between gap-4">
       <ProfileWidgetMobile />
-      <GoldWidget />
+      <GoldWidgetMobile />
       <img
         src={settings}
         className="hover:cursor-pointer"

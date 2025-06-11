@@ -5,23 +5,25 @@ function Button({
   onClick,
   label,
   disabled = false,
+  className,
 }: {
   onClick: VoidFunction;
   label: string;
   disabled?: boolean;
+  className?: string;
 }) {
   return (
     <div
       className={`p-3 w-[290px] h-[48px] bg-pip-yellow-base
 				transition-all duration-300 ease-in-out rounded-xl relative  justify-center
-				items-center flex ${
+				items-center flex text-pip-yellow-dark ${
           disabled
             ? "opacity-50 cursor-not-allowed"
             : `${Events.Hover} hover:bg-pip-yellow-tint`
-        }`}
+        } ${className}`}
       onClick={() => !disabled && onClick()}
     >
-      <div className={`${Fonts.pip.h3.bold} text-pip-yellow-dark`}>{label}</div>
+      <div className={`${Fonts.pip.h3.bold}`}>{label}</div>
       <div className="absolute top-[-1px] left-[-18%]">
         <svg
           width="106"

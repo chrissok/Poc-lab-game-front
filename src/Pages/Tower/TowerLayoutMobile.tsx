@@ -85,7 +85,6 @@ function TowerLayoutMobile() {
 
         <div className="flex flex-col gap-4 bg-white rounded-2xl h-[50vh] overflow-y-scroll">
           <div className="w-full bg-pip-gray-100 flex justify-between items-center px-4 py-2 rounded-t-2xl">
-            <div className=""></div>
             <div className="font-funnel-medium text-pip-dark-400 text-center w-24">
               Player
             </div>
@@ -103,7 +102,6 @@ function TowerLayoutMobile() {
                 className="p-4 flex bg-white justify-between items-center"
               >
                 <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
                   <p className="font-super-comic text-base">
                     {truncateAddress(player?.player_id.toString())}
                   </p>

@@ -45,9 +45,7 @@ function TowerLayout() {
         <div className="flex flex-col w-[400px] gap-y-10">
           <div className="flex flex-col gap-4 bg-white rounded-2xl h-[25vh] overflow-y-scroll">
             <div className="w-full bg-pip-gray-100 flex justify-between items-center py-2 rounded-t-2xl">
-              <div className="font-funnel-medium text-pip-dark-400 ml-10">
-                Player
-              </div>
+              <div className="font-funnel-medium text-pip-dark-400">Player</div>
 
               <div className="font-funnel-medium text-pip-dark-400 w-24 text-center">
                 Position
@@ -62,7 +60,6 @@ function TowerLayout() {
                   className="p-4 flex bg-white justify-between items-center"
                 >
                   <div className="flex items-center gap-2">
-                    <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div>
                     <p className="font-super-comic text-base">
                       {truncateAddress(player.player_id.toString())}
                     </p>

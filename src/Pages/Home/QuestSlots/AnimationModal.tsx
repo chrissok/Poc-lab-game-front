@@ -13,6 +13,7 @@ import { tw } from "@/Utils/tailwindIntel";
 import ReactConfetti from "react-confetti";
 import useXp, { xpToLevelUp } from "@/Hooks/useXp";
 import Button from "@/Components/Button";
+import { useNavigate } from "react-router-dom";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -31,6 +32,8 @@ function AnimationModal({
   const [progressPercentage, setProgressPercentage] = useState(0);
   const { player, refetch } = usePlayer();
   const { percentage } = useXp(player.level, player.xp);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const timer = setTimeout(async () => {
@@ -63,7 +66,7 @@ function AnimationModal({
           </>
         ) : (
           <>
-            <ReactConfetti width={450} height={480} />
+            <ReactConfetti width={450} height={780} />
             <div className="">
               <img src={chestIcon} />
             </div>
@@ -139,6 +142,13 @@ function AnimationModal({
               className="absolute top-0 left-0 z-[-1] rounded-t-3xl"
             />
             {onClose && <Button onClick={onClose} label="Keep Playing!" />}
+            {onClose && (
+              <Button
+                onClick={() => navigate("/tower")}
+                label="Use Roll!"
+                className="!bg-blue-600 !text-pip-white hover:!bg-blue-400"
+              />
+            )}
           </>
         )}
       </div>

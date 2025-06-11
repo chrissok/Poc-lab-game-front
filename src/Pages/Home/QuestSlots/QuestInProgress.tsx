@@ -98,20 +98,20 @@ function DesktopProgressSlot({
           setOpenDetails(true);
         }}
         className="w-[164px] h-[184px] bg-gradient-to-b from-blue-200 to-white 
-			backdrop-blur-lg rounded-2xl flex flex-col justify-between items-center cursor-pointer"
+			backdrop-blur-lg rounded-2xl flex flex-col gap-y-4 items-center cursor-pointer"
       >
         <div
-          className={`font-funnel-bold text-[10px] text-pip-blue-dark flex items-center mt-2 gap-1`}
+          className={`font-funnel-bold text-pip-blue-dark flex items-center gap-1 text-lg flex-col`}
         >
           Quest ends in
-          <div className="rounded-lg bg-pip-blue-dark text-white px-[2px] flex items-center gap-1">
+          <div className="rounded-lg bg-pip-blue-dark text-white px-4 flex items-center gap-1">
             <img src={clockIcon} />
             {formatTime(remainingTime)}
           </div>
         </div>
-        <img src={chestIcon} width={40} height={42} className="my-4" />
-        <div className={`${Events.Hover} mt-2 mx-3`}>
-          <div className="w-[136px] h-2 bg-pip-gray-100 rounded-full overflow-hidden mt-2">
+        <img src={chestIcon} width={40} height={42} className="" />
+        <div className={`${Events.Hover} mx-3`}>
+          <div className="w-[136px] h-2 bg-pip-gray-100 rounded-full overflow-hidden">
             <div
               className="h-full bg-[#175CD3] transition-all duration-1000"
               style={{ width: `${progress}%` }}
@@ -119,7 +119,7 @@ function DesktopProgressSlot({
           </div>
         </div>
         <p
-          className={`${Fonts.pip.body.small} text-pip-yellow-dark text-center whitespace-nowrap my-3`}
+          className={`${Fonts.pip.body.small} text-pip-yellow-dark text-center whitespace-nowrap`}
         >
           Quest in progress
         </p>
@@ -173,13 +173,17 @@ function MobileProgressSlot({
             ></div>
           </div>
         </div>
-        <p
-          className={`${Fonts.pip.body.small} text-pip-yellow-dark text-center text-sm whitespace-nowrap mt-1`}
+        <div
+          className={`font-funnel-bold text-pip-blue-dark flex items-center gap-1 text-sm flex-col text-nowrap`}
         >
-          Quest ends in {formatTime(remainingTime)}
-        </p>
+          Quest ends in
+          <div className="rounded-lg bg-pip-blue-dark text-white px-1 flex items-center gap-1">
+            <img src={clockIcon} />
+            {formatTime(remainingTime)}
+          </div>
+        </div>
         <p
-          className={`${Fonts.pip.body.small} text-pip-yellow-dark text-center text-sm whitespace-nowrap mt-1`}
+          className={`${Fonts.pip.body.small} text-pip-yellow-dark text-center text-sm whitespace-nowrap`}
         >
           Quest in progress
         </p>
