@@ -9,6 +9,7 @@ import {
 } from "@mysten/dapp-kit";
 import { getFullnodeUrl } from "@mysten/sui/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ModalProvider } from "./Context/ModalContext";
 
 const { networkConfig } = createNetworkConfig({
   localnet: { url: getFullnodeUrl("localnet") },
@@ -23,7 +24,9 @@ createRoot(document.getElementById("root")!).render(
     <QueryClientProvider client={queryClient}>
       <SuiClientProvider networks={networkConfig} defaultNetwork="testnet">
         <WalletProvider slushWallet={{ name: "Rise of Pip" }}>
-          <App />
+          <ModalProvider>
+            <App />
+          </ModalProvider>
         </WalletProvider>
       </SuiClientProvider>
     </QueryClientProvider>

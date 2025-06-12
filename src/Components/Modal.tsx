@@ -8,6 +8,7 @@ export type ModalProps = {
   children: ReactNode;
   wrapperStyle?: string;
   disableClose?: boolean;
+  zIndex?: number;
 };
 
 const Modal = ({
@@ -16,6 +17,7 @@ const Modal = ({
   children,
   wrapperStyle,
   disableClose = false,
+  zIndex = 100000,
 }: ModalProps) => {
   const [showModal, setShowModal] = useState(isOpen);
 
@@ -35,10 +37,13 @@ const Modal = ({
   // The modal content
   const modalContent = (
     <div
-      className={`fixed inset-0 z-[100000] flex items-center justify-center ${
+      className={`fixed inset-0 flex items-center justify-center ${
         showModal ? "opacity-100" : "opacity-0 pointer-events-none"
       } transition-opacity duration-500`}
-      style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+      style={{
+        backgroundColor: "rgba(0,0,0,0.5)",
+        zIndex: zIndex,
+      }}
       onClick={!disableClose ? handleClose : undefined} // Allow closing on outside click if desired
     >
       <div

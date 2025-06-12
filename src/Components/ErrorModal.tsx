@@ -5,16 +5,19 @@ function ErrorModal({
   error,
   isOpen,
   closeModal,
+  zIndex,
 }: {
   error: string;
   isOpen: boolean;
   closeModal: VoidFunction;
+  zIndex?: number;
 }) {
   return (
     <Modal
       wrapperStyle="w-[480px] h-[526px] bg-white rounded-xl p-4"
       isOpen={isOpen}
       closeModal={closeModal}
+      zIndex={zIndex}
     >
       <div className="flex flex-col justify-center items-center h-full gap-y-4">
         <img src={heartError} width={76} height={71} />

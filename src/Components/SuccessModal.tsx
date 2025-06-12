@@ -12,6 +12,7 @@ function SuccessModal({
   img = coin,
   imgWidth = 178,
   imgHeight = 188,
+  zIndex,
 }: {
   isOpen: boolean;
   closeModal: VoidFunction;
@@ -21,6 +22,7 @@ function SuccessModal({
   img?: string;
   imgWidth?: number;
   imgHeight?: number;
+  zIndex?: number;
 }) {
   return (
     <>
@@ -29,6 +31,7 @@ function SuccessModal({
         isOpen={isOpen}
         disableClose={disableClose}
         wrapperStyle={tw`bg-white w-[480px] h-[480px] rounded-xl `}
+        zIndex={zIndex}
       >
         <img src={bg} width={480} className="absolute rounded-xl" />
         <div className="flex flex-col gap-y-4 items-center relative rounded-xl mt-20">
