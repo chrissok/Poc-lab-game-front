@@ -35,7 +35,7 @@ function NavBar({ routes }: { routes: Route[] }) {
             const isActive = location.pathname === route.route;
             return (
               <Link to={route.route} className="text-center" key={index}>
-                {route.label === "Weekly Challenge" ? (
+                {route.label === "Tower Challenge" ? (
                   <WeeklyChallengeButton />
                 ) : (
                   <div className="flex flex-col items-center group">
@@ -105,7 +105,7 @@ function WeeklyChallengeButton() {
 		transition-all duration-300 ease-in-out
 		 border-pip-yellow-dark border-[2px] rounded-xl relative"
     >
-      <div className={`${Fonts.pip.super_cartoon.h4}`}>Weekly Challenge</div>
+      <div className={`${Fonts.pip.super_cartoon.h4}`}>Tower Challenge</div>
       <div className="absolute top-[-1px] left-[-18%]">
         <svg
           width="106"

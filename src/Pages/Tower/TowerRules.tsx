@@ -1,3 +1,6 @@
+import bluePortalIcon from "./portal_blue_icon.png";
+import redPortalIcon from "./red_portal_icon.png";
+
 const TowerRules = () => {
   return (
     <div className="bg-white rounded-xl shadow-lg p-6 max-w-md border-2 border-indigo-100">
@@ -46,8 +49,7 @@ const TowerRules = () => {
           <div>
             <h3 className="font-bold text-gray-900">Goal</h3>
             <p className="text-gray-600">
-              Get to the top of the tower to save Lola! Top winners of the week
-              receive rewards!
+              Climb to the top to save Lola! Top players each week earn rewards.
             </p>
           </div>
         </div>
@@ -59,30 +61,19 @@ const TowerRules = () => {
           </div>
           <div>
             <h3 className="font-bold text-gray-900">Dice</h3>
-            <p className="text-gray-600">Roll the dice to move up the tower</p>
+            <p className="text-gray-600">Roll the dice to move up the tower.</p>
           </div>
         </div>
 
         {/* Blue Portal */}
         <div className="flex items-start">
           <div className="bg-blue-100 p-2 rounded-lg mr-3">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5 text-blue-600"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
+            <img src={bluePortalIcon} alt="Blue Portal" className="h-5 w-5" />
           </div>
           <div>
             <h3 className="font-bold text-gray-900">Blue Portal</h3>
             <p className="text-gray-600">
-              Land on a blue portal and get teleported up!
+              Land here? You're in luck — teleport ahead!
             </p>
           </div>
         </div>
@@ -90,23 +81,12 @@ const TowerRules = () => {
         {/* Red Portal */}
         <div className="flex items-start">
           <div className="bg-red-100 p-2 rounded-lg mr-3">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5 text-red-600"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M14.707 10.293a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 111.414-1.414L9 12.586V5a1 1 0 012 0v7.586l2.293-2.293a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
+            <img src={redPortalIcon} alt="Red Portal" className="h-5 w-5" />
           </div>
           <div>
             <h3 className="font-bold text-gray-900">Red Portal</h3>
             <p className="text-gray-600">
-              Land on a red portal and you'll move back down :(
+              Uh-oh. Land here and drop back down. 😢
             </p>
           </div>
         </div>
@@ -126,7 +106,7 @@ const TowerRules = () => {
           <div>
             <h3 className="font-bold text-gray-900">Quests</h3>
             <p className="text-gray-600">
-              Complete quests to get more dice rolls!
+              Complete quests to earn more dice rolls and keep climbing!
             </p>
           </div>
         </div>

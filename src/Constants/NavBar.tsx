@@ -29,7 +29,7 @@ export const routes = [
   {
     icon: <WeeklyChallengeSVG />,
     activeIcon: <WeeklyChallengeSVG active />,
-    label: "Weekly Challenge",
+    label: "Tower Challenge",
     route: "/tower",
     element: <Tower />,
   },

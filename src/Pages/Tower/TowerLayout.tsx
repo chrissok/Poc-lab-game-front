@@ -40,12 +40,14 @@ function TowerLayout() {
     : [];
 
   return (
-    <div className="flex mx-auto w-full justify-around">
-      <div className="flex justify-between w-[980px]">
-        <div className="flex flex-col w-[400px] gap-y-10">
-          <div className="flex flex-col gap-4 bg-white rounded-2xl h-[25vh] overflow-y-scroll">
+    <div className="flex mx-auto w-full justify-between gap-10 p-4">
+      <div className="flex justify-between w-full max-w-[1400px] gap-4">
+        <div className="flex flex-col w-[400px] min-w-[400px] gap-y-4 mx-10">
+          <div className="flex flex-col gap-4 bg-white rounded-2xl h-[30vh] min-h-[200px] overflow-y-scroll">
             <div className="w-full bg-pip-gray-100 flex justify-between items-center py-2 rounded-t-2xl">
-              <div className="font-funnel-medium text-pip-dark-400">Player</div>
+              <div className="font-funnel-medium text-pip-dark-400 pl-4">
+                Player
+              </div>
 
               <div className="font-funnel-medium text-pip-dark-400 w-24 text-center">
                 Position
@@ -73,14 +75,14 @@ function TowerLayout() {
               ))
             )}
           </div>
-          <div className="w-[400px] h-[25vh]">
+          <div className="w-full h-[30vh] min-h-[200px]">
             <TowerRules />
           </div>
         </div>
 
         <div
           ref={boardContainerRef}
-          className="h-[70vh] rounded-2xl border-[4px] border-white overflow-y-scroll overflow-x-hidden"
+          className="flex-1 h-[80vh] min-h-[600px] rounded-2xl border-[4px] border-white overflow-y-scroll overflow-x-hidden bg-green-100"
         >
           <Board
             setTileRef={(el, index) => (tileRefs.current[index] = el)}
@@ -90,7 +92,7 @@ function TowerLayout() {
           />
         </div>
       </div>
-      <div className="w-[10vw] flex flex-col gap-y-3 ml-3">
+      <div className="w-[120px] min-w-[120px] flex flex-col gap-y-3 ml-3 mr-[10%]">
         <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
             {playerBoard?.position || 0}
