@@ -13,6 +13,8 @@ import useWindowWidth from "@/Hooks/useWindowWidth";
 import QuestMenuMobile from "../QuestMenu/QuestMenuMobile";
 import AnimationModalMobile from "./AnimationModalMobile";
 import QuestDetails from "../QuestMenu/QuestDetails";
+import NotEnoughFocusModal from "./NotEnoughFocusModal";
+import NotEnoughEnergyModal from "./NotEnoughEnergyModal";
 
 const SlotWithQuest = ({
   slot,
@@ -118,6 +120,7 @@ const DesktopSlot = ({
   setOpenAnimationModal: (open: boolean) => void;
 }) => {
   const [openDetails, setOpenDetails] = useState(false);
+  const [openNotEnoughModal, setOpenNotEnoughModal] = useState(false);
 
   return (
     <>
@@ -135,13 +138,16 @@ const DesktopSlot = ({
         </p>
 
         <div
-          onClick={canStartQuest ? startQuestHandler : undefined}
-          className={`mt-2 rounded-lg py-[5px] text-center relative
-          ${
+          onClick={
             canStartQuest
-              ? `${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6]`
-              : "cursor-not-allowed bg-pip-gray-100"
+              ? startQuestHandler
+              : (e) => {
+                  e.stopPropagation();
+                  setOpenNotEnoughModal(true);
+                }
           }
+          className={`mt-2 rounded-lg py-[5px] text-center relative
+               ${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6]
           transition-all duration-300 ease-in-out w-[148px] h-[30px]
           border-pip-yellow-dark border-[2px] flex items-center justify-center`}
         >
@@ -238,6 +244,17 @@ const DesktopSlot = ({
           slot={slot}
           noButton={true}
         />
+      </Modal>
+      <Modal
+        isOpen={openNotEnoughModal}
+        closeModal={() => setOpenNotEnoughModal(false)}
+        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit`}
+      >
+        {questItem?.quest_type === "timed" ? (
+          <NotEnoughFocusModal />
+        ) : (
+          <NotEnoughEnergyModal />
+        )}
       </Modal>
     </>
   );

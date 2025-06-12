@@ -39,7 +39,7 @@ function EnergyBuyItem({ type }: { type: EnergyTypes }) {
   };
 
   const canBuy =
-    player?.resources.energy &&
+    player?.resources.energy !== undefined &&
     player?.resources.energy < 100 &&
     gold > cost[type];
 
@@ -97,7 +97,6 @@ function EnergyBuyItem({ type }: { type: EnergyTypes }) {
               </svg>
             </>
           )}
-
           {isMobile ? (
             <div className="flex items-center gap-1">
               <div

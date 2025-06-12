@@ -15,7 +15,7 @@ function NavBar({ routes }: { routes: Route[] }) {
 
   return (
     <>
-      <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-10 justify-between z-[1000]">
+      <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-4 justify-between z-[1000]">
         {/* Left: Logo and profile */}
         <div className="flex gap-6 items-center w-fit">
           <div className="mb-[-40px]">
@@ -30,7 +30,7 @@ function NavBar({ routes }: { routes: Route[] }) {
         </div>
 
         {/* Center: Routes nav - absolutely centered */}
-        <div className="flex justify-center px-5 gap-8 ml-36">
+        <div className="flex justify-center px-5 gap-8 ml-[5%]">
           {routes.map((route, index) => {
             const isActive = location.pathname === route.route;
             return (
@@ -61,7 +61,7 @@ function NavBar({ routes }: { routes: Route[] }) {
         <div className="w-[20%] flex justify-end items-center gap-x-4">
           <div
             className="text-white font-super-comic hover:bg-blue-500 text-xl p-3 rounded-lg  border-2 border-slate-700  bg-pip-blue-base
-						cursor-pointer hover:scale-[1.03] transition-all duration-300 ease-in-out"
+						cursor-pointer hover:scale-[1.03] transition-all duration-300 ease-in-out text-nowrap"
             style={{
               textShadow: "0px 1px 0px #000",
               WebkitTextStrokeWidth: "1px",

@@ -15,6 +15,7 @@ import diamond from "../LevelUp/diamond.png";
 import bigBattery from "./big-battery.png";
 import { tw } from "@/Utils/tailwindIntel";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import { v4 as uuidv4 } from "uuid";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -94,7 +95,7 @@ function QuestDetails({
             Object.entries(quest.rewards.fields).map(([key, value]) => (
               <div
                 className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
-                key={key + value}
+                key={uuidv4()}
               >
                 <div
                   className={`h-[120px] flex justify-center items-center rounded-lg bg-pip-rose-tint mb-2 ${
@@ -126,12 +127,9 @@ function QuestDetails({
         <div className="flex flex-wrap gap-3 mt-1">
           {quest &&
             Object.entries(quest.requirements.fields).map(([key, value]) => (
-              <>
+              <div key={uuidv4()}>
                 {Number(value) > 1 && (
-                  <div
-                    className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2"
-                    key={key + value}
-                  >
+                  <div className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2">
                     <div
                       className={`h-[120px] flex justify-center items-center rounded-lg mb-2 ${
                         requirementStyles[key as keyof typeof requirementStyles]
@@ -159,7 +157,7 @@ function QuestDetails({
                     </div>
                   </div>
                 )}
-              </>
+              </div>
             ))}
         </div>
       </div>
