@@ -1,6 +1,6 @@
 const Rules = () => {
   return (
-    <div className="max-w-3xl mx-auto p-6 bg-blue-50 rounded-2xl border-2  shadow-lg overflow-y-auto h-[620px]">
+    <div className="max-w-3xl mx-auto p-6 rounded-2xl border-2  shadow-lg overflow-y-auto h-[620px]">
       <h2
         className="text-2xl font-bold font-super-comic text-center mb-8"
         style={{
