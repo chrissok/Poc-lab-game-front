@@ -103,21 +103,25 @@ function QuestMenu({
               ))}
             </div>
           </div>
-          <div className="mt-5 p-5 overflow-y-scroll h-[300px]">
-            <h2 className={Fonts.Headings.Title.Bold}>Unavailable</h2>
-            <div className="grid grid-cols-3 gap-2 mt-2">
-              {unavailableQuests.map((quest) => (
-                <QuestItem
-                  questId={quest.quest_id}
-                  key={quest.quest_id}
-                  onClick={() => {
-                    setOpenQuest(true);
-                    if (quest) {
-                      setSelectedQuest(quest.quest_id);
-                    }
-                  }}
-                />
-              ))}
+          <div className="mt-5">
+            <div className="bg-pip-gray-100 py-2 px-6">
+              <h2 className={`${Fonts.pip.h3.bold}`}>Unavailable</h2>
+            </div>
+            <div className="overflow-y-scroll h-[300px]">
+              <div className="grid grid-cols-3 gap-2 mt-2 p-5">
+                {unavailableQuests.map((quest) => (
+                  <QuestItem
+                    questId={quest.quest_id}
+                    key={quest.quest_id}
+                    onClick={() => {
+                      setOpenQuest(true);
+                      if (quest) {
+                        setSelectedQuest(quest.quest_id);
+                      }
+                    }}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
