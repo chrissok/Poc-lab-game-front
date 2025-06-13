@@ -24,7 +24,7 @@ function FocusBuyItem({ type }: { type: FocusTypes }) {
   const handleClick = async () => {
     try {
       await refreshFocus(type);
-      showSuccess("Purchase Complete!", focusPotion);
+      showSuccess("Purchase Complete!", focusPotion, 130, 240);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       showError(error.message);

@@ -353,7 +353,11 @@ export default function Board({
             }}
           />
         )}
-        <div className="flex items-center fixed left-[53%] bottom-[12%] z-[300]  gap-2">
+        <div
+          className="flex items-center fixed left-[820px] sm:left-[920px] 
+          md:left-[1020px] lg:left-[820px] xl:left-[1040px] 2xl:left-[1220px] 
+          [@media(min-width:1300px)_and_(max-width:1700px)]:left-[60%] bottom-[12%] z-[300] gap-2"
+        >
           <div
             className={`font-super-comic text-2xl 
 					 rounded-full w-10 h-10 flex items-center justify-center ${

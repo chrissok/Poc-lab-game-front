@@ -150,6 +150,23 @@ function LevelUpLayoutMobile({
         <div className={`${Fonts.Headings.Title.Book} text-med-contrast`}>
           {allocatedPoints} /{pointsToAllocate} allocated
         </div>
+
+        {/* Stats Info Section */}
+        <div className="z-10 max-w-[350px] w-full px-2">
+          <p className="font-funnel-medium  text-center Fmb-4">
+            Earn <span className="text-yellow-500 font-bold">XP</span> by
+            completing quests. Each level up grants you
+            <span className="text-blue-700 font-bold"> 4 stat points</span> to
+            allocate:
+          </p>
+          <p
+            className={`${Fonts.pip.caption.medium} text-center text-pip-gray-700 mt-3`}
+          >
+            Higher level quests require specific stat minimums - choose wisely
+            to unlock the best rewards!
+          </p>
+        </div>
+
         <div className="flex gap-8 flex-col">
           {Object.entries(player.stats).map(([key, value]) => (
             <LevelUpStatBox
@@ -224,30 +241,31 @@ function LevelUpLayoutMobile({
       </div>
 
       {/* Level progress bar */}
-      <div className="p-2 border-[2px] border-pip-gray-200 rounded-[100px] flex items-center bg-pip-white z-10">
-        <img src={lightningIcon} />
-        <div className="h-[23px] w-[300px] bg-pip-yellow-tint rounded-[100px]">
+      <div className="p-2 border-[2px] border-pip-gray-200 rounded-[100px] flex items-center bg-pip-white z-10 w-full max-w-[350px]">
+        <img src={lightningIcon} alt="lightning" className="ml-2" />
+        <div className="h-[23px] flex-1 bg-pip-yellow-tint rounded-[100px] mx-2">
           {/* Filled portion based on progressPercentage */}
           <div
             className="h-[23px] bg-pip-yellow-base rounded-[100px] transition-all duration-500 ease-in-out"
             style={{ width: `${progressPercentage}%` }}
           >
             <div
-              className={`${Fonts.pip.body.emphasized} flex items-center justify-center absolute left-[42%]`}
+              className={`${Fonts.pip.body.emphasized} flex items-center justify-center absolute left-[50%] transform -translate-x-1/2`}
             >
               {player.xp}/{xpToLevelUp(player.level, 1)} XP
             </div>
           </div>
         </div>
       </div>
-      <div className="flex gap-4 items-center justify-center px-10 z-10">
+      <div className="flex gap-4 items-center justify-center px-6 z-10 max-w-[350px]">
         <div
           className={`${Fonts.pip.caption.medium} text-center text-[#00AD11]`}
         >
-          When you level up, you get 5 points per level to allocate to your
+          When you level up, you get 4 points per level to allocate to your
           stats!
         </div>
       </div>
+
       <Button
         onClick={() => setOpenAllocateStats(true)}
         label="Allocate Stats"

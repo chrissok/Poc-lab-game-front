@@ -146,9 +146,9 @@ const DesktopSlot = ({
                   setOpenNotEnoughModal(true);
                 }
           }
-          className={`mt-2 rounded-lg py-[5px] text-center relative
-               ${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6]
-          transition-all duration-300 ease-in-out w-[148px] h-[30px]
+          className={`rounded-lg py-[5px] text-center relative
+          ${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6]
+          transition-all duration-300 ease-in-out w-[108px] mt-1 h-[30px]
           border-pip-yellow-dark border-[2px] flex items-center justify-center`}
         >
           {canStartQuest && (
@@ -284,6 +284,7 @@ const MobileSlot = ({
   setOpenAnimationModal: (open: boolean) => void;
 }) => {
   const [openDetails, setOpenDetails] = useState(false);
+  const [openNotEnoughModal, setOpenNotEnoughModal] = useState(false);
   return (
     <>
       <div
@@ -301,60 +302,61 @@ const MobileSlot = ({
         </p>
 
         <div
-          onClick={canStartQuest ? startQuestHandler : undefined}
-          className={`rounded-lg py-[5px] text-center relative
-          ${
+          onClick={
             canStartQuest
-              ? `${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6]`
-              : "cursor-not-allowed bg-pip-gray-100"
+              ? startQuestHandler
+              : (e) => {
+                  e.stopPropagation();
+                  setOpenNotEnoughModal(true);
+                }
           }
+          className={`rounded-lg py-[5px] text-center relative
+          ${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6]
           transition-all duration-300 ease-in-out w-[108px] mt-1 h-[30px]
           border-pip-yellow-dark border-[2px] flex items-center justify-center`}
         >
-          {canStartQuest && (
-            <>
-              <svg
-                width="68"
-                height="30"
-                viewBox="0 0 68 30"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="absolute left-[0.7%]"
-              >
-                <g style={{ mixBlendMode: "hard-light" }}>
-                  <rect
-                    x="56.7422"
-                    y="-71.8828"
-                    width="13"
-                    height="248"
-                    transform="rotate(30 56.7422 -71.8828)"
-                    fill="white"
-                    fillOpacity="0.4"
-                  />
-                </g>
-              </svg>
-              <svg
-                width="80"
-                height="30"
-                viewBox="0 0 80 30"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="absolute left-[0.7%]"
-              >
-                <g style={{ mixBlendMode: "hard-light" }}>
-                  <rect
-                    x="68.0005"
-                    y="-65.3828"
-                    width="13"
-                    height="248"
-                    transform="rotate(30 68.0005 -65.3828)"
-                    fill="white"
-                    fillOpacity="0.6"
-                  />
-                </g>
-              </svg>
-            </>
-          )}
+          <>
+            <svg
+              width="68"
+              height="30"
+              viewBox="0 0 68 30"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="absolute left-[0.7%]"
+            >
+              <g style={{ mixBlendMode: "hard-light" }}>
+                <rect
+                  x="56.7422"
+                  y="-71.8828"
+                  width="13"
+                  height="248"
+                  transform="rotate(30 56.7422 -71.8828)"
+                  fill="white"
+                  fillOpacity="0.4"
+                />
+              </g>
+            </svg>
+            <svg
+              width="80"
+              height="30"
+              viewBox="0 0 80 30"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="absolute left-[0.7%]"
+            >
+              <g style={{ mixBlendMode: "hard-light" }}>
+                <rect
+                  x="68.0005"
+                  y="-65.3828"
+                  width="13"
+                  height="248"
+                  transform="rotate(30 68.0005 -65.3828)"
+                  fill="white"
+                  fillOpacity="0.6"
+                />
+              </g>
+            </svg>
+          </>
           <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
             Start
           </p>
@@ -398,6 +400,18 @@ const MobileSlot = ({
           slot={slot}
           noButton={true}
         />
+      </Modal>
+
+      <Modal
+        isOpen={openNotEnoughModal}
+        closeModal={() => setOpenNotEnoughModal(false)}
+        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit`}
+      >
+        {questItem?.quest_type === "timed" ? (
+          <NotEnoughFocusModal />
+        ) : (
+          <NotEnoughEnergyModal />
+        )}
       </Modal>
     </>
   );

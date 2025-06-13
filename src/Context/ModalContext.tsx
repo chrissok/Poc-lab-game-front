@@ -4,21 +4,41 @@ import SuccessModal from "@/Components/SuccessModal";
 
 type ModalContextType = {
   showError: (message: string) => void;
-  showSuccess: (message: string, img?: string, imgWidth?: number) => void;
+  showSuccess: (
+    message: string,
+    img?: string,
+    imgWidth?: number,
+    imgHeight?: number
+  ) => void;
 };
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
 export function ModalProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState({ message: "", img: "", imgWidth: 0 });
+  const [success, setSuccess] = useState({
+    message: "",
+    img: "",
+    imgWidth: 0,
+    imgHeight: 0,
+  });
 
   const showError = (message: string) => {
     setError(message);
   };
 
-  const showSuccess = (message: string, img?: string, imgWidth?: number) => {
-    setSuccess({ message, img: img || "", imgWidth: imgWidth || 0 });
+  const showSuccess = (
+    message: string,
+    img?: string,
+    imgWidth?: number,
+    imgHeight?: number
+  ) => {
+    setSuccess({
+      message,
+      img: img || "",
+      imgWidth: imgWidth || 0,
+      imgHeight: imgHeight || 0,
+    });
   };
 
   return (
@@ -32,10 +52,13 @@ export function ModalProvider({ children }: { children: ReactNode }) {
       />
       <SuccessModal
         isOpen={success.message !== ""}
-        closeModal={() => setSuccess({ message: "", img: "", imgWidth: 0 })}
+        closeModal={() =>
+          setSuccess({ message: "", img: "", imgWidth: 0, imgHeight: 0 })
+        }
         text={success.message}
         img={success.img}
         imgWidth={success.imgWidth}
+        imgHeight={success.imgHeight}
         zIndex={100002}
       />
     </ModalContext.Provider>
