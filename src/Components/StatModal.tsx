@@ -5,6 +5,7 @@ import sweetIcon from "@/Pages/Home/sweet.png";
 import chillyIcon from "@/Pages/Home/chilly.png";
 import lemonIcon from "@/Pages/Home/lemon.png";
 import Modal from "./Modal";
+import { Suspense } from "react";
 
 type StatType = "saltiness" | "sourness" | "spicy" | "sweetness";
 
@@ -50,32 +51,40 @@ const statInfo = {
   },
 };
 
-function StatModal({ isOpen, onClose, stat, value }: StatModalProps) {
+const StatModal = ({ isOpen, onClose, stat, value }: StatModalProps) => {
   const info = statInfo[stat];
 
   return (
-    <Modal
-      isOpen={isOpen}
-      closeModal={onClose}
-      wrapperStyle={`${info.color} p-6 rounded-xl border-2 border-pip-gray-200 max-w-md w-full mx-4`}
-    >
-      <div className="flex items-center gap-4 mb-4">
-        <img src={info.icon} alt={info.title} className="object-contain" />
-        <div>
-          <h2 className={`${Fonts.pip.super_cartoon.h2} ${info.textColor}`}>
-            {info.title}
-          </h2>
-          <p className={`${Fonts.pip.body.emphasized} text-gray-700`}>
-            Current Value: {value}
-          </p>
+    <Suspense
+      fallback={
+        <div className="w-full h-full flex items-center justify-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
         </div>
-      </div>
+      }
+    >
+      <Modal
+        isOpen={isOpen}
+        closeModal={onClose}
+        wrapperStyle={`${info.color} p-6 rounded-xl border-2 border-pip-gray-200 max-w-md w-full mx-4`}
+      >
+        <div className="flex items-center gap-4 mb-4">
+          <img src={info.icon} alt={info.title} className="object-contain" />
+          <div>
+            <h2 className={`${Fonts.pip.super_cartoon.h2} ${info.textColor}`}>
+              {info.title}
+            </h2>
+            <p className={`${Fonts.pip.body.emphasized} text-gray-700`}>
+              Current Value: {value}
+            </p>
+          </div>
+        </div>
 
-      <p className={`${Fonts.pip.body.regular} text-gray-800 mt-4`}>
-        {info.description}
-      </p>
-    </Modal>
+        <p className={`${Fonts.pip.body.regular} text-gray-800 mt-4`}>
+          {info.description}
+        </p>
+      </Modal>
+    </Suspense>
   );
-}
+};
 
 export default StatModal;

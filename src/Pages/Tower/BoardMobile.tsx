@@ -12,13 +12,14 @@ import diceImg from "./dice_small.png";
 import bluePortalIcon from "./portal_blue_icon.png";
 import redPortalIcon from "./red_portal_icon.png";
 import { Fonts } from "@/TwClassnames/Fonts";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import Modal from "@/Components/Modal";
 import ReactConfetti from "react-confetti";
 import useRollDices, { PlayerMovedEvent } from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import Spinner from "@/Components/Spinner";
 import ErrorModal from "@/Components/ErrorModal";
+import { useAssetPreloader } from "@/Utils/preloader";
 
 export const TILE_WIDTH = 100;
 export const TILE_HEIGHT = 80;
@@ -163,7 +164,7 @@ const getIsometricPositions = () => {
   return positions;
 };
 
-export default function Board({
+export default function BoardMobile({
   setTileRef,
   currentPosition,
   setCurrentPosition,
@@ -174,6 +175,7 @@ export default function Board({
   setCurrentPosition: (position: number) => void;
   isLoading: boolean;
 }) {
+  const { player, refetch } = useFetchPlayer();
   const slots = getIsometricPositions();
   const currentTile = slots.find((slot) => slot.index === currentPosition);
   const [roll, setRoll] = useState(0);
@@ -181,8 +183,27 @@ export default function Board({
   const [multipleRolls, setMultipleRolls] = useState<PlayerMovedEvent[]>([]);
   const [pastPosition, setPastPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
-  const { player, refetch } = useFetchPlayer();
   const [error, setError] = useState("");
+
+  // Add assets to preload
+  const assetsToPreload = [
+    { url: tileLightImg, type: "image" as const },
+    { url: diceGif, type: "image" as const },
+    { url: tileDarkImg, type: "image" as const },
+    { url: tileLightBluePortalImg, type: "image" as const },
+    { url: tileDarkBluePortalImg, type: "image" as const },
+    { url: tileLightRedPortalImg, type: "image" as const },
+    { url: tileDarkRedPortalImg, type: "image" as const },
+    { url: boardBearImg, type: "image" as const },
+    { url: blockImg, type: "image" as const },
+    { url: castleImg, type: "image" as const },
+    { url: diceImg, type: "image" as const },
+    { url: bluePortalIcon, type: "image" as const },
+    { url: redPortalIcon, type: "image" as const },
+  ];
+
+  const { loadingProgress, isLoading: isLoadingAssets } =
+    useAssetPreloader(assetsToPreload);
 
   const minX = Math.min(...slots.map((s) => s.x));
   const minY = Math.min(...slots.map((s) => s.y));
@@ -255,11 +276,33 @@ export default function Board({
   }, [newPosition, openDiceModal, setCurrentPosition]);
 
   return (
-    <>
+    <Suspense
+      fallback={
+        <div className="w-full h-full flex items-center justify-center">
+          <Spinner />
+        </div>
+      }
+    >
       <div
         className="relative bg-green-100 border border-black p-5 mx-auto h-fit rounded-2xl"
         style={{ width, height }}
       >
+        {isLoadingAssets && (
+          <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center z-50 rounded-2xl">
+            <p className="text-white font-super-comic text-2xl mb-2">
+              Loading game assets... {Math.round(loadingProgress)}%
+            </p>
+            <div className="w-64 h-6 bg-black/50 rounded-full border-2 border-white p-1">
+              <div
+                className="h-full bg-[#FFE432] rounded-full transition-all duration-300 ease-out"
+                style={{
+                  width: `${loadingProgress}%`,
+                  boxShadow: "0px 2px 0px #000",
+                }}
+              />
+            </div>
+          </div>
+        )}
         <img src={castleImg} className="absolute top-0 left-0 z-[116]" />
 
         {slots.map((slot, i) => {
@@ -531,6 +574,6 @@ export default function Board({
           {player?.resources.rolls}
         </p>
       )} */}
-    </>
+    </Suspense>
   );
 }

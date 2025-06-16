@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 
 const LoadingScreen = ({ duration = 4000 }) => {
   const [fadeOut, setFadeOut] = useState(false);
@@ -23,7 +23,13 @@ const LoadingScreen = ({ duration = 4000 }) => {
   if (!isVisible) return null; // Removes the loading screen after the fade-out
 
   return (
-    <>
+    <Suspense
+      fallback={
+        <div className="w-full h-full flex items-center justify-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-white"></div>
+        </div>
+      }
+    >
       <div
         className={`fixed inset-0 flex items-center justify-center bg-slate-800 z-30 ${
           fadeOut && "animate-fade-out"
@@ -33,7 +39,7 @@ const LoadingScreen = ({ duration = 4000 }) => {
           <img src="/loading/loading.gif" alt="Logo" className="w-36 h-auto" />
         </div>
       </div>
-    </>
+    </Suspense>
   );
 };
 

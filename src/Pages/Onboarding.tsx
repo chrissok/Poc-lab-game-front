@@ -20,29 +20,17 @@ import tileLightRedPortalImg from "@/Pages/Tower/red_portal_light.png";
 import tileDarkRedPortalImg from "@/Pages/Tower/red_portal_dark.png";
 import boardBearImg from "@/Pages/Tower/board_bear.png";
 import blockImg from "@/Pages/Tower/block.png";
-import castleImg from "@/Pages/Tower/castle.png";
-import diceImg from "@/Pages/Tower/dice_small.png";
-import bluePortalIcon from "@/Pages/Tower/portal_blue_icon.png";
-import redPortalIcon from "@/Pages/Tower/red_portal_icon.png";
 import background from "@/Pages/Home/background.png";
 import avatar from "@/Pages/Home/bear.png";
-import dice from "@/Pages/Home/dice.png";
-import batteryIcon from "@/Pages/Home/battery-icon.png";
 import focusIcon from "@/Pages/Home/focus-icon.png";
-import smallCoin from "@/Pages/Home/small_coin.png";
 import bigCoin from "@/Pages/Home/big-coin.png";
 import lemon from "@/Pages/Home/lemon.png";
 import salt from "@/Pages/Home/salt.png";
 import chilly from "@/Pages/Home/chilly.png";
 import sweet from "@/Pages/Home/sweet.png";
 import questBg from "@/Pages/Home/QuestMenu/quest-header.png";
-import xpIcon from "@/Pages/Home/QuestMenu/flame.png";
-import focusBig from "@/Pages/Home/QuestMenu/focus-big.png";
-import diamond from "@/Pages/Home/LevelUp/diamond.png";
-import bigBattery from "@/Pages/Home/QuestMenu/big-battery.png";
 import chestIcon from "@/Pages/Home/QuestSlots/big_chest.png";
 import blue_background from "@/Pages/Home/QuestSlots/blue-background.png";
-import lightningIcon from "@/Pages/Home/QuestSlots/lightning.png";
 
 function Onboarding({
   setCloseOnboarding,
@@ -56,11 +44,6 @@ function Onboarding({
 
   // Create array of all assets to preload
   const assetsToPreload = [
-    { url: onboardingImg1, type: "image" as const },
-    { url: onboardingImg2, type: "image" as const },
-    { url: onboardingImg3, type: "image" as const },
-    { url: onboardingImg4, type: "image" as const },
-    { url: onboardingBg, type: "image" as const },
     { url: tileLightImg, type: "image" as const },
     { url: diceGif, type: "image" as const },
     { url: tileDarkImg, type: "image" as const },
@@ -70,29 +53,17 @@ function Onboarding({
     { url: tileDarkRedPortalImg, type: "image" as const },
     { url: boardBearImg, type: "image" as const },
     { url: blockImg, type: "image" as const },
-    { url: castleImg, type: "image" as const },
-    { url: diceImg, type: "image" as const },
-    { url: bluePortalIcon, type: "image" as const },
-    { url: redPortalIcon, type: "image" as const },
     { url: background, type: "image" as const },
     { url: avatar, type: "image" as const },
-    { url: dice, type: "image" as const },
-    { url: batteryIcon, type: "image" as const },
     { url: focusIcon, type: "image" as const },
-    { url: smallCoin, type: "image" as const },
     { url: bigCoin, type: "image" as const },
     { url: lemon, type: "image" as const },
     { url: salt, type: "image" as const },
     { url: chilly, type: "image" as const },
     { url: sweet, type: "image" as const },
     { url: questBg, type: "image" as const },
-    { url: xpIcon, type: "image" as const },
-    { url: focusBig, type: "image" as const },
-    { url: diamond, type: "image" as const },
-    { url: bigBattery, type: "image" as const },
     { url: chestIcon, type: "image" as const },
     { url: blue_background, type: "image" as const },
-    { url: lightningIcon, type: "image" as const },
   ];
 
   const { loadingProgress, isLoading: isLoadingAssets } =
