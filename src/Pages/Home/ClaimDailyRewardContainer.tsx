@@ -86,6 +86,7 @@ function ClaimDailyRewardContainer() {
   };
 
   const claimedAmount = gold ? gold - previousGold : 0;
+  const claimableAmount = claims?.streak ? claims.streak * 100 : 0;
 
   return (
     <>
@@ -143,12 +144,15 @@ function ClaimDailyRewardContainer() {
         <div className="flex justify-center mt-5">
           <img src={bigCoinIcon} />
         </div>
+        <div className="text-center text-pip-yellow-dark font-bold">
+          {claimableAmount} Gold
+        </div>
         <div
           className={`${
             disabled
               ? "bg-pip-gray-100 hover:cursor-not-allowed"
               : "bg-pip-yellow-base group-hover:bg-[#E6E6E6] border-pip-yellow-dark"
-          } rounded-lg  mt-6 text-center  transition-all duration-300 ease-in-out
+          } rounded-lg  mt-2 text-center  transition-all duration-300 ease-in-out
 				h-fit  border-[2px] relative flex items-center justify-center`}
           onClick={disabled ? undefined : handleClaimDailyReward}
         >
