@@ -41,15 +41,11 @@ function LevelUpLayout({
   const [progressPercentage, setProgressPercentage] = useState(0);
 
   useEffect(() => {
-    const timer = setTimeout(async () => {
-      // Reset to 0 then animate to target
-      setProgressPercentage(0);
-      setTimeout(() => {
-        setProgressPercentage(percentage);
-      }, 50); // Small delay to ensure DOM update
-    }, 5000);
-
-    return () => clearTimeout(timer);
+    // Reset to 0 then animate to target
+    setProgressPercentage(0);
+    setTimeout(() => {
+      setProgressPercentage(percentage);
+    }, 1000); // Small delay to ensure DOM update
   }, [percentage]);
 
   const handleConfirm = async () => {
