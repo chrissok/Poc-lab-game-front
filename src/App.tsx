@@ -4,10 +4,12 @@ import MainLayout from "./Pages/Main/MainLayout";
 import Login from "./Pages/Login";
 import useWindowWidth from "./Hooks/useWindowWidth";
 import MainLayoutMobile from "./Pages/Main/MainLayoutMobile";
+import useDisplayScale from "./Hooks/useDisplayScale";
 
 const App: React.FC = () => {
   const account = useCurrentAccount();
   const isMobile = useWindowWidth();
+  useDisplayScale(); // Initialize display scaling
 
   if (!account) {
     return <Login />;

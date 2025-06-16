@@ -67,12 +67,15 @@ function EnergyProgressBar() {
                 />
               </g>
             </svg>
-            <div className="flex items-center absolute top-0 w-[70px] left-[90%]">
+            <div className="flex items-center absolute top-[-1.5px] w-[120px] left-[90%]">
               <div className={`${Fonts.pip.caption.medium} text-[#470062]`}>
                 {energyPercentage} /
               </div>
               <div className={`${Fonts.pip.caption.medium} text-[#470062]`}>
                 100
+              </div>
+              <div className={`ml-1 font-medium text-sm text-[#000000]`}>
+                ENERGY
               </div>
             </div>
             <img

@@ -27,7 +27,7 @@ function Settings() {
           className="ml-1 hover:opacity-80 transition-opacity"
           title="Copy address"
         >
-          <CopySvg />
+          <CopySvg color="black" />
         </button>
       </div>
       <div className="">

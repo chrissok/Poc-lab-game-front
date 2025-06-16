@@ -145,7 +145,7 @@ function GoldBuyContainer() {
               </div>
               <div className="flex items-center gap-1">
                 <div className="font-super-comic text-3xl">
-                  {sui ? (sui / 1_000_000_000).toFixed(2) : "0"}
+                  {sui ? sui.toFixed(2) : "0"}
                 </div>
                 <img src={suiImage} width={24} height={24} />
               </div>
