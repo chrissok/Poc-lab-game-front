@@ -8,16 +8,19 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import { useState, useEffect } from "react";
 import ErrorModal from "@/Components/ErrorModal";
 import SuccessModal from "@/Components/SuccessModal";
+import useGold from "@/Hooks/useGold";
 
 function ClaimDailyRewardContainer() {
   const { player, isLoading: isLoadingPlayer } = usePlayer();
   const { claimDailyReward } = useClaimDailyReward();
   const { claims } = useGetClaims();
+  const { gold } = useGold();
   const [loadingClaim, setLoadingClaim] = useState(false);
   const [openSuccessModal, setOpenSuccessModal] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState("");
   const [error, setError] = useState("");
   const [disabled, setDisabled] = useState(false);
+  const [previousGold, setPreviousGold] = useState(0);
 
   useEffect(() => {
     if (!claims?.timestamp) return;
@@ -69,6 +72,7 @@ function ClaimDailyRewardContainer() {
 
   const handleClaimDailyReward = async () => {
     setLoadingClaim(true);
+    setPreviousGold(gold || 0);
     try {
       await claimDailyReward();
       setLoadingClaim(false);
@@ -80,6 +84,8 @@ function ClaimDailyRewardContainer() {
       setLoadingClaim(false);
     }
   };
+
+  const claimedAmount = gold ? gold - previousGold : 0;
 
   return (
     <>
@@ -118,9 +124,16 @@ function ClaimDailyRewardContainer() {
             </g>
           </svg>
         </div>
-        <div className="absolute right-[10px] top-[10px	] w-[81px] h-[81px]">
+        <div className="absolute right-[-5px] top-[0] w-[81px] h-[81px]">
           {claims ? (
-            <p className={`text-right ${Fonts.Headings.Title.Book}`}>
+            <p
+              className={`text-right font-super-comic text-2xl`}
+              style={{
+                textShadow: "0px 1px 0px #000",
+                WebkitTextStrokeWidth: "1px",
+                WebkitTextStrokeColor: "#FFF",
+              }}
+            >
               x {claims.streak}
             </p>
           ) : (
@@ -178,7 +191,9 @@ function ClaimDailyRewardContainer() {
       <SuccessModal
         isOpen={openSuccessModal}
         closeModal={() => setOpenSuccessModal(false)}
-        text="Claimed Reward!"
+        text={`Claimed ${claimedAmount} Gold!`}
+        buttonText="Keep Playing!"
+        onButtonClick={() => setOpenSuccessModal(false)}
       />
     </>
   );

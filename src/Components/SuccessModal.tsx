@@ -3,6 +3,7 @@ import Modal from "./Modal";
 import bg from "./yellow-bg.png";
 import coin from "./coin-shine.png";
 import ReactConfetti from "react-confetti";
+import { Fonts } from "@/TwClassnames/Fonts";
 
 function SuccessModal({
   isOpen,
@@ -13,6 +14,8 @@ function SuccessModal({
   imgWidth = 178,
   imgHeight = 188,
   zIndex,
+  buttonText,
+  onButtonClick,
 }: {
   isOpen: boolean;
   closeModal: VoidFunction;
@@ -23,6 +26,8 @@ function SuccessModal({
   imgWidth?: number;
   imgHeight?: number;
   zIndex?: number;
+  buttonText?: string;
+  onButtonClick?: VoidFunction;
 }) {
   return (
     <>
@@ -46,8 +51,16 @@ function SuccessModal({
           >
             {text}
           </h1>
+          {buttonText && onButtonClick && (
+            <button
+              onClick={onButtonClick}
+              className={`${Fonts.Headings.Subtitle.Book} bg-pip-yellow-base hover:bg-[#E6E6E6] text-pip-yellow-dark rounded-lg py-2 px-6 border-[2px] border-pip-yellow-dark transition-all duration-300 ease-in-out`}
+            >
+              {buttonText}
+            </button>
+          )}
         </div>
-        <ReactConfetti width={470} height={430} />
+        <ReactConfetti width={470} height={470} />
       </Modal>
     </>
   );
