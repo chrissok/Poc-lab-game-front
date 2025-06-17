@@ -25,10 +25,13 @@ function Player() {
 
   return (
     <div className="h-full">
-      <img
-        src={background}
-        alt="Background"
-        className="absolute top-0 left-0 w-screen h-screen object-cover -z-10"
+      <div
+        className="absolute top-0 left-0 w-full h-full -z-10"
+        style={{
+          background: `url(${background}) center center / cover no-repeat fixed`,
+          minHeight: "100vh",
+          minWidth: "100vw",
+        }}
       />
       <img
         src={avatar}

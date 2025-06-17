@@ -62,8 +62,7 @@ function DesktopSlot({
       if (response) {
         setOpenModal(true);
       }
-      await refetch();
-      await refetchGold();
+      await Promise.all([refetch(), refetchGold()]);
     } catch (error) {
       console.log(error);
     }
@@ -132,8 +131,7 @@ function MobileSlot({
       if (response) {
         setOpenModal(true);
       }
-      await refetch();
-      await refetchGold();
+      await Promise.all([refetch(), refetchGold()]);
     } catch (error) {
       console.log(error);
     }
