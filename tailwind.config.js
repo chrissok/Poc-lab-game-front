@@ -11,7 +11,8 @@ export default {
 				'fade-out': 'fadeOut 1s ease-in-out forwards', // Matches duration
 				'scale-up': 'scaleUp 1s ease-in-out',
 				'bounce-slow': "bounce 3s infinite",
-				'bounce-very-slow': "bounce 5s infinite"
+				'bounce-very-slow': "bounce 5s infinite",
+				'glow': 'glow 2s ease-in-out infinite'
 			},
 			screens: {
 				'xs': '375px',
@@ -74,6 +75,11 @@ export default {
 					'0%': { transform: 'scale(0.8)', opacity: 0 },
 					'100%': { transform: 'scale(1)', opacity: 1 },
 				},
+				glow: {
+					'0%': { boxShadow: '0 0 15px rgba(255, 255, 255, 0.7)' },
+					'50%': { boxShadow: '0 0 25px rgba(255, 255, 255, 0.9)' },
+					'100%': { boxShadow: '0 0 15px rgba(255, 255, 255, 0.7)' }
+				}
 			},
 		},
 	},

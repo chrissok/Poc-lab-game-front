@@ -3,7 +3,13 @@ import useReceipt from "@/Hooks/useReceipt";
 import QuestStateHandler from "./QuestStateHandler";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
-function QuestSlot({ slot }: { slot: number }) {
+function QuestSlot({
+  slot,
+  allSlotsEmpty,
+}: {
+  slot: number;
+  allSlotsEmpty: boolean;
+}) {
   const { receipts } = useReceipt();
   const { player } = useFetchPlayer();
 
@@ -59,6 +65,7 @@ function QuestSlot({ slot }: { slot: number }) {
         slot={slot}
         questId={storedQuest || undefined}
         receiptId={storedReceiptId || undefined}
+        allSlotsEmpty={allSlotsEmpty}
       />
     </>
   );

@@ -10,11 +10,13 @@ function QuestStateHandler({
   slot,
   receiptId,
   questId,
+  allSlotsEmpty,
 }: {
   isQuestCompleted: boolean;
   slot: number;
   receiptId?: string;
   questId?: string;
+  allSlotsEmpty: boolean;
 }) {
   const { receipts, isLoading, refetch } = useReceipt();
 
@@ -55,7 +57,7 @@ function QuestStateHandler({
           )
         )
       ) : (
-        <EmptyQuestSlot slot={slot} />
+        <EmptyQuestSlot slot={slot} allSlotsEmpty={allSlotsEmpty} />
       )}
     </>
   );

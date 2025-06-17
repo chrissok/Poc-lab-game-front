@@ -7,7 +7,13 @@ import QuestMenu from "../QuestMenu/QuestMenu";
 import useWindowWidth from "@/Hooks/useWindowWidth";
 import QuestMenuMobile from "../QuestMenu/QuestMenuMobile";
 
-const EmptyQuestSlot = ({ slot }: { slot: number }) => {
+const EmptyQuestSlot = ({
+  slot,
+  allSlotsEmpty,
+}: {
+  slot: number;
+  allSlotsEmpty: boolean;
+}) => {
   const [openModal, setOpenModal] = useState(false);
   const isMobile = useWindowWidth();
 
@@ -18,12 +24,14 @@ const EmptyQuestSlot = ({ slot }: { slot: number }) => {
           slot={slot}
           openModal={openModal}
           setOpenModal={setOpenModal}
+          allSlotsEmpty={allSlotsEmpty}
         />
       ) : (
         <DesktopSlot
           slot={slot}
           openModal={openModal}
           setOpenModal={setOpenModal}
+          allSlotsEmpty={allSlotsEmpty}
         />
       )}
     </>
@@ -36,17 +44,24 @@ function DesktopSlot({
   slot,
   setOpenModal,
   openModal,
+  allSlotsEmpty,
 }: {
   slot: number;
   openModal: boolean;
   setOpenModal: React.Dispatch<React.SetStateAction<boolean>>;
+  allSlotsEmpty: boolean;
 }) {
   return (
     <>
       <div
-        className="w-[164px] h-[184px]
+        className={`w-[164px] h-[184px]
 			border-[4px] border-[#6C7278] bg-[#2C2C30] p-4
-			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2"
+			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2
+      ${
+        allSlotsEmpty && slot === 1
+          ? "animate-glow shadow-[0_0_15px_rgba(255,255,255,0.7)]"
+          : ""
+      }`}
       >
         <div
           onClick={() => setOpenModal(true)}
@@ -58,13 +73,20 @@ function DesktopSlot({
             height="40"
             viewBox="0 0 40 40"
             fill="none"
+            className={allSlotsEmpty && slot === 1 ? "animate-bounce-slow" : ""}
           >
             <path
               d="M25.8824 14.1176V0H14.1176V14.1176H0V25.8824H14.1176V40H25.8824V25.8824H40V14.1176H25.8824Z"
               fill="#FBFBFB"
             />
           </svg>
-          <p className={`font-super-comic text-pip-white`}>Add Quest</p>
+          <p
+            className={`font-super-comic text-pip-white ${
+              allSlotsEmpty && slot === 1 ? "animate-bounce-slow" : ""
+            }`}
+          >
+            Add Quest
+          </p>
         </div>
       </div>
       <Modal
@@ -82,17 +104,24 @@ function MobileSlot({
   slot,
   setOpenModal,
   openModal,
+  allSlotsEmpty,
 }: {
   slot: number;
   openModal: boolean;
   setOpenModal: React.Dispatch<React.SetStateAction<boolean>>;
+  allSlotsEmpty: boolean;
 }) {
   return (
     <>
       <div
-        className="w-[123px] h-[124px]
+        className={`w-[123px] h-[124px]
 			border-[4px] border-[#6C7278] bg-[#2C2C30] p-4
-			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2"
+			backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center gap-y-2
+      ${
+        allSlotsEmpty && slot === 1
+          ? "animate-glow shadow-[0_0_15px_rgba(255,255,255,0.7)]"
+          : ""
+      }`}
       >
         <div
           onClick={() => setOpenModal(true)}
@@ -104,13 +133,18 @@ function MobileSlot({
             height="40"
             viewBox="0 0 40 40"
             fill="none"
+            className={allSlotsEmpty && slot === 1 ? "animate-bounce" : ""}
           >
             <path
               d="M25.8824 14.1176V0H14.1176V14.1176H0V25.8824H14.1176V40H25.8824V25.8824H40V14.1176H25.8824Z"
               fill="#FBFBFB"
             />
           </svg>
-          <p className={`${Fonts.Headings.Subtitle.Book} text-pip-white`}>
+          <p
+            className={`${Fonts.Headings.Subtitle.Book} text-pip-white ${
+              allSlotsEmpty && slot === 1 ? "animate-bounce" : ""
+            }`}
+          >
             Add Quest
           </p>
         </div>
