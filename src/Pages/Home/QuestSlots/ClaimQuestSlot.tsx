@@ -159,22 +159,24 @@ function MobileSlot({
         </div>
       </div>
       <Modal
-        closeModal={() => {
+        closeModal={async () => {
           setOpenModal(false);
           localStorage.removeItem(
             `${player?.id}_quest_slot_${slot}_receipt_id`
           );
+          await refetchGold();
         }}
         isOpen={openModal}
       >
         {openModal && (
           <AnimationModal
             questItem={quest}
-            onClose={() =>
+            onClose={async () => {
               localStorage.removeItem(
                 `${player?.id}_quest_slot_${slot}_receipt_id`
-              )
-            }
+              );
+              await refetchGold();
+            }}
           />
         )}
       </Modal>
