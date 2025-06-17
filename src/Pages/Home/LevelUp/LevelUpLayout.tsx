@@ -25,7 +25,7 @@ function LevelUpLayout({
   const [allocatedPoints, setAllocatedPoints] = useState(0);
   const pointsToAllocate = levels * 4;
 
-  const { player } = useFetchPlayer();
+  const { player, refetch } = useFetchPlayer();
 
   const { levelUp } = useLevelUp();
 
@@ -80,6 +80,7 @@ function LevelUpLayout({
         levels
       );
       setLoading(false);
+      await refetch();
       setSuccess(true);
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {

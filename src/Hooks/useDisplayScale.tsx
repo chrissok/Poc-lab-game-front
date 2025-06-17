@@ -5,17 +5,19 @@ const useDisplayScale = () => {
 
   useEffect(() => {
     const updateScale = () => {
-      // Get device pixel ratio and viewport width
+      // Get the actual window size the user sees
+      const windowWidth = window.outerWidth;
       const dpr = window.devicePixelRatio || 1;
-      const viewportWidth = window.innerWidth;
 
-      console.log("Viewport width:", viewportWidth);
+      console.log("Window width:", windowWidth);
       console.log("DPR:", dpr);
+      console.log("Screen width:", window.screen.width);
+      console.log("Inner width:", window.innerWidth);
 
-      // Calculate base scale based on viewport width
+      // Calculate base scale based on window width
       let baseScale = 1;
-      if (viewportWidth >= 2560) {
-        // For high-res displays like 2560x1600
+      if (windowWidth >= 1920) {
+        // For high-res displays
         baseScale = 0.6;
         // Only apply DPR adjustment for high-res displays
         baseScale = baseScale / Math.max(1, dpr);
@@ -23,7 +25,7 @@ const useDisplayScale = () => {
         const fontSizePercentage = Math.round(0.8 * 100);
         document.documentElement.style.fontSize = `${fontSizePercentage}%`;
       } else {
-        // Reset font size to default for 1080p and lower resolutions
+        // Reset font size to default for lower resolutions
         document.documentElement.style.fontSize = "100%";
       }
 
