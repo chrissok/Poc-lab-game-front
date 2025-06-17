@@ -123,7 +123,7 @@ function GoldBuyContainer() {
       <Modal
         isOpen={openGoldModal}
         closeModal={() => setOpenGoldModal(false)}
-        wrapperStyle={tw`bg-white rounded-3xl w-[688px] h-fit`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[688px] h-fit [@media(min-resolution:2dppx)]:scale-[85%]`}
       >
         <p className="font-super-comic text-xl text-center py-4 border-b-[1px]">
           Buy Gold

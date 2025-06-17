@@ -75,10 +75,29 @@ function QuestDetails({
             </div>
           )}
           {quest && (
-            <div className="justify-center w-full flex">
+            <div className="justify-center w-full flex flex-col items-center">
               <h1 className={`${Fonts.pip.super_cartoon.h2} text-center`}>
                 {quest.name}
               </h1>
+              <div className="flex items-center gap-2 mt-1">
+                <span
+                  className={`${Fonts.pip.super_cartoon.h4} text-pip-yellow-dark`}
+                >
+                  {quest.quest_type === "instant"
+                    ? "Instant Quest"
+                    : "Timed Quest"}
+                </span>
+                {quest.quest_type === "timed" && (
+                  <span
+                    className={`${Fonts.pip.super_cartoon.h4} text-pip-yellow-dark`}
+                  >
+                    • {Math.floor(Number(quest.duration) / (1000 * 60 * 60))}{" "}
+                    {Math.floor(Number(quest.duration) / (1000 * 60 * 60)) === 1
+                      ? "hour"
+                      : "hours"}
+                  </span>
+                )}
+              </div>
             </div>
           )}
         </div>

@@ -220,7 +220,7 @@ const DesktopSlot = ({
       <Modal
         isOpen={openAnimationModal}
         closeModal={() => setOpenAnimationModal(false)}
-        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit [@media(min-resolution:2dppx)]:scale-[85%]`}
         disableClose
       >
         {openAnimationModal && (
@@ -234,7 +234,7 @@ const DesktopSlot = ({
       <Modal
         isOpen={openDetails}
         closeModal={() => setOpenDetails(false)}
-        wrapperStyle={tw`bg-white rounded-3xl w-[680px] h-fit pb-2`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[680px] h-fit pb-2 0xe58fa1afb66ff5dd62395f808a64c631bfb976557aa931b13928e4cbb5ec81dd`}
       >
         <QuestDetails
           onClose={() => {
