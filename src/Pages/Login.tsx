@@ -11,7 +11,7 @@ const Login: React.FC = () => {
         src={bg}
       />
       <img
-        className="max-w-[640px] w-[80vw] h-auto object-cover [@media(min-resolution:2dppx)]:max-w-[480px] [@media(min-resolution:2dppx)]:w-[30vw]"
+        className="max-w-[640px] w-[80vw] h-auto object-cover [@media(min-resolution:2dppx)]:max-w-[480px] [@media(min-resolution:2dppx)]:w-[4vw]"
         src={logo}
         alt="Game Logo"
       />
