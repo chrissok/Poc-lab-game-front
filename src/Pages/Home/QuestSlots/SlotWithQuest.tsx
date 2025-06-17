@@ -234,7 +234,7 @@ const DesktopSlot = ({
       <Modal
         isOpen={openDetails}
         closeModal={() => setOpenDetails(false)}
-        wrapperStyle={tw`bg-white rounded-3xl w-[680px] h-fit pb-2 0xe58fa1afb66ff5dd62395f808a64c631bfb976557aa931b13928e4cbb5ec81dd`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[680px] h-fit pb-2 [@media(min-resolution:2dppx)]:scale-[85%]`}
       >
         <QuestDetails
           onClose={() => {
