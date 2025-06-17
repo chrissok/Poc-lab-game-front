@@ -292,7 +292,7 @@ export default function Board({
         style={{ width, height }}
       >
         {isLoadingAssets && (
-          <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center z-50 rounded-2xl">
+          <div className="absolute inset-0 bg-black flex flex-col items-center justify-center z-50 rounded-2xl">
             <p className="text-white font-super-comic text-2xl mb-2">
               Loading game assets... {Math.round(loadingProgress)}%
             </p>

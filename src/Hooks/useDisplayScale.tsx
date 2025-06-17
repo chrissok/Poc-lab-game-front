@@ -7,8 +7,6 @@ const useDisplayScale = () => {
     const updateScale = () => {
       const dpr = window.devicePixelRatio || 1;
 
-      console.log("DPR:", dpr);
-
       // Simple DPR adjustment
       if (dpr > 1) {
         // Reduce the impact of high DPR by 50%

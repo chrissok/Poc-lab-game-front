@@ -67,8 +67,8 @@ function QuestDetails({
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex-1 overflow-y-auto pt-4 px-4">
-        <div className="flex justify-between w-full">
+      <div className="px-4">
+        <div className="flex justify-between w-full pt-4">
           {!noButton && (
             <div className="" onClick={goBack || onClose}>
               <GoBackButton />
@@ -88,7 +88,9 @@ function QuestDetails({
           style={{ height: "auto" }}
           alt="quest header"
         />
-        <h1></h1>
+      </div>
+
+      <div className="flex-1 overflow-y-auto px-4">
         <div className="mt-3 w-full gap-y-1 flex flex-col items-center">
           <h2 className={Fonts.pip.h3.bold}>Rewards</h2>
           <div className="flex flex-wrap gap-3 mt-1">

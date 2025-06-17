@@ -10,7 +10,7 @@ import onboardingImg1 from "./Pages/onboarding-1.png";
 import onboardingImg2 from "./Pages/onboarding-2.png";
 import onboardingImg3 from "./Pages/onboarding-3.png";
 import onboardingImg4 from "./Pages/onboarding-4.png";
-import onboardingBg from "./Pages/onboarding-bg.png";
+import onboardingBg from "./Pages/onboarding-bg-hd.png";
 
 const App: React.FC = () => {
   const account = useCurrentAccount();

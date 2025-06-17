@@ -41,8 +41,8 @@ function TowerLayout() {
 
   return (
     <div className="flex mx-auto w-full justify-between gap-10 p-4">
-      <div className="flex justify-between w-full max-w-[1400px] gap-4">
-        <div className="flex flex-col w-[400px] min-w-[400px] gap-y-4 mx-10">
+      <div className="flex justify-between w-full max-w-[1800px] gap-4">
+        <div className="flex flex-col w-[25%] min-w-[400px] max-w-[500px] gap-y-4 mx-10">
           <div className="flex flex-col gap-4 bg-white rounded-2xl h-[30vh] min-h-[200px] overflow-y-scroll">
             <div className="w-full bg-pip-gray-100 flex justify-between items-center py-2 rounded-t-2xl">
               <div className="font-funnel-medium text-pip-dark-400 pl-4">
@@ -82,7 +82,7 @@ function TowerLayout() {
 
         <div
           ref={boardContainerRef}
-          className="flex-1 h-[80vh] min-h-[600px] rounded-2xl border-[4px] border-white overflow-y-scroll overflow-x-hidden bg-green-100"
+          className="flex-1 h-[85vh] min-h-[600px] rounded-2xl border-[4px] border-white overflow-y-scroll overflow-x-hidden bg-green-100"
         >
           <Board
             setTileRef={(el, index) => (tileRefs.current[index] = el)}
@@ -92,20 +92,20 @@ function TowerLayout() {
           />
         </div>
       </div>
-      <div className="w-[120px] min-w-[120px] flex flex-col gap-y-3 ml-3 mr-[10%]">
-        <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
+      <div className="w-[8%] min-w-[120px] max-w-[160px] flex flex-col gap-y-3 ml-3 mr-[5%]">
+        <div className="rounded-2xl w-full h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
             {playerBoard?.position || 0}
           </p>
           <p className="font-funnel-bold text-bas text-center">Position</p>
         </div>
-        <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
+        <div className="rounded-2xl w-full h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
             {player.resources.rolls}
           </p>
           <p className="font-funnel-bold text-base text-center">Dice rolls</p>
         </div>
-        <div className="rounded-2xl w-24 h-24 border-[2px] border-white bg-pip-gray-100 py-4">
+        <div className="rounded-2xl w-full h-24 border-[2px] border-white bg-pip-gray-100 py-4">
           <p className="font-funnel-bold text-3xl text-pip-blue-dark text-center">
             3
           </p>

@@ -91,7 +91,7 @@ function QuestMenu({
           <h1 className={`${Fonts.pip.super_cartoon.h2} text-center p-5`}>
             Quests
           </h1>
-          <div className="my-3 overflow-y-scroll h-[300px]">
+          <div className="my-3 overflow-y-scroll h-[350px]">
             <div className="bg-pip-gray-100 py-2 px-6">
               <h2 className={`${Fonts.pip.h3.bold}`}>Available</h2>
             </div>
@@ -114,7 +114,7 @@ function QuestMenu({
             <div className="bg-pip-gray-100 py-2 px-6">
               <h2 className={`${Fonts.pip.h3.bold}`}>Unavailable</h2>
             </div>
-            <div className="overflow-y-scroll h-[300px]">
+            <div className="overflow-y-scroll h-[350px]">
               <div className="grid grid-cols-3 gap-2 mt-2 p-5">
                 {unavailableQuests.map((quest) => (
                   <QuestItem

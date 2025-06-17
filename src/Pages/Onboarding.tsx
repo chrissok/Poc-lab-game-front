@@ -7,7 +7,7 @@ import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { useCurrentAccount } from "@mysten/dapp-kit";
 import { mintPlayer } from "@/Actions/MintPlayer";
 import ErrorModal from "@/Components/ErrorModal";
-import onboardingBg from "./onboarding-bg.png";
+import onboardingBg from "./onboarding-bg-hd.png";
 import { useAssetPreloader } from "@/Utils/preloader";
 
 // Import all game assets
@@ -95,11 +95,12 @@ function Onboarding({
 
   return (
     <div
-      className="min-h-screen w-full flex flex-col items-center justify-around relative"
+      className="min-h-screen w-full flex flex-col items-center justify-around relative overflow-hidden"
       style={{
         backgroundImage: `url(${onboardingBg})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
       }}
     >
       <ErrorModal

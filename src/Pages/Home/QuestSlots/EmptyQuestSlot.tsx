@@ -70,7 +70,7 @@ function DesktopSlot({
       <Modal
         isOpen={openModal}
         closeModal={() => setOpenModal(false)}
-        wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[720px] h-[768px]`}
+        wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[720px] h-[908px]`}
       >
         <QuestMenu slot={slot} />
       </Modal>
