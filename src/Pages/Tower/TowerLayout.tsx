@@ -40,7 +40,7 @@ function TowerLayout() {
     : [];
 
   return (
-    <div className="flex mx-auto w-full justify-between gap-10 p-4">
+    <div className="flex mx-auto w-full justify-between gap-10 p-4 [@media(min-resolution:2dppx)]:scale-[90%]">
       <div className="flex justify-between w-full max-w-[1800px] gap-4">
         <div className="flex flex-col w-[25%] min-w-[400px] max-w-[500px] gap-y-4 mx-10">
           <div className="flex flex-col gap-4 bg-white rounded-2xl h-[30vh] min-h-[200px] overflow-y-scroll">

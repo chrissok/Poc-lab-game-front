@@ -75,9 +75,6 @@ function QuestMenu({
           goBack={() => {
             setOpenQuest(false);
             setSelectedQuest("");
-            if (onSwap) {
-              onSwap();
-            }
           }}
           disable={
             !isQuestAvailable(
@@ -87,35 +84,35 @@ function QuestMenu({
           slot={slot}
         />
       ) : (
-        <div className="">
+        <div className="flex flex-col h-full px-2">
           <h1 className={`${Fonts.pip.super_cartoon.h2} text-center p-5`}>
             Quests
           </h1>
-          <div className="my-3 overflow-y-scroll h-[350px]">
+          <div className="flex-1 flex flex-col min-h-0">
             <div className="bg-pip-gray-100 py-2 px-6">
               <h2 className={`${Fonts.pip.h3.bold}`}>Available</h2>
             </div>
-            <div className="grid grid-cols-3 gap-2 mt-2 p-5">
-              {availableQuests.map((quest) => (
-                <QuestItem
-                  questId={quest.quest_id}
-                  key={quest.quest_id}
-                  onClick={() => {
-                    setOpenQuest(true);
-                    if (quest) {
-                      setSelectedQuest(quest.quest_id);
-                    }
-                  }}
-                />
-              ))}
+            <div className="overflow-y-auto flex-1">
+              <div className="grid grid-cols-3 gap-2 mt-2 p-5">
+                {availableQuests.map((quest) => (
+                  <QuestItem
+                    questId={quest.quest_id}
+                    key={quest.quest_id}
+                    onClick={() => {
+                      setOpenQuest(true);
+                      if (quest) {
+                        setSelectedQuest(quest.quest_id);
+                      }
+                    }}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-          <div className="mt-5">
             <div className="bg-pip-gray-100 py-2 px-6">
               <h2 className={`${Fonts.pip.h3.bold}`}>Unavailable</h2>
             </div>
-            <div className="overflow-y-scroll h-[350px]">
-              <div className="grid grid-cols-3 gap-2 mt-2 p-5">
+            <div className="overflow-y-auto flex-1">
+              <div className="grid grid-cols-3 gap-2 mt-2 p-5 ">
                 {unavailableQuests.map((quest) => (
                   <QuestItem
                     questId={quest.quest_id}
