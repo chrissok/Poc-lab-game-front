@@ -82,10 +82,10 @@ function QuestDetails({
         )}
       </div>
       <img
-        className="w-full h-[180px] rounded-2xl mt-3 object-cover"
+        className="w-full max-h-[180px] rounded-2xl mt-3 object-cover"
         src={questBg}
-        width={180}
-        height={180}
+        style={{ height: "auto" }}
+        alt="quest header"
       />
       <h1></h1>
       <div className="mt-3 w-full gap-y-1 flex flex-col items-center">

@@ -2,8 +2,11 @@ import { ConnectButton } from "@mysten/dapp-kit";
 import "@mysten/dapp-kit/dist/index.css";
 import logo from "./big-logo.png";
 import bg from "./login-bg.png";
+import useDisplayScale from "@/Hooks/useDisplayScale";
 
 const Login: React.FC = () => {
+  useDisplayScale();
+
   return (
     <div className="flex justify-center items-center h-screen flex-col relative">
       <div
@@ -14,7 +17,11 @@ const Login: React.FC = () => {
           minWidth: "100vw",
         }}
       />
-      <img className="" width={640} height={690} src={logo} />
+      <img
+        className="max-w-[640px] w-[80vw] h-auto object-contain"
+        src={logo}
+        alt="Game Logo"
+      />
       <div
         className="text-[#FFE432] font-super-comic text-2xl w-[70vw] text-center my-8"
         style={{

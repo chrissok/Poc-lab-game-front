@@ -172,7 +172,7 @@ function Onboarding({
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px]"></div>
           <img
             src={onboardingImg1}
-            className="w-[296px] h-[534px] object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
+            className="w-full h-full object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
             alt="Complete Quests"
           />
           <div className="z-10">
@@ -187,11 +187,11 @@ function Onboarding({
           </div>
         </div>
         {/* Card 2 */}
-        <div className="bg-black/70 rounded-2xl shadow-lg w-72 flex flex-col justify-end items-center p-6 relative border-4 border-black">
+        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black">
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px]"></div>
           <img
             src={onboardingImg2}
-            className="w-[296px] h-[534px] object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
+            className="w-full h-full object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
             alt="Level Up Your Skills"
           />
           <div className="z-10">
@@ -205,11 +205,11 @@ function Onboarding({
           </div>
         </div>
         {/* Card 3 */}
-        <div className="bg-black/70 rounded-2xl shadow-lg w-72 flex flex-col justify-end items-center p-6 relative border-4 border-black">
+        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black">
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px]"></div>
           <img
             src={onboardingImg3}
-            className="w-[296px] h-[534px] object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
+            className="w-full h-full object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
             alt="Climb the Tower"
           />
           <div className="z-10">
@@ -224,11 +224,11 @@ function Onboarding({
           </div>
         </div>
         {/* Card 4 */}
-        <div className="bg-black/70 rounded-2xl shadow-lg w-72 flex flex-col justify-end items-center p-6 relative border-4 border-black">
+        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black">
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px]"></div>
           <img
             src={onboardingImg4}
-            className="w-[296px] h-[534px] object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
+            className="w-full h-full object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
             alt="Stack Gold"
           />
           <div className="z-10">
