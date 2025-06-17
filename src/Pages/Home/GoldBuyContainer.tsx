@@ -25,6 +25,7 @@ function GoldBuyContainer() {
           boxShadow: "0 0 15px rgba(255, 255, 0, 0.7)",
           animation: "glow 2s ease-in-out infinite",
         }}
+        onClick={() => setOpenGoldModal(true)}
       >
         <style>
           {`
@@ -91,7 +92,6 @@ function GoldBuyContainer() {
           className={`bg-pip-yellow-base group-hover:bg-[#E6E6E6] border-pip-yellow-dark
             rounded-lg mt-6 text-center transition-all duration-300 ease-in-out
             h-fit border-[2px] relative flex items-center justify-center`}
-          onClick={() => setOpenGoldModal(true)}
         >
           <p className={`text-[14px] font-bold text-pip-yellow-dark`}>
             Buy Gold

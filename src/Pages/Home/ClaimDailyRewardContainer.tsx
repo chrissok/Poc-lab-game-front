@@ -102,6 +102,7 @@ function ClaimDailyRewardContainer() {
 					items-center w-[152px] h-[200px] border-[2px] border-pip-gray-200
 				${timeRemaining ? "" : `group ${Events.Hover}`}
 				rounded-2xl relative`}
+        onClick={disabled ? undefined : handleClaimDailyReward}
       >
         <div className="absolute top-0 left-0">
           <svg
@@ -154,7 +155,6 @@ function ClaimDailyRewardContainer() {
               : "bg-pip-yellow-base group-hover:bg-[#E6E6E6] border-pip-yellow-dark"
           } rounded-lg  mt-2 text-center  transition-all duration-300 ease-in-out
 				h-fit  border-[2px] relative flex items-center justify-center`}
-          onClick={disabled ? undefined : handleClaimDailyReward}
         >
           {loadingClaim ? (
             <Spinner />

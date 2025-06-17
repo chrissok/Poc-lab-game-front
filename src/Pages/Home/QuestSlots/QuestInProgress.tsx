@@ -127,7 +127,7 @@ function DesktopProgressSlot({
       <Modal
         isOpen={openDetails}
         closeModal={() => setOpenDetails(false)}
-        wrapperStyle={tw`bg-white rounded-3xl w-[680px] h-fit pb-2`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[680px] h-fit pb-2 [@media(min-resolution:2dppx)]:scale-[85%]`}
       >
         <QuestDetails
           onClose={() => {
