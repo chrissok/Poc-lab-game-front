@@ -143,7 +143,10 @@ function LevelUpLayout({
 
   if (openAllocateStats)
     return (
-      <div className="flex flex-col items-center gap-y-8 mt-6 [@media(min-resolution:2dppx)]:scale-[85%] [@media(min-resolution:2dppx)]:gap-y-3">
+      <div
+        className="flex flex-col items-center gap-y-8 mt-6 [@media(min-resolution:2dppx)]:scale-[85%] 
+			[@media(min-resolution:2dppx)]:gap-y-3 [@media(min-resolution:2dppx)]:mt-[-40px]"
+      >
         <div
           className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
           style={{
@@ -160,7 +163,7 @@ function LevelUpLayout({
         {/* Stats Info Section */}
 
         <div className="z-10 max-w-[500px] w-full px-4">
-          <p className="font-funnel-medium  text-center Fmb-4">
+          <p className="font-funnel-medium  text-center mb-1">
             Earn <span className="text-yellow-500 font-bold">XP</span> by
             completing quests. Each level up grants you
             <span className="text-blue-700 font-bold"> 4 stat points</span> to
