@@ -66,106 +66,113 @@ function QuestDetails({
   };
 
   return (
-    <div className="pt-4 px-4 max-h-[90vh] overflow-y-auto">
-      <div className="flex justify-between w-full">
-        {!noButton && (
-          <div className="" onClick={goBack || onClose}>
-            <GoBackButton />
-          </div>
-        )}
-        {quest && (
-          <div className="justify-center w-full flex">
-            <h1 className={`${Fonts.pip.super_cartoon.h2} text-center`}>
-              {quest.name}
-            </h1>
-          </div>
-        )}
-      </div>
-      <img
-        className="w-full max-h-[180px] rounded-2xl mt-3 object-cover"
-        src={questBg}
-        style={{ height: "auto" }}
-        alt="quest header"
-      />
-      <h1></h1>
-      <div className="mt-3 w-full gap-y-1 flex flex-col items-center">
-        <h2 className={Fonts.pip.h3.bold}>Rewards</h2>
-        <div className="flex flex-wrap gap-3 mt-1">
-          {quest &&
-            Object.entries(quest.rewards.fields).map(([key, value]) => (
-              <div
-                className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
-                key={uuidv4()}
-              >
-                <div
-                  className={`h-[120px] flex justify-center items-center rounded-lg bg-pip-rose-tint mb-2 ${
-                    rewardsStyles[key as keyof typeof rewardsStyles]?.bg
-                  }`}
-                >
-                  <img
-                    src={rewardsStyles[key as keyof typeof rewardsStyles]?.icon}
-                    alt="reward icon"
-                  />
-                </div>
-                <div
-                  style={{
-                    WebkitTextStrokeWidth: "2px",
-                    WebkitTextStrokeColor: "#FFF",
-                  }}
-                  className={`${Fonts.pip.super_cartoon.h4} [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
-                >
-                  + {value}
-                  {key}
-                </div>
-              </div>
-            ))}
+    <div className="flex flex-col h-full">
+      <div className="flex-1 overflow-y-auto pt-4 px-4">
+        <div className="flex justify-between w-full">
+          {!noButton && (
+            <div className="" onClick={goBack || onClose}>
+              <GoBackButton />
+            </div>
+          )}
+          {quest && (
+            <div className="justify-center w-full flex">
+              <h1 className={`${Fonts.pip.super_cartoon.h2} text-center`}>
+                {quest.name}
+              </h1>
+            </div>
+          )}
         </div>
-      </div>
+        <img
+          className="w-full max-h-[180px] rounded-2xl mt-3 object-cover"
+          src={questBg}
+          style={{ height: "auto" }}
+          alt="quest header"
+        />
+        <h1></h1>
+        <div className="mt-3 w-full gap-y-1 flex flex-col items-center">
+          <h2 className={Fonts.pip.h3.bold}>Rewards</h2>
+          <div className="flex flex-wrap gap-3 mt-1">
+            {quest &&
+              Object.entries(quest.rewards.fields).map(([key, value]) => (
+                <div
+                  className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
+                  key={uuidv4()}
+                >
+                  <div
+                    className={`h-[120px] flex justify-center items-center rounded-lg bg-pip-rose-tint mb-2 ${
+                      rewardsStyles[key as keyof typeof rewardsStyles]?.bg
+                    }`}
+                  >
+                    <img
+                      src={
+                        rewardsStyles[key as keyof typeof rewardsStyles]?.icon
+                      }
+                      alt="reward icon"
+                    />
+                  </div>
+                  <div
+                    style={{
+                      WebkitTextStrokeWidth: "2px",
+                      WebkitTextStrokeColor: "#FFF",
+                    }}
+                    className={`${Fonts.pip.super_cartoon.h4} [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
+                  >
+                    + {value}
+                    {key}
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
 
-      <div className="mt-3 w-full gap-y-1 flex flex-col items-center">
-        <h2 className={Fonts.pip.h3.bold}>Requirements</h2>
-        <div className="flex flex-wrap gap-3 mt-1">
-          {quest &&
-            Object.entries(quest.requirements.fields).map(([key, value]) => (
-              <div key={uuidv4()}>
-                {Number(value) > 1 && (
-                  <div className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2">
+        <div className="mt-3 w-full gap-y-1 flex flex-col items-center">
+          <h2 className={Fonts.pip.h3.bold}>Requirements</h2>
+          <div className="flex flex-wrap gap-3 mt-1 justify-center w-full">
+            {quest &&
+              Object.entries(quest.requirements.fields).map(
+                ([key, value]) =>
+                  Number(value) > 1 && (
                     <div
-                      className={`h-[120px] flex justify-center items-center rounded-lg mb-2 ${
-                        requirementStyles[key as keyof typeof requirementStyles]
-                          ?.bg
-                      }`}
+                      className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
+                      key={uuidv4()}
                     >
-                      <img
-                        src={
+                      <div
+                        className={`h-[120px] flex justify-center items-center rounded-lg mb-2 ${
                           requirementStyles[
                             key as keyof typeof requirementStyles
-                          ]?.icon
-                        }
-                        alt="reward icon"
-                      />
+                          ]?.bg
+                        }`}
+                      >
+                        <img
+                          src={
+                            requirementStyles[
+                              key as keyof typeof requirementStyles
+                            ]?.icon
+                          }
+                          alt="reward icon"
+                        />
+                      </div>
+                      <div
+                        style={{
+                          WebkitTextStrokeWidth: "1px",
+                          WebkitTextStrokeColor: "#FFF",
+                        }}
+                        className={`${Fonts.pip.super_cartoon.h4} text-sm justify-center
+                       [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
+                      >
+                        {value} {key}
+                      </div>
                     </div>
-                    <div
-                      style={{
-                        WebkitTextStrokeWidth: "1px",
-                        WebkitTextStrokeColor: "#FFF",
-                      }}
-                      className={`${Fonts.pip.super_cartoon.h4} text-sm justify-center
-												 [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
-                    >
-                      + {value} {key}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
+                  )
+              )}
+          </div>
         </div>
       </div>
 
       {!noButton && (
-        <div className="relative  self-end">
+        <div className="relative px-4 py-3 mt-auto">
           <div
-            className={` p-3 rounded-lg my-3 border-[2px] border-pip-yellow-dark
+            className={` p-3 rounded-lg border-[2px] border-pip-yellow-dark
 					  ${
               disable
                 ? "bg-pip-gray-200 cursor-not-allowed"

@@ -72,6 +72,13 @@ function QuestMenu({
             }
           }}
           questId={selectedQuest}
+          goBack={() => {
+            setOpenQuest(false);
+            setSelectedQuest("");
+            if (onSwap) {
+              onSwap();
+            }
+          }}
           disable={
             !isQuestAvailable(
               quests.find((q) => q.quest_id === selectedQuest)!
