@@ -38,7 +38,7 @@ function Player() {
         alt="bear"
         width={465}
         height={648}
-        className="absolute bottom-5 left-[36%]"
+        className="absolute bottom-5 left-[36%] [@media(min-resolution:2dppx)]:scale-50"
       />
       <div className="flex items-center justify-between relative mx-6">
         <div className=""></div>
@@ -110,7 +110,7 @@ function Player() {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-5 left-[35%]">
+      <div className="absolute bottom-5 left-[35%] [@media(min-resolution:2dppx)]:scale-75">
         <QuestSlots />
       </div>
     </div>
