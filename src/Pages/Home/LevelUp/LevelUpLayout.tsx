@@ -143,7 +143,7 @@ function LevelUpLayout({
 
   if (openAllocateStats)
     return (
-      <div className="flex flex-col items-center gap-y-8 mt-6">
+      <div className="flex flex-col items-center gap-y-8 mt-6 [@media(min-resolution:2dppx)]:scale-[85%] [@media(min-resolution:2dppx)]:gap-y-3">
         <div
           className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
           style={{
@@ -174,7 +174,7 @@ function LevelUpLayout({
           </p>
         </div>
 
-        <div className="flex gap-8 flex-col">
+        <div className="flex gap-8 flex-col [@media(min-resolution:2dppx)]:gap-2">
           {Object.entries(player.stats).map(([key, value]) => (
             <LevelUpStatBox
               setAllocatedPoints={setAllocatedPoints}

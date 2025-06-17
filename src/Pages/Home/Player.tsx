@@ -38,7 +38,7 @@ function Player() {
         alt="bear"
         width={465}
         height={648}
-        className="absolute bottom-5 left-[36%] [@media(min-resolution:2dppx)]:scale-50 [@media(min-resolution:2dppx)]:bottom-[-25%]"
+        className="absolute bottom-5 left-[36%] [@media(min-resolution:2dppx)]:scale-[70%] [@media(min-resolution:2dppx)]:bottom-[-20%]"
       />
       <div className="flex items-center justify-between relative mx-6">
         <div className=""></div>
@@ -70,7 +70,7 @@ function Player() {
       </div>
 
       <div className="flex justify-between p-2 flex-col md:flex-row md:pt-10 md:mx-0 relative bottom-0 px-6">
-        <div className="flex flex-col gap-y-2">
+        <div className="flex flex-col gap-y-2 [@media(min-resolution:2dppx)]:mt-[-40px]">
           <div className="flex flex-col">
             <div className="flex flex-col gap-y-4 [@media(min-resolution:2dppx)]:scale-[85%]">
               {Object.entries(player.stats).map(([key, value]) => (
@@ -79,7 +79,7 @@ function Player() {
             </div>
           </div>
         </div>
-        <div className="flex-col [@media(min-resolution:2dppx)]:scale-[85%]">
+        <div className="flex-col [@media(min-resolution:2dppx)]:scale-[85%] [@media(min-resolution:2dppx)]:mt-[-40px]">
           <GoldBuyContainer />
           <div
             className="h-20 rounded-lg py-4 px-2 cursor-pointer my-4 flex flex-col justify-center group items-start
