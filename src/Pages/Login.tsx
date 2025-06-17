@@ -5,13 +5,13 @@ import bg from "./onboarding-bg-hd.png";
 
 const Login: React.FC = () => {
   return (
-    <div className="flex justify-center items-center h-screen flex-col relative overflow-hidden [@media(min-width:1920px)]:bg-red-500">
+    <div className="flex justify-center items-center h-screen flex-col relative overflow-hidden">
       <img
         className="absolute w-screen h-screen object-cover z-[-10]"
         src={bg}
       />
       <img
-        className="max-w-[640px] w-[80vw] h-auto object-cover"
+        className="max-w-[640px] w-[80vw] h-auto object-cover [@media(min-resolution:2dppx)]:max-w-[480px] [@media(min-resolution:2dppx)]:w-[60vw]"
         src={logo}
         alt="Game Logo"
       />
