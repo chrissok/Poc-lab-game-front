@@ -8,6 +8,19 @@ const Login: React.FC = () => {
     <div className="flex justify-center items-center h-screen flex-col relative">
       <img src={bg} className="absolute w-screen h-screen -z-10 object-cover" />
       <img className="" width={640} height={690} src={logo} />
+      <div
+        className="text-[#FFE432] font-super-comic text-2xl w-[70vw] text-center my-8"
+        style={{
+          textShadow: "0px 1px 0px #000",
+          WebkitTextStrokeWidth: "2px",
+          WebkitTextStrokeColor: "#632B02",
+        }}
+      >
+        The tower calls the brave and the bold. This is where legends rise.
+        Lola’s trapped. Mao Mao’s laughing. And the tower resets soon. Climb.
+        Quest. Stack tokens. Earn before it’s gone. Season 1 ends fast. Play now
+        — or miss the drop.
+      </div>
       <ConnectButton
         style={{
           backgroundColor: "#FFE432",
