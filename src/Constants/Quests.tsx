@@ -25,6 +25,7 @@ export type Quest = {
   quest_type: string;
   quest_id: string;
   name: string;
+  description: string;
 };
 
 export const quests: Quest[] = [
@@ -33,6 +34,7 @@ export const quests: Quest[] = [
     quest_id: "1",
     duration: "0",
     quest_type: "instant",
+    description: "Fight your way past the bee swarm!",
     requirements: {
       fields: {
         energy: "20",
@@ -57,6 +59,7 @@ export const quests: Quest[] = [
     quest_id: "2",
     duration: "3600000",
     quest_type: "timed",
+    description: "Find some honey and snacks for a Teddy Bear's picnic",
     requirements: {
       fields: {
         energy: "0",
@@ -81,6 +84,7 @@ export const quests: Quest[] = [
     quest_id: "3",
     duration: "7200000",
     quest_type: "timed",
+    description: "Gather supplies to build shelter",
     requirements: {
       fields: {
         energy: "0",
@@ -105,6 +109,7 @@ export const quests: Quest[] = [
     quest_id: "4",
     duration: "0",
     quest_type: "instant",
+    description: "Paw against Paw. Fight Trixie's minion",
     requirements: {
       fields: {
         energy: "30",
@@ -129,6 +134,7 @@ export const quests: Quest[] = [
     quest_id: "5",
     duration: "21600000",
     quest_type: "timed",
+    description: "Pip fell down a ditch. Claw your way out!",
     requirements: {
       fields: {
         energy: "0",
@@ -153,6 +159,8 @@ export const quests: Quest[] = [
     quest_id: "6",
     duration: "0",
     quest_type: "instant",
+    description:
+      "Break into the honey shack and gather as many honey pots as you can!",
     requirements: {
       fields: {
         energy: "40",
@@ -177,6 +185,7 @@ export const quests: Quest[] = [
     quest_id: "7",
     duration: "0",
     quest_type: "instant",
+    description: "Trixie caugh you in a snare. Fight your way out!",
     requirements: {
       fields: {
         energy: "50",
@@ -201,6 +210,8 @@ export const quests: Quest[] = [
     quest_id: "8",
     duration: "14400000",
     quest_type: "timed",
+    description:
+      "Explore Trixie's lair. Gather information about her and her weaknesses.",
     requirements: {
       fields: {
         energy: "0",
@@ -225,6 +236,8 @@ export const quests: Quest[] = [
     quest_id: "9",
     duration: "18000000",
     quest_type: "timed",
+    description:
+      "Pip's dreams brings them to a time of the past. Pip learns about their ancestors and what magic they hold.",
     requirements: {
       fields: {
         energy: "0",
@@ -249,6 +262,8 @@ export const quests: Quest[] = [
     quest_id: "10",
     duration: "28800000",
     quest_type: "timed",
+    description:
+      "Lola was suppose to meet you for a picnic but she's lost! Find her before the day is up!",
     requirements: {
       fields: {
         energy: "0",
@@ -273,6 +288,8 @@ export const quests: Quest[] = [
     quest_id: "11",
     duration: "0",
     quest_type: "instant",
+    description:
+      "Fight the cave spiders to gain Trixie's Journal. That info might help you on your quest!",
     requirements: {
       fields: {
         energy: "60",
@@ -297,6 +314,8 @@ export const quests: Quest[] = [
     quest_id: "12",
     duration: "14400000",
     quest_type: "timed",
+    description:
+      "Send out a message to your fellow bears! All must join together to battle Trixie to save Lola!",
     requirements: {
       fields: {
         energy: "0",
@@ -321,6 +340,7 @@ export const quests: Quest[] = [
     quest_id: "13",
     duration: "0",
     quest_type: "instant",
+    description: "Chest Found! Break it open and find what's inside",
     requirements: {
       fields: {
         energy: "60",
@@ -345,6 +365,8 @@ export const quests: Quest[] = [
     quest_id: "14",
     duration: "43200000",
     quest_type: "timed",
+    description:
+      "Gather your clan together to take on the final battle against Trixie",
     requirements: {
       fields: {
         energy: "0",
@@ -369,6 +391,8 @@ export const quests: Quest[] = [
     quest_id: "15",
     duration: "86400000",
     quest_type: "timed",
+    description:
+      "Reach the pinacle of enlightenment! Spend 24hrs meditating to level up for the final battle!",
     requirements: {
       fields: {
         energy: "0",
@@ -393,6 +417,8 @@ export const quests: Quest[] = [
     quest_id: "16",
     duration: "86400000",
     quest_type: "timed",
+    description:
+      "Trixie challenges you to a duel. Who will walk away victorious",
     requirements: {
       fields: {
         energy: "0",

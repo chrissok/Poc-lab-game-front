@@ -98,6 +98,9 @@ function QuestDetails({
                   </span>
                 )}
               </div>
+              <p className={`font-super-comic text-center mt-2 text-gray-700`}>
+                {quest.description}
+              </p>
             </div>
           )}
         </div>
@@ -116,7 +119,7 @@ function QuestDetails({
             {quest &&
               Object.entries(quest.rewards.fields).map(([key, value]) => (
                 <div
-                  className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
+                  className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2"
                   key={uuidv4()}
                 >
                   <div
@@ -136,9 +139,9 @@ function QuestDetails({
                       WebkitTextStrokeWidth: "2px",
                       WebkitTextStrokeColor: "#FFF",
                     }}
-                    className={`${Fonts.pip.super_cartoon.h4} [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
+                    className={`font-super-comic text-nowrap justify-center text-xl [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
                   >
-                    + {value}
+                    +{value}
                     {key}
                   </div>
                 </div>

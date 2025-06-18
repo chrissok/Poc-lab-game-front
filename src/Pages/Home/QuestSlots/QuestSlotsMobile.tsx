@@ -1,6 +1,27 @@
 import QuestSlot from "./QuestSlot";
+import { useState, useEffect } from "react";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
 function QuestSlotsMobile() {
+  const { player } = useFetchPlayer();
+  const [allSlotsEmpty, setAllSlotsEmpty] = useState(true);
+
+  useEffect(() => {
+    const checkEmptySlots = () => {
+      if (!player) return;
+
+      const slot1Empty = !localStorage.getItem(`${player.id}_quest_slot_1`);
+      const slot2Empty = !localStorage.getItem(`${player.id}_quest_slot_2`);
+      const slot3Empty = !localStorage.getItem(`${player.id}_quest_slot_3`);
+
+      setAllSlotsEmpty(slot1Empty && slot2Empty && slot3Empty);
+    };
+
+    checkEmptySlots();
+    const interval = setInterval(checkEmptySlots, 1000);
+    return () => clearInterval(interval);
+  }, [player]);
+
   return (
     <div className="flex flex-col items-center mx-2">
       <div className="flex items-center justify-center gap-1">
@@ -18,9 +39,9 @@ function QuestSlotsMobile() {
         <RightCircles />
       </div>
       <div className="flex justify-between gap-1 mt-2 mx-2">
-        <QuestSlot slot={1} />
-        <QuestSlot slot={2} />
-        <QuestSlot slot={3} />
+        <QuestSlot slot={1} allSlotsEmpty={allSlotsEmpty} />
+        <QuestSlot slot={2} allSlotsEmpty={allSlotsEmpty} />
+        <QuestSlot slot={3} allSlotsEmpty={allSlotsEmpty} />
       </div>
     </div>
   );
