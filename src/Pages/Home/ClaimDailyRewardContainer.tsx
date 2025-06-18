@@ -86,7 +86,6 @@ function ClaimDailyRewardContainer() {
   };
 
   const claimedAmount = gold ? gold - previousGold : 0;
-  const claimableAmount = claims?.streak ? claims.streak * 100 : 0;
 
   return (
     <>
@@ -127,34 +126,30 @@ function ClaimDailyRewardContainer() {
           </svg>
         </div>
         <div className="absolute right-[-5px] top-[0] w-[81px] h-[81px]">
-          {claims ? (
-            <p
-              className={`text-right font-super-comic text-2xl`}
-              style={{
-                textShadow: "0px 1px 0px #000",
-                WebkitTextStrokeWidth: "1px",
-                WebkitTextStrokeColor: "#FFF",
-              }}
-            >
-              x {claims.streak}
-            </p>
-          ) : (
-            ""
-          )}
+          <p
+            className={`text-right font-super-comic text-2xl`}
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "1px",
+              WebkitTextStrokeColor: "#FFF",
+            }}
+          >
+            x {claims?.streak || 1}
+          </p>
         </div>
         <div className="flex justify-center mt-5">
           <img src={bigCoinIcon} />
         </div>
         <div className="text-center text-pip-yellow-dark font-bold">
-          {claimableAmount} Gold
+          {claims?.streak ? claims.streak * 100 : 100} Gold
         </div>
         <div
-          className={`${
+          className={`$${
             disabled
               ? "bg-pip-gray-100 hover:cursor-not-allowed"
               : "bg-pip-yellow-base group-hover:bg-[#E6E6E6] border-pip-yellow-dark"
           } rounded-lg  mt-2 text-center  transition-all duration-300 ease-in-out
-				h-fit  border-[2px] relative flex items-center justify-center`}
+          h-fit  border-[2px] relative flex items-center justify-center`}
         >
           {loadingClaim ? (
             <Spinner />
