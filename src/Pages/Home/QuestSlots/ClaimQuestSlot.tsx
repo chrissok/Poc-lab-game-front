@@ -87,11 +87,13 @@ function DesktopSlot({
         </div>
       </div>
       <Modal
-        closeModal={() => {
+        closeModal={async () => {
           localStorage.removeItem(
             `${player?.id}_quest_slot_${slot}_receipt_id`
           );
           setOpenModal(false);
+          await refetch();
+          await refetchGold();
         }}
         isOpen={openModal}
         wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit [@media(min-resolution:2dppx)]:scale-[85%]`}
@@ -100,11 +102,13 @@ function DesktopSlot({
         {openModal && (
           <AnimationModal
             questItem={quest}
-            onClose={() =>
+            onClose={async () => {
               localStorage.removeItem(
                 `${player?.id}_quest_slot_${slot}_receipt_id`
-              )
-            }
+              );
+              await refetch();
+              await refetchGold();
+            }}
           />
         )}
       </Modal>
@@ -122,7 +126,6 @@ function MobileSlot({
   slot: number;
 }) {
   const [openModal, setOpenModal] = useState(false);
-  const { refetch: refetchGold } = useGold();
   const { player, refetch } = useFetchPlayer();
 
   const handleClaim = async () => {
@@ -131,7 +134,7 @@ function MobileSlot({
       if (response) {
         setOpenModal(true);
       }
-      await Promise.all([refetch(), refetchGold()]);
+      await refetch();
     } catch (error) {
       console.log(error);
     }
@@ -162,7 +165,6 @@ function MobileSlot({
           localStorage.removeItem(
             `${player?.id}_quest_slot_${slot}_receipt_id`
           );
-          await refetchGold();
         }}
         isOpen={openModal}
       >
@@ -173,7 +175,6 @@ function MobileSlot({
               localStorage.removeItem(
                 `${player?.id}_quest_slot_${slot}_receipt_id`
               );
-              await refetchGold();
             }}
           />
         )}

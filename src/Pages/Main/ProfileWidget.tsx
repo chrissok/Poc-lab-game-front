@@ -1,5 +1,4 @@
 import { Fonts } from "@/TwClassnames/Fonts";
-import usePlayer from "@/Hooks/usePlayer";
 import useXp from "@/Hooks/useXp";
 import { useState, useEffect } from "react";
 import Modal from "@/Components/Modal";
@@ -10,14 +9,15 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { truncateAddress } from "@/Utils/format";
 import { toast } from "react-hot-toast";
 import CopySvg from "./CopySvg";
+import useFetchPlayer from "@/Hooks/useFetchPlayer";
 
 function ProfileWidget() {
-  const { player } = usePlayer();
+  const { player, refetch } = useFetchPlayer();
   const [openModal, setOpenModal] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { percentage, levels } = useXp(player.level, player.xp);
+  const { percentage, levels } = useXp(player?.level || 0, player?.xp || 0);
   useEffect(() => {
     if (levels >= 1 && location.pathname === "/") {
       setOpenModal(true);
@@ -43,10 +43,10 @@ function ProfileWidget() {
             <div
               className={`${Fonts.Text.Paragraph.Bold} text-pip-white h-[21px] flex`}
             >
-              {truncateAddress(player.id)}
+              {truncateAddress(player?.id || "")}
               <button
                 onClick={() => {
-                  navigator.clipboard.writeText(player.id);
+                  navigator.clipboard.writeText(player?.id || "");
                   toast.success("Address copied to clipboard!");
                 }}
                 className="ml-1 hover:opacity-80 transition-opacity"
@@ -67,7 +67,7 @@ function ProfileWidget() {
           </div>
           <div className="flex items-center gap-2">
             <div className={`${Fonts.Text.Book} text-pip-white opacity-80`}>
-              {player.level}
+              {player?.level}
             </div>
             <div className="flex items-center">
               {/* Level progress bar */}
@@ -89,7 +89,10 @@ function ProfileWidget() {
         wrapperStyle={tw`bg-white p-8 rounded-3xl w-[488px] h-fit`}
       >
         <LevelUpLayout
-          onSuccess={() => setOpenModal(false)}
+          onSuccess={async () => {
+            setOpenModal(false);
+            await refetch();
+          }}
           levels={levels}
           percentage={percentage}
         />

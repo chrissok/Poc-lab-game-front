@@ -9,12 +9,14 @@ import {
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useReceipt from "./useReceipt";
 import useFetchPlayer from "./useFetchPlayer";
+import useGold from "./useGold";
 
 function useStartQuest(questId: string, slot: number) {
   const client = useSuiClient();
   const { player, refetch: refetchPlayer } = useFetchPlayer();
   const { mutateAsync: signTransaction } = useSignTransaction();
   const { refetch: refetchReceipt } = useReceipt();
+  const { refetch: refetchGold } = useGold();
 
   const startQuest = async (
     openAnimation?: VoidFunction,
@@ -69,6 +71,7 @@ function useStartQuest(questId: string, slot: number) {
       if (isInstant && openAnimation) {
         openAnimation();
         await refetchPlayer();
+        await refetchGold();
       }
 
       // Report transaction effects to the wallet and refresh any local state if needed.

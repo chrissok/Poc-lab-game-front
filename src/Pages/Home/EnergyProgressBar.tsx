@@ -69,7 +69,7 @@ function EnergyProgressBar() {
             </svg>
             <div className="flex items-center absolute top-[-1.5px] w-[120px] left-[70%]">
               <div className={`${Fonts.pip.caption.medium} text-[#470062]`}>
-                {energyPercentage} /
+                {energyPercentage.toFixed(0)} /
               </div>
               <div className={`${Fonts.pip.caption.medium} text-[#470062]`}>
                 100

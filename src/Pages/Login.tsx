@@ -16,7 +16,7 @@ const Login: React.FC = () => {
         alt="Game Logo"
       />
       <div
-        className="text-[#FFE432] font-super-comic text-2xl w-[70vw] text-center my-8"
+        className="text-[#FFE432] font-super-comic text-lg w-[90vw] text-center my-6 sm:text-2xl sm:w-[70vw] sm:my-8"
         style={{
           textShadow: "0px 1px 0px #000",
           WebkitTextStrokeWidth: "2px",
