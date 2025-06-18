@@ -98,18 +98,30 @@ function QuestDetails({
                   </span>
                 )}
               </div>
-              <p className={`font-super-comic text-center mt-2 text-gray-700`}>
-                {quest.description}
-              </p>
             </div>
           )}
         </div>
-        <img
-          className="w-full max-h-[180px] rounded-2xl mt-3 object-cover"
-          src={questBg}
-          style={{ height: "auto" }}
-          alt="quest header"
-        />
+        {quest && (
+          <div className="relative w-full max-h-[180px] mt-3 rounded-2xl overflow-hidden flex items-center justify-center">
+            <img
+              className="w-full object-cover"
+              src={questBg}
+              style={{ height: "180px" }}
+              alt="quest header"
+            />
+            <div
+              className="absolute inset-0 flex items-center justify-center px-4"
+              style={{ pointerEvents: "none" }}
+            >
+              <p
+                className="font-super-comic text-center text-gray-700 bg-white bg-opacity-80 rounded-xl px-4 py-2 text-lg shadow-md"
+                style={{ pointerEvents: "auto" }}
+              >
+                {quest.description}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="flex-1 overflow-y-auto px-4">
