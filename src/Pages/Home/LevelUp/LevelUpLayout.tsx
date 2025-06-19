@@ -144,7 +144,7 @@ function LevelUpLayout({
   if (openAllocateStats)
     return (
       <div
-        className="flex flex-col items-center gap-y-8 mt-6 [@media(min-resolution:2dppx)]:scale-[85%] 
+        className="flex flex-col items-center gap-y-3 mt-2 [@media(min-resolution:2dppx)]:scale-[85%] 
 			[@media(min-resolution:2dppx)]:gap-y-3 [@media(min-resolution:2dppx)]:mt-[-40px]"
       >
         <div
@@ -163,21 +163,19 @@ function LevelUpLayout({
         {/* Stats Info Section */}
 
         <div className="z-10 max-w-[500px] w-full px-4">
-          <p className="font-funnel-medium  text-center mb-1">
+          <p className="font-funnel-medium  text-center">
             Earn <span className="text-yellow-500 font-bold">XP</span> by
             completing quests. Each level up grants you
             <span className="text-blue-700 font-bold"> 4 stat points</span> to
             allocate:
           </p>
-          <p
-            className={`font-funnel-medium text-center text-pip-gray-700 mt-3`}
-          >
+          <p className={`font-funnel-medium text-center text-pip-gray-700`}>
             Higher level quests require specific stat minimums - choose wisely
             to unlock the best rewards!
           </p>
         </div>
 
-        <div className="flex gap-8 flex-col [@media(min-resolution:2dppx)]:gap-2">
+        <div className="flex gap-4 flex-col [@media(min-resolution:2dppx)]:gap-2 max-w-[700px] w-full">
           {Object.entries(player.stats).map(([key, value]) => (
             <LevelUpStatBox
               setAllocatedPoints={setAllocatedPoints}
