@@ -15,7 +15,7 @@ import { useState } from "react";
 import useGold from "@/Hooks/useGold";
 import smallCoin from "./small_coin.png";
 import FocusBuyItem from "./FocusBuyItem";
-import GoldWidgetMobile from "./GoldWidgetMobile";
+// import GoldWidgetMobile from "./GoldWidgetMobile";
 import GoldBuyContainer from "./GoldBuyContainer";
 
 function PlayerMobile() {
@@ -109,7 +109,7 @@ function PlayerMobile() {
             </div>
           </div>
           <div className="flex flex-col gap-2 scale-75 origin-top-right">
-            <GoldWidgetMobile />
+            {/* <GoldWidgetMobile /> */}
             <GoldBuyContainer />
             <ClaimDailyRewardContainer />
           </div>

@@ -16,8 +16,8 @@ function GoldBuyContainer() {
   return (
     <>
       <div
-        className={`p-4 bg-gradient-to-b from-[#FFE326] to-[#FFFFFF] flex-col 
-          items-center w-[152px] h-[200px] border-[2px] border-pip-gray-200
+        className={`p-2 sm:p-4 bg-gradient-to-b from-[#FFE326] to-[#FFFFFF] flex-col 
+          items-center w-[120px] h-[160px] sm:w-[152px] sm:h-[200px] border-[2px] border-pip-gray-200
           group ${Events.Hover}
           rounded-2xl relative
           animate-glow`}
@@ -90,7 +90,7 @@ function GoldBuyContainer() {
         </style>
         <div
           className={`bg-pip-yellow-base group-hover:bg-[#E6E6E6] border-pip-yellow-dark
-            rounded-lg mt-6 text-center transition-all duration-300 ease-in-out
+            rounded-lg mt-3 sm:mt-6 text-center transition-all duration-300 ease-in-out
             h-fit border-[2px] relative flex items-center justify-center`}
         >
           <p className={`text-[14px] font-bold text-pip-yellow-dark`}>

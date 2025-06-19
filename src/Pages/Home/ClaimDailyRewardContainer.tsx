@@ -8,19 +8,16 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import { useState, useEffect } from "react";
 import ErrorModal from "@/Components/ErrorModal";
 import SuccessModal from "@/Components/SuccessModal";
-import useGold from "@/Hooks/useGold";
 
 function ClaimDailyRewardContainer() {
   const { player, isLoading: isLoadingPlayer } = usePlayer();
   const { claimDailyReward } = useClaimDailyReward();
   const { claims } = useGetClaims();
-  const { gold } = useGold();
   const [loadingClaim, setLoadingClaim] = useState(false);
   const [openSuccessModal, setOpenSuccessModal] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState("");
   const [error, setError] = useState("");
   const [disabled, setDisabled] = useState(false);
-  const [previousGold, setPreviousGold] = useState(0);
 
   useEffect(() => {
     if (!claims?.timestamp) return;
@@ -72,7 +69,6 @@ function ClaimDailyRewardContainer() {
 
   const handleClaimDailyReward = async () => {
     setLoadingClaim(true);
-    setPreviousGold(gold || 0);
     try {
       await claimDailyReward();
       setLoadingClaim(false);
@@ -85,7 +81,7 @@ function ClaimDailyRewardContainer() {
     }
   };
 
-  const claimedAmount = gold ? gold - previousGold : 0;
+  const claimedAmount = claims?.streak ? claims.streak * 100 : 100;
 
   return (
     <>
@@ -97,8 +93,8 @@ function ClaimDailyRewardContainer() {
         />
       )}
       <div
-        className={`p-4 bg-gradient-to-b from-[#FFE326] to-[#FFFFFF] flex-col 
-					items-center w-[152px] h-[200px] border-[2px] border-pip-gray-200
+        className={`p-2 sm:p-4 bg-gradient-to-b from-[#FFE326] to-[#FFFFFF] flex-col 
+					items-center w-[120px] h-[180px] sm:w-[152px] sm:h-[200px] border-[2px] border-pip-gray-200
 				${timeRemaining ? "" : `group ${Events.Hover}`}
 				rounded-2xl relative`}
         onClick={disabled ? undefined : handleClaimDailyReward}
@@ -137,18 +133,18 @@ function ClaimDailyRewardContainer() {
             x {claims?.streak || 1}
           </p>
         </div>
-        <div className="flex justify-center mt-5">
+        <div className="flex justify-center mt-3 sm:mt-5">
           <img src={bigCoinIcon} />
         </div>
         <div className="text-center text-pip-yellow-dark font-bold">
           {claims?.streak ? claims.streak * 100 : 100} Gold
         </div>
         <div
-          className={`$${
+          className={`${
             disabled
               ? "bg-pip-gray-100 hover:cursor-not-allowed"
               : "bg-pip-yellow-base group-hover:bg-[#E6E6E6] border-pip-yellow-dark"
-          } rounded-lg  mt-2 text-center  transition-all duration-300 ease-in-out
+          } rounded-lg mt-2 sm:mt-2 text-center  transition-all duration-300 ease-in-out
           h-fit  border-[2px] relative flex items-center justify-center`}
         >
           {loadingClaim ? (

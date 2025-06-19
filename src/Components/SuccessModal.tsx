@@ -54,7 +54,8 @@ function SuccessModal({
           {buttonText && onButtonClick && (
             <button
               onClick={onButtonClick}
-              className={`${Fonts.Headings.Subtitle.Book} bg-pip-yellow-base hover:bg-[#E6E6E6] text-pip-yellow-dark rounded-lg py-2 px-6 border-[2px] border-pip-yellow-dark transition-all duration-300 ease-in-out`}
+              className={`${Fonts.Headings.Subtitle.Book} bg-pip-yellow-base hover:bg-[#E6E6E6]
+							 text-pip-yellow-dark rounded-lg py-2 px-6 border-[2px] border-pip-yellow-dark transition-all duration-300 ease-in-out`}
             >
               {buttonText}
             </button>

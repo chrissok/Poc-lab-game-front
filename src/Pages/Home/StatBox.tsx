@@ -30,16 +30,20 @@ function StatBox({ stat, value }: { stat: string; value: string }) {
     <>
       <div
         onClick={() => setIsModalOpen(true)}
-        className={`flex flex-col items-center rounded-lg w-[104px] h-[114px] justify-center 
+        className={`flex flex-col items-center rounded-lg w-[80px] h-[88px] md:w-[104px] md:h-[114px] justify-center 
           border-[2px] border-pip-gray-200 p-1 relative ${
             colors[stat as statType]
           }
           cursor-pointer transform transition-all duration-300 hover:scale-105 hover:brightness-105
           hover:shadow-lg active:scale-95`}
       >
-        <img src={icons[stat as statType]} height={65} className="z-[2]" />
+        <img
+          src={icons[stat as statType]}
+          height={65}
+          className="z-[2] w-[45px] h-[45px] md:w-[65px] md:h-[65px] object-contain"
+        />
         <p
-          className={`${Fonts.pip.super_cartoon.h4} mt-2 z-[2]`}
+          className={`${Fonts.pip.super_cartoon.h4} mt-2 z-[2] text-sm md:text-base`}
           style={{
             WebkitTextStrokeWidth: "1px",
             WebkitTextStrokeColor: "#FFF",
@@ -54,7 +58,7 @@ function StatBox({ stat, value }: { stat: string; value: string }) {
             viewBox="0 0 104 115"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="rounded-xl"
+            className="rounded-xl w-[80px] h-[88px] md:w-[104px] md:h-[115px]"
           >
             <g style={{ mixBlendMode: "hard-light" }}>
               <rect
@@ -76,7 +80,7 @@ function StatBox({ stat, value }: { stat: string; value: string }) {
           viewBox="0 0 104 115"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="rounded-lg"
+          className="rounded-lg w-[80px] h-[88px] md:w-[104px] md:h-[115px]"
         >
           <g style={{ mixBlendMode: "hard-light" }}>
             <rect
