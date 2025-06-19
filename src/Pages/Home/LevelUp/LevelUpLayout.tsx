@@ -159,7 +159,7 @@ function LevelUpLayout({
     return (
       <div
         className="flex flex-col items-center gap-y-3 mt-2 [@media(min-resolution:1.25dppx)]:scale-[85%]
-		[@media(min-resolution:1.25dppx)]:gap-y-3 [@media(min-resolution:1.25dppx)]:mt-[-45px] mb-[-40px] relative"
+		[@media(min-resolution:1.25dppx)]:gap-y-3 [@media(min-resolution:1.25dppx)]:mt-[-45px] mb-[-40px] relative pb-10 [@media(min-resolution:1.25dppx)]:pb-0"
       >
         <div
           className="absolute top-[0] right-[0] z-10"
