@@ -3,12 +3,14 @@ import "@mysten/dapp-kit/dist/index.css";
 import logo from "./big-logo.png";
 import bg from "./onboarding-bg-hd.png";
 import { useState, useRef, useEffect } from "react";
+import useWindowWidth from "../Hooks/useWindowWidth";
 
 const Login: React.FC = () => {
   const [bgLoaded, setBgLoaded] = useState(false);
   const [logoLoaded, setLogoLoaded] = useState(false);
   const bgRef = useRef<HTMLImageElement>(null);
   const logoRef = useRef<HTMLImageElement>(null);
+  const isMobile = useWindowWidth();
 
   useEffect(() => {
     // Check if images are already loaded (from cache)
@@ -45,7 +47,11 @@ const Login: React.FC = () => {
       <div className="relative flex justify-center items-center w-full">
         <img
           ref={logoRef}
-          className="max-w-[640px] w-[80vw] h-auto object-cover [@media(min-resolution:2dppx)]:max-w-[480px] [@media(min-resolution:2dppx)]:w-[15vw]"
+          className={`max-w-[640px] w-[90vw] h-auto object-cover [@media(min-resolution:2dppx)]:max-w-[480px] ${
+            isMobile
+              ? "[@media(min-resolution:2dppx)]:w-[190px]"
+              : "[@media(min-resolution:2dppx)]:w-[15vw]"
+          }`}
           src={logo}
           alt="Game Logo"
           onLoad={() => {
@@ -83,7 +89,7 @@ const Login: React.FC = () => {
       {bgLoaded && logoLoaded && (
         <>
           <div
-            className="text-[#FFE432] font-super-comic text-lg w-[90vw] text-center my-6 sm:text-2xl sm:w-[70vw] sm:my-8"
+            className="text-[#FFE432] font-super-comic text-base w-[95vw] text-center my-4 px-4 leading-relaxed sm:text-lg sm:w-[90vw] sm:my-6 sm:px-0 md:text-2xl md:w-[70vw] md:my-8"
             style={{
               textShadow: "0px 1px 0px #000",
               WebkitTextStrokeWidth: "2px",

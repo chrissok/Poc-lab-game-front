@@ -54,7 +54,7 @@ function OnboardingMobile({
             src={onboardingImg1}
             className="absolute h-screen object-cover border-r-[1px] border-r-[#f0b562] -z-10"
           />
-          <div className="h-[70vh]"></div>
+          <div className="h-[50vh]"></div>
           <div
             className={`bg-pip-yellow-base mb-16 rounded-lg text-center mx-auto
 						hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
