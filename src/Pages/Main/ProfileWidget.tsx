@@ -86,7 +86,7 @@ function ProfileWidget() {
       <Modal
         isOpen={openModal}
         closeModal={() => setOpenModal(false)}
-        wrapperStyle={tw`bg-white p-8 rounded-3xl w-[488px] h-fit`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[488px] h-fit`}
       >
         <LevelUpLayout
           onSuccess={async () => {

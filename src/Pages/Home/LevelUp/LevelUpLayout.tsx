@@ -145,7 +145,7 @@ function LevelUpLayout({
     return (
       <div
         className="flex flex-col items-center gap-y-3 mt-2 [@media(min-resolution:1.25dppx)]:scale-[85%]
-		[@media(min-resolution:1.25dppx)]:gap-y-3 [@media(min-resolution:1.25dppx)]:mt-[-40px]"
+		[@media(min-resolution:1.25dppx)]:gap-y-3 [@media(min-resolution:1.25dppx)]:mt-[-45px] mb-[-40px]"
       >
         <div
           className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
@@ -154,7 +154,7 @@ function LevelUpLayout({
             WebkitTextStrokeColor: "#FFF",
           }}
         >
-          Allocate your points
+          Allocate stats
         </div>
         <div className={`${Fonts.Headings.Title.Book} text-med-contrast`}>
           {allocatedPoints} /{pointsToAllocate} allocated
@@ -175,7 +175,10 @@ function LevelUpLayout({
           </p>
         </div>
 
-        <div className="flex gap-4 flex-col [@media(min-resolution:1.25dppx)]:gap-2 max-w-[700px] w-full">
+        <div
+          className="flex gap-4 flex-col 
+				[@media(min-resolution:1.25dppx)]:gap-2 max-w-[700px] w-full"
+        >
           {Object.entries(player.stats).map(([key, value]) => (
             <LevelUpStatBox
               setAllocatedPoints={setAllocatedPoints}
@@ -200,7 +203,7 @@ function LevelUpLayout({
     );
 
   return (
-    <div className="flex flex-col items-center gap-y-8 justify-center mt-10">
+    <div className="flex flex-col items-center gap-y-8 justify-center mt-10 h-[560px]">
       <img
         src={bgSource}
         alt="bg"
