@@ -64,14 +64,19 @@ function FocusProgressBar() {
                 />
               </g>
             </svg>
-            <div className="flex items-center absolute top-[-1.5px] w-[120px] left-[70%]">
+            <div
+              className="flex items-center absolute top-[-1.5px] 
+						[@media(min-resolution:1.25dppx)]:top-0 w-[120px] left-[70%]"
+            >
               <div className={`${Fonts.pip.caption.medium} text-[#470062]`}>
                 {focusPercentage.toFixed(0)} /
               </div>
               <div className={`${Fonts.pip.caption.medium} text-[#470062]`}>
                 100
               </div>
-              <div className={`ml-1 font-medium text-sm text-[#000000]`}>
+              <div
+                className={`ml-1 ${Fonts.pip.caption.medium} text-[#000000]`}
+              >
                 FOCUS
               </div>
             </div>

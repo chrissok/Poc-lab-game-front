@@ -38,7 +38,7 @@ function Player() {
         alt="bear"
         width={465}
         height={648}
-        className="absolute bottom-5 left-[36%]  [@media(min-resolution:1.25dppx)]:bottom-[-5F%]
+        className="absolute bottom-5 left-[36%]  [@media(min-resolution:1.25dppx)]:bottom-[-5%]
 				 [@media(min-resolution:1.25dppx)]:scale-[85%] [@media(min-resolution:2dppx)]:bottom-[-11%]"
       />
       <div className="flex items-center justify-between relative mx-6">

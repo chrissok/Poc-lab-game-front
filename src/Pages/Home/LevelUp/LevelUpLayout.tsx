@@ -9,6 +9,8 @@ import useLevelUp from "@/Hooks/useLevelUp";
 import { xpToLevelUp } from "@/Hooks/useXp";
 import Spinner from "@/Components/Spinner";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import CloseModalButton from "@/Components/CloseModalButton";
+
 function LevelUpLayout({
   levels,
   percentage,
@@ -85,6 +87,7 @@ function LevelUpLayout({
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       setError(true);
+      setLoading(false);
     }
   };
 
@@ -92,7 +95,7 @@ function LevelUpLayout({
 
   if (loading)
     return (
-      <div className="flex flex-col items-center gap-y-8 mt-6">
+      <div className="flex flex-col items-center gap-y-8 mt-6 p-8">
         <div
           className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
           style={{
@@ -108,7 +111,13 @@ function LevelUpLayout({
 
   if (success)
     return (
-      <div className="flex flex-col items-center gap-y-8 mt-6">
+      <div className="flex flex-col items-center gap-y-8 mt-6 relative">
+        <div
+          className="absolute top-[0] right-[0] z-10"
+          onClick={() => onSuccess()}
+        >
+          <CloseModalButton />
+        </div>
         <div
           className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
           style={{
@@ -124,7 +133,13 @@ function LevelUpLayout({
 
   if (error)
     return (
-      <div className="flex flex-col items-center gap-y-8 mt-6">
+      <div className="flex flex-col items-center gap-y-8 mt-6 relative p-8">
+        <div
+          className="absolute top-[-10%] right-[2%] z-10"
+          onClick={() => onSuccess()}
+        >
+          <CloseModalButton />
+        </div>
         <div
           className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
           style={{
@@ -137,7 +152,6 @@ function LevelUpLayout({
         <div className={`${Fonts.Headings.Title.Book} text-med-contrast`}>
           Something went wrong
         </div>
-        <Spinner />
       </div>
     );
 
@@ -145,8 +159,14 @@ function LevelUpLayout({
     return (
       <div
         className="flex flex-col items-center gap-y-3 mt-2 [@media(min-resolution:1.25dppx)]:scale-[85%]
-		[@media(min-resolution:1.25dppx)]:gap-y-3 [@media(min-resolution:1.25dppx)]:mt-[-45px] mb-[-40px]"
+		[@media(min-resolution:1.25dppx)]:gap-y-3 [@media(min-resolution:1.25dppx)]:mt-[-45px] mb-[-40px] relative"
       >
+        <div
+          className="absolute top-[0] right-[0] z-10"
+          onClick={() => onSuccess()}
+        >
+          <CloseModalButton />
+        </div>
         <div
           className={`${Fonts.pip.super_cartoon.h2} text-center z-10`}
           style={{
@@ -203,7 +223,13 @@ function LevelUpLayout({
     );
 
   return (
-    <div className="flex flex-col items-center gap-y-8 justify-center mt-10 h-[560px]">
+    <div className="flex flex-col items-center gap-y-8 justify-center h-[560px] relative">
+      <div
+        className="absolute top-[2%] right-[3%] z-10"
+        onClick={() => onSuccess()}
+      >
+        <CloseModalButton />
+      </div>
       <img
         src={bgSource}
         alt="bg"

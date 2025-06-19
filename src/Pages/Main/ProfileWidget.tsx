@@ -87,15 +87,18 @@ function ProfileWidget() {
         isOpen={openModal}
         closeModal={() => setOpenModal(false)}
         wrapperStyle={tw`bg-white rounded-3xl w-[488px] h-fit`}
+        disableClose={true}
       >
-        <LevelUpLayout
-          onSuccess={async () => {
-            setOpenModal(false);
-            await refetch();
-          }}
-          levels={levels}
-          percentage={percentage}
-        />
+        {openModal && (
+          <LevelUpLayout
+            onSuccess={async () => {
+              setOpenModal(false);
+              await refetch();
+            }}
+            levels={levels}
+            percentage={percentage}
+          />
+        )}
       </Modal>
     </>
   );
