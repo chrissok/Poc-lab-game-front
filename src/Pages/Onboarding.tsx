@@ -169,8 +169,8 @@ function Onboarding({
       </div>
       <div className="flex flex-row gap-8 mb-8 z-10">
         {/* Card 1 */}
-        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black [@media(min-resolution:2dppx)]:h-[376px]">
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px] [@media(min-resolution:2dppx)]:h-[376px]"></div>
+        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black [@media(min-resolution:1.25dppx)]:h-[376px]">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px] [@media(min-resolution:1.25dppx)]:h-[376px]"></div>
           <img
             src={onboardingImg1}
             className="w-full h-full object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
@@ -188,8 +188,8 @@ function Onboarding({
           </div>
         </div>
         {/* Card 2 */}
-        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black [@media(min-resolution:2dppx)]:h-[376px]">
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px] [@media(min-resolution:2dppx)]:h-[376px]"></div>
+        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black [@media(min-resolution:1.25dppx)]:h-[376px]">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px] [@media(min-resolution:1.25dppx)]:h-[376px]"></div>
           <img
             src={onboardingImg2}
             className="w-full h-full object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
@@ -206,8 +206,8 @@ function Onboarding({
           </div>
         </div>
         {/* Card 3 */}
-        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black [@media(min-resolution:2dppx)]:h-[376px]">
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px] [@media(min-resolution:2dppx)]:h-[376px]"></div>
+        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black [@media(min-resolution:1.25dppx)]:h-[376px]">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px] [@media(min-resolution:1.25dppx)]:h-[376px]"></div>
           <img
             src={onboardingImg3}
             className="w-full h-full object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"
@@ -225,8 +225,8 @@ function Onboarding({
           </div>
         </div>
         {/* Card 4 */}
-        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black [@media(min-resolution:2dppx)]:h-[376px]">
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px] [@media(min-resolution:2dppx)]:h-[376px]"></div>
+        <div className="bg-black/70 rounded-2xl shadow-lg w-72 h-[541px] flex flex-col justify-end items-center p-6 relative border-4 border-black [@media(min-resolution:1.25dppx)]:h-[376px]">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-[1] rounded-xl h-[537px] [@media(min-resolution:1.25dppx)]:h-[376px]"></div>
           <img
             src={onboardingImg4}
             className="w-full h-full object-cover rounded-xl mb-4 absolute top-0 left-0 z-0"

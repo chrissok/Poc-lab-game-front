@@ -96,7 +96,7 @@ function DesktopSlot({
           await refetchGold();
         }}
         isOpen={openModal}
-        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit [@media(min-resolution:2dppx)]:scale-[85%]`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit [@media(min-resolution:1.25dppx)]:scale-[85%]`}
         disableClose
       >
         {openModal && (

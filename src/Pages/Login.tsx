@@ -12,18 +12,6 @@ const Login: React.FC = () => {
   const logoRef = useRef<HTMLImageElement>(null);
   const isMobile = useWindowWidth();
 
-  // Log screen and window information for debugging
-  console.log("=== SCREEN DEBUG INFO ===");
-  console.log("Screen width:", screen.width);
-  console.log("Screen height:", screen.height);
-  console.log("Screen availWidth:", screen.availWidth);
-  console.log("Screen availHeight:", screen.availHeight);
-  console.log("Window innerWidth:", window.innerWidth);
-  console.log("Window innerHeight:", window.innerHeight);
-  console.log("Device pixel ratio:", window.devicePixelRatio);
-  console.log("Is mobile:", isMobile);
-  console.log("User agent:", navigator.userAgent);
-  console.log("==========================");
   useEffect(() => {
     // Check if images are already loaded (from cache)
     if (bgRef.current) {
@@ -59,10 +47,10 @@ const Login: React.FC = () => {
       <div className="relative flex justify-center items-center w-full">
         <img
           ref={logoRef}
-          className={`max-w-[640px] w-[90vw] h-auto object-cover [@media(min-resolution:2dppx)]:max-w-[480px] ${
+          className={`max-w-[640px] w-[90vw] h-auto object-cover [@media(min-resolution:1.25dppx)]:max-w-[480px] ${
             isMobile
-              ? "[@media(min-resolution:2dppx)]:w-[190px]"
-              : "[@media(min-resolution:2dppx)]:w-[15vw]"
+              ? "[@media(min-resolution:1.25dppx)]:w-[190px]"
+              : "[@media(min-resolution:1.25dppx)]:w-[15vw]"
           }`}
           src={logo}
           alt="Game Logo"
