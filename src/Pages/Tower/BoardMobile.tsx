@@ -184,6 +184,7 @@ export default function BoardMobile({
   const [pastPosition, setPastPosition] = useState(0);
   const [showConfetti, setShowConfetti] = useState(false);
   const [error, setError] = useState("");
+  const [showCongratulations, setShowCongratulations] = useState(false);
 
   // Add assets to preload
   const assetsToPreload = [
@@ -207,9 +208,9 @@ export default function BoardMobile({
 
   const minX = Math.min(...slots.map((s) => s.x));
   const minY = Math.min(...slots.map((s) => s.y));
-  const width =
-    Math.max(...slots.map((s) => s.x)) - minX + TILE_WIDTH + BOARD_OFFSET;
   const height = Math.max(...slots.map((s) => s.y)) - minY + TILE_HEIGHT + 350;
+  const towerWidth =
+    Math.max(...slots.map((s) => s.x)) - minX + TILE_WIDTH + BOARD_OFFSET;
 
   const [openDiceModal, setOpenDiceModal] = useState(false);
   const [showGif, setShowGif] = useState(false);
@@ -275,6 +276,13 @@ export default function BoardMobile({
     }
   }, [newPosition, openDiceModal, setCurrentPosition]);
 
+  // Check if player reached position 100
+  useEffect(() => {
+    if (currentPosition === 100) {
+      setShowCongratulations(true);
+    }
+  }, [currentPosition]);
+
   return (
     <Suspense
       fallback={
@@ -284,8 +292,8 @@ export default function BoardMobile({
       }
     >
       <div
-        className="relative bg-green-100 border border-black p-5 mx-auto h-fit rounded-2xl"
-        style={{ width, height }}
+        className="relative bg-green-100 border border-black p-5 mx-auto h-fit rounded-2xl w-full"
+        style={{ height }}
       >
         {isLoadingAssets && (
           <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center z-50 rounded-2xl">
@@ -305,70 +313,78 @@ export default function BoardMobile({
         )}
         <img src={castleImg} className="absolute top-0 left-0 z-[116]" />
 
-        {slots.map((slot, i) => {
-          const isLight = i % 2 === 0;
-          const tileSrc =
-            slot.type === "blue_portal"
-              ? isLight
-                ? tileLightBluePortalImg
-                : tileDarkBluePortalImg
-              : slot.type === "red_portal"
-              ? isLight
-                ? tileLightRedPortalImg
-                : tileDarkRedPortalImg
-              : isLight
-              ? tileLightImg
-              : tileDarkImg;
+        <div
+          className="relative"
+          style={{
+            left: `calc(50% - ${towerWidth / 2}px)`,
+            width: towerWidth,
+          }}
+        >
+          {slots.map((slot, i) => {
+            const isLight = i % 2 === 0;
+            const tileSrc =
+              slot.type === "blue_portal"
+                ? isLight
+                  ? tileLightBluePortalImg
+                  : tileDarkBluePortalImg
+                : slot.type === "red_portal"
+                ? isLight
+                  ? tileLightRedPortalImg
+                  : tileDarkRedPortalImg
+                : isLight
+                ? tileLightImg
+                : tileDarkImg;
 
-          return (
-            <div
-              key={i + slot.x}
-              className="absolute"
-              ref={(el) => setTileRef(el, i)}
-              style={{
-                left: `${slot.x - minX}px`,
-                top: `${slot.y - minY}px`,
-                width: TILE_WIDTH,
-                height: TILE_HEIGHT,
-              }}
-            >
-              <img
-                src={tileSrc}
-                alt={`Tile ${slot.index}`}
+            return (
+              <div
+                key={i + slot.x}
+                className="absolute"
+                ref={(el) => setTileRef(el, i)}
                 style={{
+                  left: `${slot.x - minX}px`,
+                  top: `${slot.y - minY}px`,
                   width: TILE_WIDTH,
                   height: TILE_HEIGHT,
-                  zIndex: 200 - i,
-                  position: "absolute",
-                  left: BOARD_OFFSET,
-                  top: 0,
                 }}
-              />
-              <img
-                src={blockImg}
-                alt={`block ${slot.index}`}
-                style={{
-                  width: TILE_WIDTH,
-                  height: TILE_HEIGHT * 3.5,
-                  zIndex: 200 - i,
-                  position: "absolute",
-                  left: BOARD_OFFSET,
-                  top: "56%",
-                }}
-              />
-              {(!currentTile ||
-                (currentTile.index !== slot.index &&
-                  slot.type === "normal")) && (
-                <div
-                  className={`${Fonts.pip.super_cartoon.h4} absolute z-[200] w-full h-full bottom-[10%] left-[45%]	
-								[text-shadow:0px_3px_0px_#FFF] text-center flex items-center skew-x-12 perspective-600px rotateX-60deg`}
-                >
-                  {slot.index}
-                </div>
-              )}
-            </div>
-          );
-        })}
+              >
+                <img
+                  src={tileSrc}
+                  alt={`Tile ${slot.index}`}
+                  style={{
+                    width: TILE_WIDTH,
+                    height: TILE_HEIGHT,
+                    zIndex: 200 - i,
+                    position: "absolute",
+                    left: BOARD_OFFSET,
+                    top: 0,
+                  }}
+                />
+                <img
+                  src={blockImg}
+                  alt={`block ${slot.index}`}
+                  style={{
+                    width: TILE_WIDTH,
+                    height: TILE_HEIGHT * 3.5,
+                    zIndex: 200 - i,
+                    position: "absolute",
+                    left: BOARD_OFFSET,
+                    top: "56%",
+                  }}
+                />
+                {(!currentTile ||
+                  (currentTile.index !== slot.index &&
+                    slot.type === "normal")) && (
+                  <div
+                    className={`${Fonts.pip.super_cartoon.h4} absolute z-[200] w-full h-full bottom-[10%] left-[45%]	
+                  [text-shadow:0px_3px_0px_#FFF] text-center flex items-center skew-x-12 perspective-600px rotateX-60deg`}
+                  >
+                    {slot.index}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
         {isLoading && (
           <div className="top-1/2 left-1/2">
@@ -384,9 +400,9 @@ export default function BoardMobile({
             style={{
               width: 75,
               height: 132,
-              left: `${
+              left: `calc(50% - ${towerWidth / 2}px + ${
                 currentTile.x + BOARD_OFFSET - minX + TILE_WIDTH / 2 - 37.5
-              }px`,
+              }px)`,
               top: `${currentTile.y - minY + TILE_HEIGHT - 160}px`,
               zIndex: 300,
             }}
@@ -471,7 +487,7 @@ export default function BoardMobile({
                     moving to
                     <span className="text-2xl text-pip-blue-base font-funnel-bold">
                       {index === 0
-                        ? pastPosition + Number(roll.parsedJson.roll)
+                        ? Number(roll.parsedJson.new_position)
                         : Number(
                             multipleRolls[index - 1].parsedJson.new_position
                           ) + Number(roll.parsedJson.roll)}
@@ -514,13 +530,15 @@ export default function BoardMobile({
         <div
           className={`font-super-comic text-2xl 
 					 rounded-full w-6 h-6 flex items-center justify-center ${
-             canTakeRoll
+             canTakeRoll && currentPosition !== 100
                ? "border-[#163a64] bg-[#0075FF] hover:bg-[#005FCC] text-pip-yellow-base cursor-pointer"
                : "cursor-not-allowed bg-[#97999c] border-[#4e5153] text-pip-gray-200"
            }
 					  border-[2px] `}
           onClick={
-            canTakeRoll ? () => setSelectedRolls(selectedRolls - 1) : undefined
+            canTakeRoll && currentPosition !== 100
+              ? () => setSelectedRolls(selectedRolls - 1)
+              : undefined
           }
         >
           -
@@ -528,11 +546,17 @@ export default function BoardMobile({
         <div
           className={`rounded-xl p-2 border-[2px] relative
 					${
-            player?.resources.rolls && player?.resources.rolls > 0
+            player?.resources.rolls &&
+            player?.resources.rolls > 0 &&
+            currentPosition !== 100
               ? "bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer border-[#005FCC]"
               : "cursor-not-allowed bg-[#97999c] border-[#4e5153]"
           }`}
-          onClick={selectedRolls > 0 ? handleDiceClick : () => null}
+          onClick={
+            selectedRolls > 0 && currentPosition !== 100
+              ? handleDiceClick
+              : () => null
+          }
         >
           <div
             className="absolute font-super-comic -top-[18px] right-0"
@@ -550,13 +574,15 @@ export default function BoardMobile({
         <div
           className={`font-super-comic text-2xl 
 					 rounded-full w-6 h-6 flex items-center justify-center ${
-             canAddRoll
+             canAddRoll && currentPosition !== 100
                ? "border-[#163a64] bg-[#0075FF] hover:bg-[#005FCC] text-pip-yellow-base cursor-pointer"
                : "cursor-not-allowed bg-[#97999c] border-[#4e5153] text-pip-gray-200"
            }
 					  border-[2px] `}
           onClick={
-            canAddRoll ? () => setSelectedRolls(selectedRolls + 1) : undefined
+            canAddRoll && currentPosition !== 100
+              ? () => setSelectedRolls(selectedRolls + 1)
+              : undefined
           }
         >
           +
@@ -574,6 +600,41 @@ export default function BoardMobile({
           {player?.resources.rolls}
         </p>
       )} */}
+
+      {/* Congratulations Modal */}
+      {showCongratulations && (
+        <div className="absolute inset-0 top-[-50%] flex items-center justify-center z-[1000] pointer-events-none">
+          <div
+            className="bg-white rounded-2xl py-4 w-fit text-center 
+					relative pointer-events-auto shadow-2xl border-4 border-pip-blue-dark"
+          >
+            <ReactConfetti width={500} height={180} />
+            <div className="mb-6">
+              <h1
+                className="font-super-comic text-2xl text-pip-blue-dark mb-4 flex text-nowrap"
+                style={{
+                  textShadow: "0px 4px 0px #000",
+                  WebkitTextStrokeWidth: "2px",
+                  WebkitTextStrokeColor: "#FFF",
+                }}
+              >
+                🎉CONGRATULATIONS!🎉
+              </h1>
+              <p className="font-funnel-bold text-pip-blue-base mb-4">
+                You've completed the Tower!
+              </p>
+              <p className="font-funnel-regular text-gray-700">
+                The next tower is coming soon...
+              </p>
+            </div>
+            <div className="text-center">
+              <p className="font-funnel-regular text-sm text-gray-500">
+                Stay tuned for more exciting challenges!
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </Suspense>
   );
 }

@@ -187,6 +187,7 @@ export default function Board({
   const [showConfetti, setShowConfetti] = useState(false);
   const [error, setError] = useState("");
   const [errorModal, setErrorModal] = useState(false);
+  const [showCongratulations, setShowCongratulations] = useState(false);
 
   // Add assets to preload
   const assetsToPreload = [
@@ -275,9 +276,17 @@ export default function Board({
     }
   }, [newPosition, openDiceModal, setCurrentPosition]);
 
+  // Check if player reached position 100
+  useEffect(() => {
+    if (currentPosition === 100) {
+      setShowCongratulations(true);
+    }
+  }, [currentPosition]);
+
   const hasRolls = player?.resources.rolls && player?.resources.rolls > 0;
   const canAddRoll = hasRolls && selectedRolls < player?.resources.rolls;
   const canTakeRoll = hasRolls && selectedRolls > 1;
+  const isGameCompleted = currentPosition === 100;
 
   return (
     <Suspense
@@ -404,13 +413,13 @@ export default function Board({
           <div
             className={`font-super-comic text-2xl 
 					 rounded-full w-10 h-10 flex items-center justify-center ${
-             canTakeRoll
+             canTakeRoll && !isGameCompleted
                ? "border-[#163a64] bg-[#0075FF] hover:bg-[#005FCC] text-pip-yellow-base cursor-pointer"
                : "cursor-not-allowed bg-[#97999c] border-[#4e5153] text-pip-gray-200"
            }
 					  border-[2px] `}
             onClick={
-              canTakeRoll
+              canTakeRoll && !isGameCompleted
                 ? () => setSelectedRolls(selectedRolls - 1)
                 : undefined
             }
@@ -420,11 +429,15 @@ export default function Board({
           <div
             className={`rounded-xl p-4 border-[2px] relative
 						${
-              hasRolls
+              hasRolls && !isGameCompleted
                 ? "bg-[#0075FF] hover:bg-[#005FCC] hover:cursor-pointer border-[#005FCC]"
                 : "cursor-not-allowed bg-[#97999c] border-[#4e5153]"
             }`}
-            onClick={selectedRolls > 0 ? handleDiceClick : () => null}
+            onClick={
+              selectedRolls > 0 && !isGameCompleted
+                ? handleDiceClick
+                : () => null
+            }
           >
             <div
               className="text-2xl absolute font-super-comic -top-[18px] right-0"
@@ -441,13 +454,15 @@ export default function Board({
           <div
             className={`font-super-comic text-2xl 
 					 rounded-full w-10 h-10 flex items-center justify-center ${
-             canAddRoll
+             canAddRoll && !isGameCompleted
                ? "border-[#163a64] bg-[#0075FF] hover:bg-[#005FCC] text-pip-yellow-base cursor-pointer"
                : "cursor-not-allowed bg-[#97999c] border-[#4e5153] text-pip-gray-200"
            }
 					  border-[2px] `}
             onClick={
-              canAddRoll ? () => setSelectedRolls(selectedRolls + 1) : undefined
+              canAddRoll && !isGameCompleted
+                ? () => setSelectedRolls(selectedRolls + 1)
+                : undefined
             }
           >
             +
@@ -532,7 +547,7 @@ export default function Board({
                     moving to
                     <span className="text-2xl text-pip-blue-base font-funnel-bold">
                       {index === 0
-                        ? pastPosition + Number(roll.parsedJson.roll)
+                        ? Number(roll.parsedJson.new_position)
                         : Number(
                             multipleRolls[index - 1].parsedJson.new_position
                           ) + Number(roll.parsedJson.roll)}
@@ -568,6 +583,38 @@ export default function Board({
         closeModal={() => setErrorModal(false)}
         error={error}
       />
+
+      {/* Congratulations Modal */}
+      {showCongratulations && (
+        <div className="fixed inset-0 flex items-center justify-center z-[1000] pointer-events-none">
+          <div className="bg-white rounded-2xl p-8 max-w-[550px] mx-4 text-center relative pointer-events-auto shadow-2xl border-4 border-pip-blue-dark">
+            <ReactConfetti width={550} height={300} />
+            <div className="mb-6">
+              <h1
+                className="font-super-comic text-4xl text-pip-blue-dark mb-4"
+                style={{
+                  textShadow: "0px 4px 0px #000",
+                  WebkitTextStrokeWidth: "2px",
+                  WebkitTextStrokeColor: "#FFF",
+                }}
+              >
+                🎉 CONGRATULATIONS! 🎉
+              </h1>
+              <p className="font-funnel-bold text-xl text-pip-blue-base mb-4">
+                You've completed the Tower!
+              </p>
+              <p className="font-funnel-regular text-lg text-gray-700">
+                The next tower is coming soon...
+              </p>
+            </div>
+            <div className="text-center">
+              <p className="font-funnel-regular text-sm text-gray-500">
+                Stay tuned for more exciting challenges!
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </Suspense>
   );
 }

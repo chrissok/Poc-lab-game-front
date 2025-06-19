@@ -28,6 +28,8 @@ function TowerLayout() {
     loadPlayerBoard();
   }, [playerBoard]);
 
+  console.log(playerBoard);
+
   useEffect(() => {
     const targetTile = tileRefs.current[currentPosition];
     if (targetTile && boardContainerRef.current) {
