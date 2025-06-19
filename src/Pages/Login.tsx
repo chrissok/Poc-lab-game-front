@@ -12,6 +12,18 @@ const Login: React.FC = () => {
   const logoRef = useRef<HTMLImageElement>(null);
   const isMobile = useWindowWidth();
 
+  // Log screen and window information for debugging
+  console.log("=== SCREEN DEBUG INFO ===");
+  console.log("Screen width:", screen.width);
+  console.log("Screen height:", screen.height);
+  console.log("Screen availWidth:", screen.availWidth);
+  console.log("Screen availHeight:", screen.availHeight);
+  console.log("Window innerWidth:", window.innerWidth);
+  console.log("Window innerHeight:", window.innerHeight);
+  console.log("Device pixel ratio:", window.devicePixelRatio);
+  console.log("Is mobile:", isMobile);
+  console.log("User agent:", navigator.userAgent);
+  console.log("==========================");
   useEffect(() => {
     // Check if images are already loaded (from cache)
     if (bgRef.current) {
