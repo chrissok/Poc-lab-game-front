@@ -1,6 +1,6 @@
 import { Route } from "@/Constants/NavBar";
 import { Fonts } from "@/TwClassnames/Fonts";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "./pip-logo.png";
 import settings from "./settings.svg";
 import ProfileWidget from "./ProfileWidget";
@@ -12,6 +12,7 @@ import Rules from "./Rules";
 function NavBar({ routes }: { routes: Route[] }) {
   const [openProfile, setOpenProfile] = useState(false);
   const [openRules, setOpenRules] = useState(false);
+  const location = useLocation();
 
   return (
     <>
@@ -34,9 +35,11 @@ function NavBar({ routes }: { routes: Route[] }) {
           {routes.map((route, index) => {
             const isActive = location.pathname === route.route;
             return (
-              <Link to={route.route} className="text-center" key={index}>
+              <Link to={route.route} className="text-centert" key={index}>
                 {route.label === "Tower Challenge" ? (
-                  <WeeklyChallengeButton />
+                  <WeeklyChallengeButton
+                    isActive={location.pathname === "/tower"}
+                  />
                 ) : (
                   <div className="flex flex-col items-center group">
                     <div
@@ -60,7 +63,8 @@ function NavBar({ routes }: { routes: Route[] }) {
 
         <div className="w-[20%] flex justify-end items-center gap-x-4">
           <div
-            className="text-white font-super-comic hover:bg-blue-500 text-xl p-3 rounded-lg  border-2 border-slate-700  bg-pip-blue-base
+            className="text-white font-super-comic hover:bg-blue-500 text-xl p-3 rounded-lg  
+						border-2 border-slate-700  bg-pip-blue-base
 						cursor-pointer hover:scale-[1.03] transition-all duration-300 ease-in-out text-nowrap"
             style={{
               textShadow: "0px 1px 0px #000",
@@ -98,14 +102,18 @@ function NavBar({ routes }: { routes: Route[] }) {
 }
 export default NavBar;
 
-function WeeklyChallengeButton() {
+function WeeklyChallengeButton({ isActive }: { isActive: boolean }) {
   return (
     <div
-      className="p-3 w-[290px] h-[48px] bg-pip-yellow-base hover:bg-pip-yellow-tint
+      className={`p-3 w-[290px] h-[48px] bg-pip-yellow-base hover:bg-pip-yellow-tint
 		transition-all duration-300 ease-in-out
-		 border-pip-yellow-dark border-[2px] rounded-xl relative"
+		 border-pip-yellow-dark border-[2px] rounded-xl relative overflow-hidden ${
+       isActive ? "text-yellow-700" : "group-hover:text-blue-600 group"
+     }`}
     >
-      <div className={`${Fonts.pip.super_cartoon.h4}`}>Tower Challenge</div>
+      <div className={`${Fonts.pip.super_cartoon.h4} text-center`}>
+        Tower Challenge
+      </div>
       <div className="absolute top-[-1px] left-[-18%]">
         <svg
           width="106"
