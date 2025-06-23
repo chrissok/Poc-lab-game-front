@@ -278,7 +278,7 @@ function LevelUpLayout({
       </div>
 
       {/* Level progress bar */}
-      <div className="p-2 border-[2px] border-pip-gray-200 rounded-[100px] flex items-center bg-pip-white z-10 w-full max-w-[500px]">
+      <div className="p-2 border-[2px] border-pip-gray-200 rounded-[100px] flex items-center bg-pip-white z-10 w-full max-w-[450px]">
         <img src={lightningIcon} alt="lightning" className="ml-2" />
         <div className="h-[23px] flex-1 bg-pip-yellow-tint rounded-[100px] mx-2">
           {/* Filled portion based on progressPercentage */}

@@ -12,6 +12,8 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import QuestSlots from "./QuestSlots/QuestSlots";
 import { useNavigate } from "react-router-dom";
+import MaterialsCard from "./MaterialsCard";
+
 function Player() {
   const { player, isLoading: isLoadingPlayer } = useFetchPlayer();
 
@@ -105,14 +107,16 @@ function Player() {
               Buy SUI
             </p>
           </div>
-          <div className="flex flex-col gap-y-4"></div>
-          <div className="flex flex-col gap-y-4">
+          <div className="flex flex-col gap-y-4  h-full">
             <ClaimDailyRewardContainer />
           </div>
         </div>
       </div>
       <div className="absolute bottom-5 left-[35%] [@media(min-resolution:1.25dppx)]:scale-[85%]">
         <QuestSlots />
+      </div>
+      <div className="absolute bottom-5 right-[1%] [@media(min-resolution:1.25dppx)]:scale-[85%]">
+        <MaterialsCard />
       </div>
     </div>
   );
