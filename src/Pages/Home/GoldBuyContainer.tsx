@@ -158,6 +158,7 @@ function GoldBuyContainer() {
             <a
               href="https://www.binance.com/en/how-to-buy/sui"
               className="text-blue-600"
+              target="_blank"
             >
               How to buy sui
             </a>
