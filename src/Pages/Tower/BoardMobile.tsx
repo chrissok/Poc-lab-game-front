@@ -39,6 +39,9 @@ const path: {
   count: number;
   type: TileType;
 }[] = [
+  // Starting position (Slot 0)
+  { direction: "up", count: 1, type: "normal" }, // 0 (starting position)
+
   // Phase 1 (Right 5)
   { direction: "right", count: 1, type: "blue_portal" }, // 1
   { direction: "right", count: 2, type: "normal" }, // 2-3
@@ -154,7 +157,7 @@ const getIsometricPositions = () => {
   path.forEach(({ direction, count, type }) => {
     const { dx, dy } = directionOffset(direction);
     for (let i = 0; i < count; i++) {
-      positions.push({ x, y, index: index + 1, type });
+      positions.push({ x, y, index: index, type });
       x += dx;
       y += dy;
       index++;

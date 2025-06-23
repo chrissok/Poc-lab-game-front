@@ -18,12 +18,12 @@ function TowerLayout() {
   const boardContainerRef = useRef<HTMLDivElement>(null);
   const tileRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  const [currentPosition, setCurrentPosition] = useState<number>(1);
+  const [currentPosition, setCurrentPosition] = useState<number>(0);
 
   useEffect(() => {
     const loadPlayerBoard = async () => {
       if (!playerBoard) return;
-      setCurrentPosition(playerBoard.position);
+      setCurrentPosition(playerBoard.position ?? 0);
     };
     loadPlayerBoard();
   }, [playerBoard]);

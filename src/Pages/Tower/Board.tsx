@@ -40,6 +40,9 @@ const path: {
   count: number;
   type: TileType;
 }[] = [
+  // Starting position (Slot 0)
+  { direction: "up", count: 1, type: "normal" }, // 0 (starting position)
+
   // Phase 1 (Right 5)
   { direction: "right", count: 1, type: "blue_portal" }, // 1
   { direction: "right", count: 2, type: "normal" }, // 2-3
@@ -155,7 +158,7 @@ const getIsometricPositions = () => {
   path.forEach(({ direction, count, type }) => {
     const { dx, dy } = directionOffset(direction);
     for (let i = 0; i < count; i++) {
-      positions.push({ x, y, index: index + 1, type });
+      positions.push({ x, y, index: index, type });
       x += dx;
       y += dy;
       index++;
@@ -472,7 +475,7 @@ export default function Board({
       <Modal
         isOpen={openDiceModal}
         closeModal={handleCloseModal}
-        wrapperStyle="w-[346px] h-[376px] bg-white rounded-xl p-4"
+        wrapperStyle="w-[346px] h-[376px] max-h-[576px] bg-white rounded-xl p-4"
       >
         <div className="flex flex-col items-center justify-center h-full">
           {showGif && !error ? (
@@ -495,17 +498,17 @@ export default function Board({
               >
                 {roll}
               </p>
-              <div className="font-funnel-regular text-lg flex flex-col overflow-y-scroll h-[120px] w-[326px] gap-y-2">
+              <div className="font-funnel-regular text-lg flex flex-col overflow-y-auto h-[120px] w-[326px] gap-y-2">
                 {multipleRolls.map((roll, index) => (
                   <div
                     className={`flex items-center justify-between  
-											${
-                        roll.parsedJson.landing_floor_type ===
-                        LandingFloorTypes.RedPortal
-                          ? "border-[#FF3542]"
-                          : "border-[#0EAE2E]"
-                      }
-									 px-4 py-2 border-[1px] rounded-lg relative`}
+												${
+                          roll.parsedJson.landing_floor_type ===
+                          LandingFloorTypes.RedPortal
+                            ? "border-[#FF3542]"
+                            : "border-[#0EAE2E]"
+                        }
+										px-4 py-2 border-[1px] rounded-lg relative`}
                   >
                     {roll.parsedJson.landing_floor_type ===
                     LandingFloorTypes.RedPortal ? (

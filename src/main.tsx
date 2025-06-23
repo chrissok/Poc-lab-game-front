@@ -23,7 +23,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <SuiClientProvider networks={networkConfig} defaultNetwork="testnet">
-        <WalletProvider slushWallet={{ name: "Rise of Pip" }}>
+        <WalletProvider slushWallet={{ name: "Rise of Pip" }} autoConnect>
           <ModalProvider>
             <App />
           </ModalProvider>
