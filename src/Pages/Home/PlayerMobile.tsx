@@ -17,6 +17,7 @@ import smallCoin from "./small_coin.png";
 import FocusBuyItem from "./FocusBuyItem";
 // import GoldWidgetMobile from "./GoldWidgetMobile";
 import GoldBuyContainer from "./GoldBuyContainer";
+import MaterialsCardMobile from "./MaterialsCardMobile";
 
 function PlayerMobile() {
   const { player, isLoading: isLoadingPlayer } = usePlayer();
@@ -43,9 +44,9 @@ function PlayerMobile() {
           width={188}
           height={260}
           src={avatar}
-          className="absolute bottom-0 left-1/3"
+          className="absolute bottom-0 left-1/3 z-0"
         />
-        <div className="flex items-center justify-between relative p-2">
+        <div className="flex items-center justify-between relative p-2 z-20">
           <div className="flex items-center">
             <img src={batteryIcon} className="w-[22px] h-[41px]" />
             <h3
@@ -100,7 +101,7 @@ function PlayerMobile() {
             </div>
           </div>
         </div>
-        <div className="flex flex-1 justify-between p-2">
+        <div className="flex flex-1 justify-between p-2 z-20">
           <div className="flex justify-between flex-col">
             <div className="flex flex-col gap-y-3">
               {Object.entries(player.stats).map(([key, value]) => (
@@ -113,6 +114,10 @@ function PlayerMobile() {
             <GoldBuyContainer />
             <ClaimDailyRewardContainer />
           </div>
+        </div>
+
+        <div className="absolute bottom-[1%] left-[1%] z-30">
+          <MaterialsCardMobile />
         </div>
       </div>
 
