@@ -15,6 +15,8 @@ import lemon from "../../Home/lemon.png";
 import salt from "../../Home/salt.png";
 import chilly from "../../Home/chilly.png";
 import sweet from "../../Home/sweet.png";
+import ErrorModal from "@/Components/ErrorModal";
+import { useState } from "react";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -46,45 +48,65 @@ function QuestDetailsMobile({
   disable: boolean;
 }) {
   const { player } = useFetchPlayer();
-  const { userState, updateUserState } = useUserState(player?.id);
+  const { userState, updateUserStateAsync, isUpdating } = useUserState(
+    player?.id
+  );
+  const [error, setError] = useState<string | null>(null);
 
   // Function to add the quest to user state
-  const addQuestToUserState = (id: string) => {
+  const addQuestToUserState = async (id: string) => {
     if (!player?.id || !userState) return;
 
-    updateUserState({
-      address: player.id,
-      first_slot:
-        slot === 1
-          ? { quest_id: parseInt(id) }
-          : userState.first_slot
-          ? userState.first_slot
-          : { quest_id: null },
-      second_slot:
-        slot === 2
-          ? { quest_id: parseInt(id) }
-          : userState.second_slot
-          ? userState.second_slot
-          : { quest_id: null },
-      third_slot:
-        slot === 3
-          ? { quest_id: parseInt(id) }
-          : userState.third_slot
-          ? userState.third_slot
-          : { quest_id: null },
-    });
+    try {
+      await updateUserStateAsync({
+        address: player.id,
+        first_slot:
+          slot === 1
+            ? { quest_id: parseInt(id) }
+            : userState.first_slot
+            ? userState.first_slot
+            : { quest_id: null },
+        second_slot:
+          slot === 2
+            ? { quest_id: parseInt(id) }
+            : userState.second_slot
+            ? userState.second_slot
+            : { quest_id: null },
+        third_slot:
+          slot === 3
+            ? { quest_id: parseInt(id) }
+            : userState.third_slot
+            ? userState.third_slot
+            : { quest_id: null },
+      });
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : "Failed to add quest to slot"
+      );
+    }
   };
 
   const quest = quests.find((q) => q.quest_id === questId);
 
   // Handler that saves the quest then starts the quest
-  const addToSlot = () => {
-    addQuestToUserState(questId);
-    onClose();
+  const addToSlot = async () => {
+    await addQuestToUserState(questId);
+    if (!error) {
+      onClose();
+    }
   };
+
+  // Check if button should be disabled
+  const isButtonDisabled = disable || isUpdating;
 
   return (
     <div className="px-4 h-screen overflow-y-scroll">
+      <ErrorModal
+        error={error || ""}
+        isOpen={!!error}
+        closeModal={() => setError(null)}
+        zIndex={1000}
+      />
       <div className="flex justify-between w-[300px]">
         <div className="pt-4" onClick={goBack || onClose}>
           <GoBackButton />
@@ -182,17 +204,22 @@ function QuestDetailsMobile({
         <div
           className={` p-3 rounded-lg my-3 border-[2px] border-pip-yellow-dark
 					  ${
-              disable
+              isButtonDisabled
                 ? "bg-pip-gray-200 cursor-not-allowed"
                 : `${Events.Hover} hover:bg-pip-yellow-tint bg-pip-yellow-base`
             }`}
-          onClick={disable ? undefined : addToSlot}
+          onClick={isButtonDisabled ? undefined : addToSlot}
         >
-          <p
-            className={`${Fonts.pip.h3.bold} text-pip-yellow-dark text-center`}
-          >
-            Add to quest slot
-          </p>
+          <div className="flex items-center justify-center gap-2">
+            {isUpdating && (
+              <div className="w-4 h-4 border-2 border-pip-yellow-dark border-t-transparent rounded-full animate-spin"></div>
+            )}
+            <p
+              className={`${Fonts.pip.h3.bold} text-pip-yellow-dark text-center`}
+            >
+              {isUpdating ? "Adding..." : "Add to quest slot"}
+            </p>
+          </div>
         </div>
 
         <svg
