@@ -18,7 +18,7 @@ import tileDarkRedPortalImg from "@/Pages/Tower/red_portal_dark.png";
 import boardBearImg from "@/Pages/Tower/board_bear.png";
 import blockImg from "@/Pages/Tower/block.png";
 import background from "@/Pages/Home/background_mobile.png";
-import avatar from "@/Pages/Home/bear_mobile.png";
+import avatar from "@/Pages/Home/bear.png";
 import focusIcon from "@/Pages/Home/focus-icon.png";
 import bigCoin from "@/Pages/Home/big-coin.png";
 import lemon from "@/Pages/Home/lemon.png";

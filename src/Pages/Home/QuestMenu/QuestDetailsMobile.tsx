@@ -84,13 +84,13 @@ function QuestDetailsMobile({
   };
 
   return (
-    <div className="pt-4 px-4 h-screen overflow-y-scroll">
+    <div className="px-4 h-screen overflow-y-scroll">
       <div className="flex justify-between w-[300px]">
-        <div className="" onClick={goBack || onClose}>
+        <div className="pt-4" onClick={goBack || onClose}>
           <GoBackButton />
         </div>
         {quest && (
-          <div className="justify-center w-full flex mt-5">
+          <div className="justify-center w-full flex mt-1">
             <h1 className={`${Fonts.pip.super_cartoon.h2} text-center`}>
               {quest.name}
             </h1>
@@ -103,11 +103,11 @@ function QuestDetailsMobile({
           {quest &&
             Object.entries(quest.rewards.fields).map(([key, value]) => (
               <div
-                className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[138px] h-[175px] p-2"
+                className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[100px] h-[120px] p-2"
                 key={key}
               >
                 <div
-                  className={`h-[120px] flex justify-center items-center rounded-lg bg-pip-rose-tint mb-2 ${
+                  className={`h-[80px] flex justify-center items-center rounded-lg bg-pip-rose-tint mb-2 ${
                     rewardsStyles[key as keyof typeof rewardsStyles]?.bg
                   }`}
                 >
@@ -121,9 +121,9 @@ function QuestDetailsMobile({
                     WebkitTextStrokeWidth: "2px",
                     WebkitTextStrokeColor: "#FFF",
                   }}
-                  className={`${Fonts.pip.super_cartoon.h4} [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
+                  className={`font-super-comic text-nowrap [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
                 >
-                  + {value}
+                  +{value}
                   {key}
                 </div>
               </div>
@@ -131,20 +131,20 @@ function QuestDetailsMobile({
         </div>
       </div>
 
-      <div className="mt-3 w-full gap-y-1 flex flex-col items-center">
-        <h2 className={Fonts.pip.h3.bold}>Requirements</h2>
-        <div className="flex flex-wrap gap-3 mt-1">
+      <div className="mt-5 w-full gap-y-1 flex flex-col items-center">
+        <h2 className={"font-funnel-bold text-xl my-2"}>Requirements</h2>
+        <div className="flex flex-wrap gap-5 mt-1">
           {quest &&
             Object.entries(quest.requirements.fields).map(
               ([key, value], index) => (
                 <>
                   {Number(value) > 1 && (
                     <div
-                      className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[148px] h-[175px] p-2"
+                      className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[100px] h-[120px] p-2"
                       key={index}
                     >
                       <div
-                        className={`h-[120px] flex justify-center items-center rounded-lg  mb-2 ${
+                        className={`h-[100px] flex justify-center items-center rounded-lg  mb-2 ${
                           requirementStyles[
                             key as keyof typeof requirementStyles
                           ]?.bg
@@ -164,10 +164,10 @@ function QuestDetailsMobile({
                           WebkitTextStrokeWidth: "2px",
                           WebkitTextStrokeColor: "#FFF",
                         }}
-                        className={`${Fonts.pip.super_cartoon.h4} text-lg justify-center
+                        className={`font-super-comic justify-center text-nowrap
 												 [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
                       >
-                        + {value}
+                        +{value}
                         {key}
                       </div>
                     </div>
@@ -178,7 +178,7 @@ function QuestDetailsMobile({
         </div>
       </div>
 
-      <div className="relative  self-end">
+      <div className="relative  self-end mt-10">
         <div
           className={` p-3 rounded-lg my-3 border-[2px] border-pip-yellow-dark
 					  ${

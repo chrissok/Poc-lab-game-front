@@ -91,7 +91,7 @@ function QuestMenuMobile({
           <div className="bg-pip-gray-100 py-2 px-6">
             <h2 className={`${Fonts.pip.h3.bold}`}>Available</h2>
           </div>
-          <div className="overflow-y-scroll h-[270px]">
+          <div className="overflow-y-scroll h-fit">
             <div className="grid grid-cols-2 ssm:grid-cols-3 sm-md:grid-cols-4 gap-2 p-5">
               {availableQuests.map((quest) => (
                 <QuestItemMobile
