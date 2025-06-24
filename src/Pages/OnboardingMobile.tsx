@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Spinner from "@/Components/Spinner";
 import onboardingImg1 from "./onboarding-1.png";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { useCurrentAccount } from "@mysten/dapp-kit";
@@ -18,8 +17,8 @@ import tileLightRedPortalImg from "@/Pages/Tower/red_portal_light.png";
 import tileDarkRedPortalImg from "@/Pages/Tower/red_portal_dark.png";
 import boardBearImg from "@/Pages/Tower/board_bear.png";
 import blockImg from "@/Pages/Tower/block.png";
-import background from "@/Pages/Home/background.png";
-import avatar from "@/Pages/Home/bear.png";
+import background from "@/Pages/Home/background_mobile.png";
+import avatar from "@/Pages/Home/bear_mobile.png";
 import focusIcon from "@/Pages/Home/focus-icon.png";
 import bigCoin from "@/Pages/Home/big-coin.png";
 import lemon from "@/Pages/Home/lemon.png";
@@ -95,9 +94,6 @@ function OnboardingMobile({
         isOpen={error !== ""}
         error={error}
       />
-      <div className="absolute left-[49%] bottom-1/2">
-        {loading && <Spinner />}
-      </div>
       <div className="flex">
         <div className="w-full relative flex-col">
           <img
