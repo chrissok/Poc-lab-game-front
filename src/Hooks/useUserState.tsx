@@ -34,7 +34,7 @@ function useUserState(userId?: string) {
     error: updateError,
   } = useMutation({
     mutationFn: (userState: UserStateData) => postUserState(userState),
-    onSuccess: (data, variables) => {
+    onSuccess: (variables) => {
       // Invalidate and refetch user state data
       queryClient.invalidateQueries({
         queryKey: ["userState", variables.address],
