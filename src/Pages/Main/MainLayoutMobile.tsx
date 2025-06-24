@@ -6,20 +6,13 @@ import { PlayerProvider } from "@/Contexts/PlayerContext";
 import TopNavBarMobile from "./TopNavBarMobile";
 import OnboardingMobile from "../OnboardingMobile";
 import { useState } from "react";
-import LoadingScreen from "@/Components/LoadingScreen";
 
 const MainLayoutMobile: React.FC = () => {
-  const { isLoading } = useFetchPlayer();
+  const { player } = useFetchPlayer();
   const [closeOnboarding, setCloseOnboarding] = useState(false);
-
-  // Show loading screen while fetching player data after onboarding
-  if (closeOnboarding && isLoading) {
-    return <LoadingScreen progress={50} />;
-  }
-
   return (
     <>
-      {closeOnboarding ? (
+      {player && closeOnboarding && (
         <PlayerProvider>
           <Router>
             <TopNavBarMobile />
@@ -39,7 +32,8 @@ const MainLayoutMobile: React.FC = () => {
             </div>
           </Router>
         </PlayerProvider>
-      ) : (
+      )}
+      {!closeOnboarding && (
         <OnboardingMobile setCloseOnboarding={setCloseOnboarding} />
       )}
     </>
