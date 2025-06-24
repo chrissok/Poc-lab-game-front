@@ -3,11 +3,17 @@ import { useSignTransaction, useSuiClient } from "@mysten/dapp-kit";
 import { goldManagerId, claimReceiptStruct } from "@/smartContractInterface";
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useFetchPlayer from "./useFetchPlayer";
+import useUserState from "./useUserState";
 
-function useClaimReceipt(receiptId: string) {
+function useClaimReceipt(receiptId: string, slot?: number) {
   const client = useSuiClient();
   const { player } = useFetchPlayer();
   const { mutateAsync: signTransaction } = useSignTransaction();
+  const {
+    updateUserStateAsync,
+    userState,
+    refetch: refetchUserState,
+  } = useUserState(player?.id);
 
   const claimReceipt = async () => {
     try {
@@ -43,7 +49,38 @@ function useClaimReceipt(receiptId: string) {
       console.log("Execution result:", executeResult);
       if (executeResult && executeResult.effects?.deleted) {
         if (typeof window !== "undefined") {
-          // localStorage.removeItem(`${player.id}_quest_slot_${slot}_receipt_id`);
+          // Update user state to set receipt_id to null for the slot
+          if (slot && userState) {
+            const getSlotKey = (slotNumber: number): string => {
+              switch (slotNumber) {
+                case 1:
+                  return "first_slot";
+                case 2:
+                  return "second_slot";
+                case 3:
+                  return "third_slot";
+                default:
+                  return "first_slot";
+              }
+            };
+
+            const slotKey = getSlotKey(slot);
+            const currentSlotData = userState[
+              slotKey as keyof typeof userState
+            ] as { quest_id: number | null; receipt_id?: string | null };
+
+            await updateUserStateAsync({
+              address: player.id,
+              first_slot: userState.first_slot,
+              second_slot: userState.second_slot,
+              third_slot: userState.third_slot,
+              [slotKey]: {
+                quest_id: currentSlotData.quest_id,
+                receipt_id: null,
+              },
+            });
+            await refetchUserState();
+          }
           return true;
         }
       }

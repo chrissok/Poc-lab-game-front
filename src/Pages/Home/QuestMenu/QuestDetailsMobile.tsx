@@ -7,6 +7,7 @@ import xpIcon from "./flame.png";
 import diceIcon from "./dice.png";
 import { tw } from "@/Utils/tailwindIntel";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import useUserState from "@/Hooks/useUserState";
 import focusBig from "./focus-big.png";
 import diamond from "../LevelUp/diamond.png";
 import bigBattery from "./big-battery.png";
@@ -45,19 +46,40 @@ function QuestDetailsMobile({
   disable: boolean;
 }) {
   const { player } = useFetchPlayer();
+  const { userState, updateUserState } = useUserState(player?.id);
 
-  // Function to add the quest to local storage storage
-  const addQuestToLocalStorage = (id: string) => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem(`${player?.id}_quest_slot_${slot}`, id);
-    }
+  // Function to add the quest to user state
+  const addQuestToUserState = (id: string) => {
+    if (!player?.id || !userState) return;
+
+    updateUserState({
+      address: player.id,
+      first_slot:
+        slot === 1
+          ? { quest_id: parseInt(id) }
+          : userState.first_slot
+          ? userState.first_slot
+          : { quest_id: null },
+      second_slot:
+        slot === 2
+          ? { quest_id: parseInt(id) }
+          : userState.second_slot
+          ? userState.second_slot
+          : { quest_id: null },
+      third_slot:
+        slot === 3
+          ? { quest_id: parseInt(id) }
+          : userState.third_slot
+          ? userState.third_slot
+          : { quest_id: null },
+    });
   };
 
   const quest = quests.find((q) => q.quest_id === questId);
 
   // Handler that saves the quest then starts the quest
   const addToSlot = () => {
-    addQuestToLocalStorage(questId);
+    addQuestToUserState(questId);
     onClose();
   };
 

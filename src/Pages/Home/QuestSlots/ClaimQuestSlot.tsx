@@ -10,6 +10,7 @@ import Modal from "@/Components/Modal";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { tw } from "@/Utils/tailwindIntel";
 import useGold from "@/Hooks/useGold";
+import useReceipt from "@/Hooks/useReceipt";
 
 const ClaimQuestSlot = ({
   slot,
@@ -20,7 +21,7 @@ const ClaimQuestSlot = ({
   receiptId: string;
   questId: string;
 }) => {
-  const { claimReceipt } = useClaimReceipt(receiptId);
+  const { claimReceipt } = useClaimReceipt(receiptId, slot);
 
   const isMobile = useWindowWidth();
 
@@ -46,15 +47,15 @@ export default ClaimQuestSlot;
 function DesktopSlot({
   claimReceipt,
   quest,
-  slot,
 }: {
   claimReceipt: () => Promise<true | undefined>;
   slot: number;
   quest: Quest | undefined;
 }) {
   const [openModal, setOpenModal] = useState(false);
-  const { player, refetch } = useFetchPlayer();
+  const { refetch } = useFetchPlayer();
   const { refetch: refetchGold } = useGold();
+  const { refetch: refetchReceipt } = useReceipt();
 
   const handleClaim = async () => {
     try {
@@ -62,7 +63,7 @@ function DesktopSlot({
       if (response) {
         setOpenModal(true);
       }
-      await Promise.all([refetch(), refetchGold()]);
+      await Promise.all([refetch(), refetchGold(), refetchReceipt()]);
     } catch (error) {
       console.log(error);
     }
@@ -88,9 +89,6 @@ function DesktopSlot({
       </div>
       <Modal
         closeModal={async () => {
-          localStorage.removeItem(
-            `${player?.id}_quest_slot_${slot}_receipt_id`
-          );
           setOpenModal(false);
           await refetch();
           await refetchGold();
@@ -103,9 +101,6 @@ function DesktopSlot({
           <AnimationModal
             questItem={quest}
             onClose={async () => {
-              localStorage.removeItem(
-                `${player?.id}_quest_slot_${slot}_receipt_id`
-              );
               await refetch();
               await refetchGold();
             }}
@@ -119,14 +114,14 @@ function DesktopSlot({
 function MobileSlot({
   claimReceipt,
   quest,
-  slot,
 }: {
   claimReceipt: () => Promise<true | undefined>;
   quest: Quest | undefined;
   slot: number;
 }) {
   const [openModal, setOpenModal] = useState(false);
-  const { player, refetch } = useFetchPlayer();
+  const { refetch } = useFetchPlayer();
+  const { refetch: refetchReceipt } = useReceipt();
 
   const handleClaim = async () => {
     try {
@@ -162,9 +157,7 @@ function MobileSlot({
       <Modal
         closeModal={async () => {
           setOpenModal(false);
-          localStorage.removeItem(
-            `${player?.id}_quest_slot_${slot}_receipt_id`
-          );
+          await refetchReceipt();
         }}
         isOpen={openModal}
       >
@@ -172,9 +165,7 @@ function MobileSlot({
           <AnimationModal
             questItem={quest}
             onClose={async () => {
-              localStorage.removeItem(
-                `${player?.id}_quest_slot_${slot}_receipt_id`
-              );
+              await refetchReceipt();
             }}
           />
         )}

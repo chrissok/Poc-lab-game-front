@@ -1,7 +1,6 @@
-import { useState, useEffect } from "react";
-import useReceipt from "@/Hooks/useReceipt";
 import QuestStateHandler from "./QuestStateHandler";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
+import useUserState from "@/Hooks/useUserState";
 
 function QuestSlot({
   slot,
@@ -10,61 +9,51 @@ function QuestSlot({
   slot: number;
   allSlotsEmpty: boolean;
 }) {
-  const { receipts } = useReceipt();
   const { player } = useFetchPlayer();
+  const { userState } = useUserState(player?.id);
 
-  const questSlotKey = `${player?.id}_quest_slot_${slot}`;
-  const questSlotReceiptKey = `${player?.id}_quest_slot_${slot}_receipt_id`;
+  // Get quest ID and receipt ID from user state based on slot
+  const getQuestDataFromSlot = (
+    slotNumber: number
+  ): { questId?: string; receiptId?: string } => {
+    if (!userState) return {};
 
-  const [storedQuest, setStoredQuest] = useState(() =>
-    localStorage.getItem(questSlotKey)
-  );
-  const [storedReceiptId, setStoredReceiptId] = useState(() =>
-    localStorage.getItem(questSlotReceiptKey)
-  );
+    let questId: number | null;
+    let receiptId: string | null | undefined;
 
-  useEffect(() => {
-    const checkStorage = () => {
-      const newStoredQuest = localStorage.getItem(questSlotKey);
-      const newStoredReceiptId = localStorage.getItem(questSlotReceiptKey);
+    switch (slotNumber) {
+      case 1:
+        questId = userState.first_slot?.quest_id;
+        receiptId = userState.first_slot?.receipt_id;
+        break;
+      case 2:
+        questId = userState.second_slot?.quest_id;
+        receiptId = userState.second_slot?.receipt_id;
+        break;
+      case 3:
+        questId = userState.third_slot?.quest_id;
+        receiptId = userState.third_slot?.receipt_id;
+        break;
+      default:
+        return {};
+    }
 
-      setStoredQuest((prev) => {
-        if (prev !== newStoredQuest) {
-          console.log(`Quest changed: ${prev} → ${newStoredQuest}`);
-        }
-        return newStoredQuest;
-      });
-
-      setStoredReceiptId((prev) => {
-        if (prev !== newStoredReceiptId) {
-          console.log(`Receipt changed: ${prev} → ${newStoredReceiptId}`);
-        }
-        return newStoredReceiptId;
-      });
+    // Convert number to string, return undefined if null
+    return {
+      questId: questId !== null ? questId.toString() : undefined,
+      receiptId: receiptId !== null ? receiptId : undefined,
     };
+  };
 
-    checkStorage(); // Run immediately
-    const interval = setInterval(checkStorage, 1000); // Check every second
-
-    return () => clearInterval(interval);
-  }, [questSlotKey, questSlotReceiptKey]); // Removed storedQuest and storedReceiptId to avoid stale state issues
-
-  const questReceipt = receipts?.find(
-    (receipt) => receipt?.id.id === storedReceiptId
-  );
-
-  const currentTime = Date.now();
-  const isQuestCompleted =
-    questReceipt &&
-    currentTime >= questReceipt.timestamp + questReceipt.duration;
+  const { questId, receiptId } = getQuestDataFromSlot(slot);
 
   return (
     <>
       <QuestStateHandler
-        isQuestCompleted={isQuestCompleted ? isQuestCompleted : false}
+        isQuestCompleted={false}
         slot={slot}
-        questId={storedQuest || undefined}
-        receiptId={storedReceiptId || undefined}
+        questId={questId}
+        receiptId={receiptId}
         allSlotsEmpty={allSlotsEmpty}
       />
     </>

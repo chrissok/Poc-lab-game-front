@@ -115,7 +115,10 @@ function Player() {
       <div className="absolute bottom-5 left-[35%] [@media(min-resolution:1.25dppx)]:scale-[85%]">
         <QuestSlots />
       </div>
-      <div className="absolute bottom-5 right-[1%] [@media(min-resolution:1.25dppx)]:scale-[85%]">
+      <div
+        className="absolute bottom-5 right-[1%] [@media(min-resolution:1.25dppx)]:scale-[85%] 
+			[@media(min-resolution:1.25dppx)]:left-[13%] [@media(min-resolution:1.25dppx)]:bottom-[3%]"
+      >
         <MaterialsCard />
       </div>
     </div>
