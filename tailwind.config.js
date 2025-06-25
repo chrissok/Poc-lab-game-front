@@ -18,6 +18,9 @@ export default {
 				'xs': '375px',
 				'ssm': '450px',
 				'sm-md': '700px',
+				'safari': {'raw': '@supports (-webkit-appearance: none)'},
+				'safari-ios': {'raw': '@supports (-webkit-touch-callout: none)'},
+				'safari-mac': {'raw': '@supports (-webkit-appearance: none) and (not (color: initial))'},
 			},
 			fontFamily: {
 				'circular': ['Circular', 'sans-serif'],

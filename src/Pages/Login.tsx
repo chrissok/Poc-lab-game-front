@@ -47,10 +47,10 @@ const Login: React.FC = () => {
       <div className="relative flex justify-center items-center w-full">
         <img
           ref={logoRef}
-          className={`max-w-[640px] w-[90vw] h-auto object-cover [@media(min-resolution:1.25dppx)]:max-w-[480px] ${
+          className={`max-w-[640px] w-[90vw] h-auto object-cover [@media(min-resolution:1.25dppx)]:max-w-[480px] safari:max-w-[520px] ${
             isMobile
-              ? "[@media(min-resolution:1.25dppx)]:w-[190px]"
-              : "[@media(min-resolution:1.25dppx)]:w-[15vw]"
+              ? "[@media(min-resolution:1.25dppx)]:w-[190px] safari:w-[85vw]"
+              : "[@media(min-resolution:1.25dppx)]:w-[15vw] safari:w-[12vw]"
           }`}
           src={logo}
           alt="Game Logo"
