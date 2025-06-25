@@ -86,7 +86,7 @@ function NavBar({ routes }: { routes: Route[] }) {
       <Modal
         isOpen={openProfile}
         closeModal={() => setOpenProfile(false)}
-        wrapperStyle="w-[480px] h-[580px] bg-white rounded-xl"
+        wrapperStyle="w-[480px] h-[600px] bg-white rounded-xl"
       >
         <Settings />
       </Modal>

@@ -6,18 +6,25 @@ import bg from "./quest-card.png";
 function QuestItem({
   onClick,
   questId,
+  img,
 }: {
   onClick?: VoidFunction;
   questId?: string;
+  img?: string;
 }) {
   const quest = quests.find((q) => q.quest_id === questId);
   return (
     <div
-      className="flex flex-col gap-y-3 w-[213px] h-[223px] border-[2px] border-[#EFEFEF] 
+      className="flex flex-col gap-y-3 w-[213px] h-[223px] border-[4px] border-[#000] 
 		rounded-xl items-center justify-center p-5 relative"
     >
-      <img className="absolute w-full h-full z-0" src={bg} />
-      <p className={`${Fonts.pip.super_cartoon.h4} h-[63px] text-center z-10`}>
+      <img
+        className="absolute w-full h-full z-0 rounded-lg object-cover"
+        src={img || bg}
+      />
+      <p
+        className={`${Fonts.pip.super_cartoon.h4} h-fit text-center z-10 bg-white/70 p-3 rounded-lg backdrop-blur-sm border-[2px] border-[#000]`}
+      >
         {quest?.name}
       </p>
       <div
@@ -77,10 +84,28 @@ function QuestItem({
       </div>
       <div className="z-10">
         {quest?.quest_type === "instant" && (
-          <p className={`${Fonts.pip.caption.medium}`}>Instant earning</p>
+          <p
+            className={`font-super-comic text-white text-center`}
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "1px",
+              WebkitTextStrokeColor: "#000",
+            }}
+          >
+            Instant earning
+          </p>
         )}
         {quest?.quest_type === "timed" && (
-          <p className={`${Fonts.pip.caption.medium}`}>Timed</p>
+          <p
+            className={`font-super-comic text-white`}
+            style={{
+              textShadow: "0px 1px 0px #000",
+              WebkitTextStrokeWidth: "1px",
+              WebkitTextStrokeColor: "#000",
+            }}
+          >
+            Timed
+          </p>
         )}
       </div>
     </div>

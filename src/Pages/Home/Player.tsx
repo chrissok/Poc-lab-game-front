@@ -85,8 +85,8 @@ function Player() {
         <div className="flex-col [@media(min-resolution:1.25dppx)]:scale-[85%] [@media(min-resolution:1.25dppx)]:mt-[-40px]">
           <GoldBuyContainer />
           <div
-            className="h-20 rounded-lg py-4 px-2 cursor-pointer my-4 flex flex-col justify-center group items-start
-             bg-gradient-to-b from-blue-500  to-blue-200 border-[2px] border-blue-800
+            className="h-20 rounded-3xl py-4 px-2 cursor-pointer my-4 flex flex-col justify-center group items-start
+             bg-[#4979F1] border-[6px] border-blue-700 relative
              hover:scale-[1.03] hover:brightness-110 transition-all duration-600"
             onClick={() =>
               window.open(
@@ -96,6 +96,7 @@ function Player() {
               )
             }
           >
+            {/* <div className="absolute rounded-t-[170px] h-[10px] bg-[#3b67d4] top-0 w-[96%] left-[3px]"></div> */}
             <p
               className="font-super-comic text-xl text-white w-full text-center group-hover:scale-[1.10] transition-all duration-600"
               style={{
@@ -107,19 +108,16 @@ function Player() {
               Buy SUI
             </p>
           </div>
-          <div className="flex flex-col gap-y-4  h-full">
+          <div className="flex flex-col gap-y-4 items-end">
             <ClaimDailyRewardContainer />
+            <div className="w-24 h-24 [@media(min-resolution:1.25dppx)]:scale-[85%]">
+              <MaterialsCard />
+            </div>
           </div>
         </div>
       </div>
       <div className="absolute bottom-5 left-[35%] [@media(min-resolution:1.25dppx)]:scale-[85%]">
         <QuestSlots />
-      </div>
-      <div
-        className="absolute bottom-5 right-[1%] [@media(min-resolution:1.25dppx)]:scale-[85%] 
-			[@media(min-resolution:1.25dppx)]:left-[13%] [@media(min-resolution:1.25dppx)]:bottom-[3%] w-fit"
-      >
-        <MaterialsCard />
       </div>
     </div>
   );

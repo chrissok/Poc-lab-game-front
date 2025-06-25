@@ -96,6 +96,7 @@ function QuestMenu({
               <div className="grid grid-cols-3 gap-2 mt-2 p-5">
                 {availableQuests.map((quest) => (
                   <QuestItem
+                    img={quest.img}
                     questId={quest.quest_id}
                     key={quest.quest_id}
                     onClick={() => {
@@ -117,6 +118,7 @@ function QuestMenu({
                   <QuestItem
                     questId={quest.quest_id}
                     key={quest.quest_id}
+                    img={quest.img}
                     onClick={() => {
                       setOpenQuest(true);
                       if (quest) {

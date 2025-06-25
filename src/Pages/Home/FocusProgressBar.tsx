@@ -29,6 +29,7 @@ function FocusProgressBar() {
           />
           {/* Empty background */}
           <div className="w-full h-full bg-[#F8E4FF] rounded-[100px]" />
+
           <div className="absolute top-0 left-[35px]">
             <svg
               width="71"
@@ -103,6 +104,10 @@ function FocusProgressBar() {
       >
         <p className="font-super-comic text-xl text-center py-4 border-b-[1px]">
           Buy Focus
+        </p>
+        <p className="text-sm text-center font-funnel-medium p-4">
+          Invest Focus for larger payouts. Takes real-world time to complete but
+          offers valuable rewards!
         </p>
         <div className="bg-[rgba(239,_248,_255,_1)] py-2">
           <div className="flex flex-col w-fit mx-auto">

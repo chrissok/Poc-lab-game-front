@@ -20,7 +20,7 @@ function TopNavBarMobile() {
       <Modal
         isOpen={openProfile}
         closeModal={() => setOpenProfile(false)}
-        wrapperStyle="w-[350px] h-[550px] bg-white rounded-xl"
+        wrapperStyle="w-[350px] h-[580px] bg-white rounded-xl"
       >
         <Settings />
       </Modal>

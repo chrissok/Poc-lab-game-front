@@ -1,3 +1,21 @@
+// Image imports for quest cards
+import BearlyEscaped from "../Pages/Home/QuestMenu/quest_cards/Bearly escaped.png";
+import Honeypot from "../Pages/Home/QuestMenu/quest_cards/Honeypot.png";
+import PipsTreasureHunt from "../Pages/Home/QuestMenu/quest_cards/pip hunter.png";
+import PawsOfDestiny from "../Pages/Home/QuestMenu/quest_cards/pip fight mode for mininions.png";
+import ClawsOfCourage from "../Pages/Home/QuestMenu/quest_cards/Claws of Courage.png";
+import HoneyHeist from "../Pages/Home/QuestMenu/quest_cards/Honey Heist.png";
+import MaoMaosCurse from "../Pages/Home/QuestMenu/quest_cards/Mao Mao Snare.png";
+import MaoMaosHollow from "../Pages/Home/QuestMenu/quest_cards/MaoMao.png";
+import HoneyDreams from "../Pages/Home/QuestMenu/quest_cards/Honey dreams.png";
+import FindLola from "../Pages/Home/QuestMenu/quest_cards/Find lola.png";
+import MaoMaosSecret from "../Pages/Home/QuestMenu/quest_cards/MaoMao2.png";
+import GuardianOfBearClan from "../Pages/Home/QuestMenu/quest_cards/lola trapped.png";
+import BearNecessities from "../Pages/Home/QuestMenu/quest_cards/lost lola2.png";
+import ClawmarkRiseOfAlpha from "../Pages/Home/QuestMenu/quest_cards/mao Mao duel .png";
+import SpiritQuest from "../Pages/Home/QuestMenu/quest_cards/Lola.png";
+import LegendOfMaoMao from "../Pages/Home/QuestMenu/quest_cards/Lola2.png";
+
 type QuestRequirements = {
   fields: {
     energy: string;
@@ -26,6 +44,7 @@ export type Quest = {
   quest_id: string;
   name: string;
   description: string;
+  img: string;
 };
 
 export const quests: Quest[] = [
@@ -35,6 +54,7 @@ export const quests: Quest[] = [
     duration: "0",
     quest_type: "instant",
     description: "Fight your way past the bee swarm!",
+    img: BearlyEscaped,
     requirements: {
       fields: {
         energy: "20",
@@ -60,6 +80,7 @@ export const quests: Quest[] = [
     duration: "3600000",
     quest_type: "timed",
     description: "Find some honey and snacks for a Teddy Bear's picnic",
+    img: Honeypot,
     requirements: {
       fields: {
         energy: "0",
@@ -85,6 +106,7 @@ export const quests: Quest[] = [
     duration: "7200000",
     quest_type: "timed",
     description: "Gather supplies to build shelter",
+    img: PipsTreasureHunt,
     requirements: {
       fields: {
         energy: "0",
@@ -109,7 +131,8 @@ export const quests: Quest[] = [
     quest_id: "4",
     duration: "0",
     quest_type: "instant",
-    description: "Paw against Paw. Fight Trixie's minion",
+    description: "Paw against Paw. Fight Mao Mao's minion",
+    img: PawsOfDestiny,
     requirements: {
       fields: {
         energy: "30",
@@ -135,6 +158,7 @@ export const quests: Quest[] = [
     duration: "21600000",
     quest_type: "timed",
     description: "Pip fell down a ditch. Claw your way out!",
+    img: ClawsOfCourage,
     requirements: {
       fields: {
         energy: "0",
@@ -155,12 +179,13 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "Honey Heist: Pip's Big Adventure",
+    name: "Honey Heist",
     quest_id: "6",
     duration: "0",
     quest_type: "instant",
     description:
       "Break into the honey shack and gather as many honey pots as you can!",
+    img: HoneyHeist,
     requirements: {
       fields: {
         energy: "40",
@@ -181,11 +206,12 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "Trixie's Curse",
+    name: "Mao Mao's Curse",
     quest_id: "7",
     duration: "0",
     quest_type: "instant",
-    description: "Trixie caugh you in a snare. Fight your way out!",
+    description: "Mao Mao caugh you in a snare. Fight your way out!",
+    img: MaoMaosCurse,
     requirements: {
       fields: {
         energy: "50",
@@ -206,12 +232,13 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "Trixie's Hollow (A Dark Tale)",
+    name: "Mao Mao's Hollow",
     quest_id: "8",
     duration: "14400000",
     quest_type: "timed",
     description:
-      "Explore Trixie's lair. Gather information about her and her weaknesses.",
+      "Explore Mao Mao's lair. Gather information about her and her weaknesses.",
+    img: MaoMaosHollow,
     requirements: {
       fields: {
         energy: "0",
@@ -232,12 +259,13 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "Honey Dreams: A Bear's Tale",
+    name: "Honey Dreams",
     quest_id: "9",
     duration: "18000000",
     quest_type: "timed",
     description:
       "Pip's dreams brings them to a time of the past. Pip learns about their ancestors and what magic they hold.",
+    img: HoneyDreams,
     requirements: {
       fields: {
         energy: "0",
@@ -258,12 +286,13 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "Picnic Panic: Find Lola",
+    name: "Picnic Panic",
     quest_id: "10",
     duration: "28800000",
     quest_type: "timed",
     description:
       "Lola was suppose to meet you for a picnic but she's lost! Find her before the day is up!",
+    img: FindLola,
     requirements: {
       fields: {
         energy: "0",
@@ -284,12 +313,13 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "Trixie's Secret",
+    name: "Mao Mao's Secret",
     quest_id: "11",
     duration: "0",
     quest_type: "instant",
     description:
-      "Fight the cave spiders to gain Trixie's Journal. That info might help you on your quest!",
+      "Fight the cave spiders to gain Mao Mao's Journal. That info might help you on your quest!",
+    img: MaoMaosSecret,
     requirements: {
       fields: {
         energy: "60",
@@ -315,7 +345,8 @@ export const quests: Quest[] = [
     duration: "14400000",
     quest_type: "timed",
     description:
-      "Send out a message to your fellow bears! All must join together to battle Trixie to save Lola!",
+      "Send out a message to your fellow bears! All must join together to battle Mao Mao to save Lola!",
+    img: GuardianOfBearClan,
     requirements: {
       fields: {
         energy: "0",
@@ -341,6 +372,7 @@ export const quests: Quest[] = [
     duration: "0",
     quest_type: "instant",
     description: "Chest Found! Break it open and find what's inside",
+    img: BearNecessities,
     requirements: {
       fields: {
         energy: "60",
@@ -361,12 +393,13 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "Clawmark: Rise of the Alpha",
+    name: "Rise of the Alpha",
     quest_id: "14",
     duration: "43200000",
     quest_type: "timed",
     description:
-      "Gather your clan together to take on the final battle against Trixie",
+      "Gather your clan together to take on the final battle against Mao Mao",
+    img: ClawmarkRiseOfAlpha,
     requirements: {
       fields: {
         energy: "0",
@@ -393,6 +426,7 @@ export const quests: Quest[] = [
     quest_type: "timed",
     description:
       "Reach the pinacle of enlightenment! Spend 24hrs meditating to level up for the final battle!",
+    img: SpiritQuest,
     requirements: {
       fields: {
         energy: "0",
@@ -413,12 +447,13 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "The Legend of Trixie",
+    name: "The Legend of Mao Mao",
     quest_id: "16",
     duration: "86400000",
     quest_type: "timed",
     description:
-      "Trixie challenges you to a duel. Who will walk away victorious",
+      "Mao Mao challenges you to a duel. Who will walk away victorious",
+    img: LegendOfMaoMao,
     requirements: {
       fields: {
         energy: "0",

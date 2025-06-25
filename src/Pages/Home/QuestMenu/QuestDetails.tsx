@@ -7,7 +7,6 @@ import lemon from "../../Home/lemon.png";
 import salt from "../../Home/salt.png";
 import chilly from "../../Home/chilly.png";
 import sweet from "../../Home/sweet.png";
-import questBg from "./quest-header.png";
 import xpIcon from "./flame.png";
 import diceIcon from "./dice.png";
 import focusBig from "./focus-big.png";
@@ -129,10 +128,9 @@ function QuestDetails({
         {quest && (
           <div className="relative w-full max-h-[180px] mt-3 rounded-2xl overflow-hidden flex items-center justify-center">
             <img
-              className="w-full object-cover"
-              src={questBg}
-              style={{ height: "180px" }}
-              alt="quest header"
+              className="w-full h-[180px] object-cover"
+              src={quest.img}
+              alt={`${quest.name} quest`}
             />
             <div
               className="absolute inset-0 flex items-center justify-center px-4"

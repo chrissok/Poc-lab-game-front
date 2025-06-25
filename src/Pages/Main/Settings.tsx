@@ -30,6 +30,9 @@ function Settings() {
           <CopySvg color="black" />
         </button>
       </div>
+      <div className="flex justify-center w-full">
+        <p className="font-super-comic text-xl">Level {player.level}</p>
+      </div>
       <div className="">
         <LevelProgressBar />
       </div>

@@ -105,6 +105,13 @@ function EnergyProgressBar() {
         <p className="font-super-comic text-xl text-center py-4 border-b-[1px]">
           Buy Energy
         </p>
+        <div className="p-4">
+          <p className="text-sm text-center font-funnel-medium">
+            Spend Energy for immediate rewards! Quick completion with higher
+            risk - you might get lucky and get a big reward or you might fumble
+            and end up with scraps!
+          </p>
+        </div>
         <div className="bg-[rgba(239,_248,_255,_1)] py-2">
           <div className="flex flex-col w-fit mx-auto">
             <div className="font-funnel-medium text-pip-dark-400 text-sm">
