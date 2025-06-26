@@ -16,6 +16,7 @@ import { tw } from "@/Utils/tailwindIntel";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import useUserState from "@/Hooks/useUserState";
 import { v4 as uuidv4 } from "uuid";
+import SpinnerSmall from "@/Components/SpinnerSmall";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -49,7 +50,8 @@ function QuestDetails({
   noButton?: boolean;
 }) {
   const { player } = useFetchPlayer();
-  const { userState, updateUserStateAsync } = useUserState(player?.id);
+  const { userState, updateUserStateAsync, refetch, isLoading, isRefetching } =
+    useUserState(player?.id);
 
   // Function to add the quest to user state
   const addQuestToUserState = async (id: string) => {
@@ -86,8 +88,12 @@ function QuestDetails({
   // Handler that saves the quest then starts the quest
   const addToSlot = async () => {
     await addQuestToUserState(questId);
+    await refetch();
     onClose();
   };
+
+  // Check if we're in a loading state
+  const isButtonLoading = isLoading || isRefetching;
 
   return (
     <div className="flex flex-col h-full">
@@ -233,17 +239,20 @@ function QuestDetails({
           <div
             className={` p-3 rounded-lg border-[2px] border-pip-yellow-dark
 					  ${
-              disable
+              disable || isButtonLoading
                 ? "bg-pip-gray-200 cursor-not-allowed"
                 : `${Events.Hover} hover:bg-pip-yellow-tint bg-pip-yellow-base`
             }`}
-            onClick={disable ? undefined : addToSlot}
+            onClick={disable || isButtonLoading ? undefined : addToSlot}
           >
-            <p
-              className={`${Fonts.pip.h3.bold} text-pip-yellow-dark text-center`}
-            >
-              Add to quest slot
-            </p>
+            <div className="flex items-center justify-center gap-2">
+              {isButtonLoading && <SpinnerSmall />}
+              <p
+                className={`${Fonts.pip.h3.bold} text-pip-yellow-dark text-center`}
+              >
+                {isButtonLoading ? "Adding to slot..." : "Add to quest slot"}
+              </p>
+            </div>
           </div>
 
           <svg
