@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Modal from "@/Components/Modal";
 import MaterialsInventoryMobile from "./MaterialsInventoryMobile";
+import chest from "./chest.png";
 
 const MaterialsCardMobile = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -17,21 +18,16 @@ const MaterialsCardMobile = () => {
     <>
       <button
         onClick={handleViewClick}
-        className="w-full py-1 px-1 bg-[#4979F1] rounded-xl border-2 border-blue-700 
+        className="w-[60px] h-[50px] p-2 bg-[#4979F1] rounded-xl border-2 border-blue-700 
         shadow-lg hover:scale-105 hover:brightness-110 transition-all duration-300
         flex items-center justify-center"
         style={{ boxShadow: "0 4px 16px rgba(0,0,0,0.10)" }}
       >
-        <div
-          className="text-[#FFE326] font-bold text-sm font-super-comic w-[99px]"
-          style={{
-            textShadow: "0px 2px 0px #000",
-            WebkitTextStrokeWidth: "0.5px",
-            WebkitTextStrokeColor: "#000",
-          }}
-        >
-          CRAFTING MATERIALS
-        </div>
+        <img
+          src={chest}
+          alt="inventory"
+          className="object-contain z-50 w-full h-full"
+        />
       </button>
 
       <Modal

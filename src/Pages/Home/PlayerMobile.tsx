@@ -17,7 +17,6 @@ import smallCoin from "./small_coin.png";
 import FocusBuyItem from "./FocusBuyItem";
 // import GoldWidgetMobile from "./GoldWidgetMobile";
 import GoldBuyContainer from "./GoldBuyContainer";
-import MaterialsCardMobile from "./MaterialsCardMobile";
 
 function PlayerMobile() {
   const { player, isLoading: isLoadingPlayer } = usePlayer();
@@ -114,10 +113,6 @@ function PlayerMobile() {
             <GoldBuyContainer />
             <ClaimDailyRewardContainer />
           </div>
-        </div>
-
-        <div className="absolute bottom-[1%] left-[1%] z-30">
-          <MaterialsCardMobile />
         </div>
       </div>
 

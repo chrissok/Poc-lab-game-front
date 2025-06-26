@@ -12,7 +12,6 @@ import { Fonts } from "@/TwClassnames/Fonts";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import QuestSlots from "./QuestSlots/QuestSlots";
 import { useNavigate } from "react-router-dom";
-import MaterialsCard from "./MaterialsCard";
 
 function Player() {
   const { player, isLoading: isLoadingPlayer } = useFetchPlayer();
@@ -45,7 +44,7 @@ function Player() {
       />
       <div className="flex items-center justify-between relative mx-6">
         <div className=""></div>
-        <div className="flex items-center gap-16 ml-28">
+        <div className="flex items-center gap-16 ml-24">
           <FocusProgressBar />
           <div className="flex flex-col items-center ">
             <img
@@ -110,9 +109,6 @@ function Player() {
           </div>
           <div className="flex flex-col gap-y-4 items-end">
             <ClaimDailyRewardContainer />
-            <div className="w-24 h-24 [@media(min-resolution:1.25dppx)]:scale-[85%]">
-              <MaterialsCard />
-            </div>
           </div>
         </div>
       </div>

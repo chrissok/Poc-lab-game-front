@@ -208,7 +208,7 @@ const DesktopSlot = ({
       <Modal
         isOpen={openSwapModal}
         closeModal={() => setOpenModal(false)}
-        wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[720px] h-[805px] [@media(min-resolution:1.25dppx)]:scale-[80%]`}
+        wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[940px] h-[905px] [@media(min-resolution:1.25dppx)]:scale-[80%]`}
       >
         <QuestMenu
           slot={slot}

@@ -8,6 +8,7 @@ import { useState } from "react";
 import Modal from "@/Components/Modal";
 import Settings from "./Settings";
 import Rules from "./Rules";
+import MaterialsCard from "@/Pages/Home/MaterialsCard";
 
 function NavBar({ routes }: { routes: Route[] }) {
   const [openProfile, setOpenProfile] = useState(false);
@@ -18,24 +19,26 @@ function NavBar({ routes }: { routes: Route[] }) {
     <>
       <div className="fixed top-0 left-0 bg-white w-full h-[80px] flex items-center px-4 justify-between z-[1000]">
         {/* Left: Logo and profile */}
-        <div className="flex gap-6 items-center w-fit">
+        <div className="flex gap-2 sm:gap-4 lg:gap-6 items-center w-fit min-w-0 flex-shrink-0">
           <div className="mb-[-40px]">
             <img
               src={logo}
               width={80}
               height={80}
-              className="object-scale-down w-[94px] h-[101px] min-w-[94px]"
+              className="object-scale-down w-[60px] h-[65px] sm:w-[80px] sm:h-[85px] lg:w-[94px] lg:h-[101px] min-w-0"
             />
           </div>
-          <ProfileWidget />
+          <div className="hidden sm:block">
+            <ProfileWidget />
+          </div>
         </div>
 
         {/* Center: Routes nav - absolutely centered */}
-        <div className="flex justify-center px-5 gap-8 ml-[5%]">
+        <div className="absolute left-1/2 transform -translate-x-1/2 flex justify-center px-2 sm:px-5 gap-2 sm:gap-4 lg:gap-8">
           {routes.map((route, index) => {
             const isActive = location.pathname === route.route;
             return (
-              <Link to={route.route} className="text-centert" key={index}>
+              <Link to={route.route} className="text-center" key={index}>
                 {route.label === "Tower Challenge" ? (
                   <WeeklyChallengeButton
                     isActive={location.pathname === "/tower"}
@@ -43,14 +46,14 @@ function NavBar({ routes }: { routes: Route[] }) {
                 ) : (
                   <div className="flex flex-col items-center group">
                     <div
-                      className={`flex items-center justify-center gap-1 font-super-comic text-xl 
+                      className={`flex items-center justify-center gap-1 font-super-comic text-sm sm:text-lg xl:text-xl 
                       } ${
                         isActive
                           ? "text-blue-600"
                           : "group-hover:text-blue-600 group"
                       }`}
                     >
-                      <div className={`whitespace-nowrap mt-3`}>
+                      <div className={`whitespace-nowrap mt-1 sm:mt-2 xl:mt-3`}>
                         {route.label}
                       </div>
                     </div>
@@ -61,9 +64,13 @@ function NavBar({ routes }: { routes: Route[] }) {
           })}
         </div>
 
-        <div className="w-[20%] flex justify-end items-center gap-x-4">
+        {/* Right: Materials, How to play, and Settings */}
+        <div className="flex justify-end items-center gap-1 sm:gap-2 lg:gap-4 min-w-0 flex-shrink-0">
+          <div className="hidden lg:block">
+            <MaterialsCard />
+          </div>
           <div
-            className="text-white font-super-comic hover:bg-blue-500 text-xl p-3 rounded-lg  
+            className="text-white font-super-comic hover:bg-blue-500 text-xs sm:text-sm xl:text-xl p-1 sm:p-2 xl:p-3 rounded-lg  
 						border-2 border-slate-700  bg-pip-blue-base
 						cursor-pointer hover:scale-[1.03] transition-all duration-300 ease-in-out text-nowrap"
             style={{
@@ -73,11 +80,12 @@ function NavBar({ routes }: { routes: Route[] }) {
             }}
             onClick={() => setOpenRules(true)}
           >
-            How to play
+            <span className="hidden sm:inline">How to play</span>
+            <span className="sm:hidden">Rules</span>
           </div>
           <img
             src={settings}
-            className="hover:cursor-pointer"
+            className="hover:cursor-pointer w-6 h-6 sm:w-8 sm:h-8 lg:w-auto lg:h-auto"
             onClick={() => setOpenProfile(true)}
           />
         </div>
@@ -86,14 +94,14 @@ function NavBar({ routes }: { routes: Route[] }) {
       <Modal
         isOpen={openProfile}
         closeModal={() => setOpenProfile(false)}
-        wrapperStyle="w-[480px] h-[600px] bg-white rounded-xl"
+        wrapperStyle="w-[90vw] max-w-[480px] h-[600px] bg-white rounded-xl"
       >
         <Settings />
       </Modal>
       <Modal
         isOpen={openRules}
         closeModal={() => setOpenRules(false)}
-        wrapperStyle="w-[480px] h-[626px] bg-white rounded-xl"
+        wrapperStyle="w-[90vw] max-w-[480px] h-[626px] bg-white rounded-xl"
       >
         <Rules />
       </Modal>
@@ -105,14 +113,17 @@ export default NavBar;
 function WeeklyChallengeButton({ isActive }: { isActive: boolean }) {
   return (
     <div
-      className={`p-3 w-[290px] h-[48px] bg-pip-yellow-base hover:bg-pip-yellow-tint
+      className={`p-1 sm:p-2 lg:p-3 w-[180px] sm:w-[220px] lg:w-[290px] h-[36px] sm:h-[42px] lg:h-[48px] bg-pip-yellow-base hover:bg-pip-yellow-tint
 		transition-all duration-300 ease-in-out
 		 border-pip-yellow-dark border-[2px] rounded-xl relative overflow-hidden ${
        isActive ? "text-yellow-700" : "group-hover:text-blue-600 group"
      }`}
     >
-      <div className={`${Fonts.pip.super_cartoon.h4} text-center`}>
-        Tower Challenge
+      <div
+        className={`${Fonts.pip.super_cartoon.h4} text-center text-xs sm:text-sm lg:text-base`}
+      >
+        <span className="hidden sm:inline">Tower Challenge</span>
+        <span className="sm:hidden">Tower</span>
       </div>
       <div className="absolute top-[-1px] left-[-18%]">
         <svg
