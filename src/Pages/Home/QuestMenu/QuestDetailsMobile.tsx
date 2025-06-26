@@ -16,6 +16,7 @@ import salt from "../../Home/salt.png";
 import chilly from "../../Home/chilly.png";
 import sweet from "../../Home/sweet.png";
 import ErrorModal from "@/Components/ErrorModal";
+import SpinnerSmall from "@/Components/SpinnerSmall";
 import { useState } from "react";
 
 const rewardsStyles = {
@@ -48,9 +49,8 @@ function QuestDetailsMobile({
   disable: boolean;
 }) {
   const { player } = useFetchPlayer();
-  const { userState, updateUserStateAsync, isUpdating } = useUserState(
-    player?.id
-  );
+  const { userState, updateUserStateAsync, refetch, isLoading, isRefetching } =
+    useUserState(player?.id);
   const [error, setError] = useState<string | null>(null);
 
   // Function to add the quest to user state
@@ -91,13 +91,15 @@ function QuestDetailsMobile({
   // Handler that saves the quest then starts the quest
   const addToSlot = async () => {
     await addQuestToUserState(questId);
+    await refetch();
     if (!error) {
       onClose();
     }
   };
 
-  // Check if button should be disabled
-  const isButtonDisabled = disable || isUpdating;
+  // Check if we're in a loading state
+  const isButtonLoading = isLoading || isRefetching;
+  const isButtonDisabled = disable || isButtonLoading;
 
   return (
     <div className="px-4 h-screen overflow-y-scroll">
@@ -211,13 +213,11 @@ function QuestDetailsMobile({
           onClick={isButtonDisabled ? undefined : addToSlot}
         >
           <div className="flex items-center justify-center gap-2">
-            {isUpdating && (
-              <div className="w-4 h-4 border-2 border-pip-yellow-dark border-t-transparent rounded-full animate-spin"></div>
-            )}
+            {isButtonLoading && <SpinnerSmall />}
             <p
               className={`${Fonts.pip.h3.bold} text-pip-yellow-dark text-center`}
             >
-              {isUpdating ? "Adding..." : "Add to quest slot"}
+              {isButtonLoading ? "Adding to slot..." : "Add to quest slot"}
             </p>
           </div>
         </div>
