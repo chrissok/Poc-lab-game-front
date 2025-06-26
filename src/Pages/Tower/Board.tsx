@@ -19,6 +19,7 @@ import useRollDices, { PlayerMovedEvent } from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import Spinner from "@/Components/Spinner";
 import ErrorModal from "@/Components/ErrorModal";
+import NotEnoughRollsModal from "@/Components/NotEnoughRollsModal";
 import { usePlayerBoard } from "@/Hooks/usePlayerBoard";
 import { useAssetPreloader } from "@/Utils/preloader";
 
@@ -191,6 +192,7 @@ export default function Board({
   const [error, setError] = useState("");
   const [errorModal, setErrorModal] = useState(false);
   const [showCongratulations, setShowCongratulations] = useState(false);
+  const [showNotEnoughRollsModal, setShowNotEnoughRollsModal] = useState(false);
 
   // Add assets to preload
   const assetsToPreload = [
@@ -241,6 +243,13 @@ export default function Board({
     setErrorModal(false);
     setError("");
     if (!player) return;
+
+    // Check if player has enough rolls
+    if (!player.resources.rolls || player.resources.rolls === 0) {
+      setShowNotEnoughRollsModal(true);
+      return;
+    }
+
     try {
       const rollEvent = await rollDices(selectedRolls);
       if (!rollEvent) return;
@@ -285,6 +294,13 @@ export default function Board({
       setShowCongratulations(true);
     }
   }, [currentPosition]);
+
+  // Check if player has no rolls on initial load
+  useEffect(() => {
+    if (player && player.resources.rolls === 0) {
+      setShowNotEnoughRollsModal(true);
+    }
+  }, [player]);
 
   const hasRolls = player?.resources.rolls && player?.resources.rolls > 0;
   const canAddRoll = hasRolls && selectedRolls < player?.resources.rolls;
@@ -437,8 +453,10 @@ export default function Board({
                 : "cursor-not-allowed bg-[#97999c] border-[#4e5153]"
             }`}
             onClick={
-              selectedRolls > 0 && !isGameCompleted
-                ? handleDiceClick
+              !isGameCompleted
+                ? hasRolls && selectedRolls > 0
+                  ? handleDiceClick
+                  : () => setShowNotEnoughRollsModal(true)
                 : () => null
             }
           >
@@ -618,6 +636,12 @@ export default function Board({
           </div>
         </div>
       )}
+
+      <NotEnoughRollsModal
+        isOpen={showNotEnoughRollsModal}
+        closeModal={() => setShowNotEnoughRollsModal(false)}
+        zIndex={100003}
+      />
     </Suspense>
   );
 }

@@ -19,6 +19,7 @@ import useRollDices, { PlayerMovedEvent } from "@/Hooks/useRollDice";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import Spinner from "@/Components/Spinner";
 import ErrorModal from "@/Components/ErrorModal";
+import NotEnoughRollsModal from "@/Components/NotEnoughRollsModal";
 import { useAssetPreloader } from "@/Utils/preloader";
 
 export const TILE_WIDTH = 100;
@@ -188,6 +189,7 @@ export default function BoardMobile({
   const [showConfetti, setShowConfetti] = useState(false);
   const [error, setError] = useState("");
   const [showCongratulations, setShowCongratulations] = useState(false);
+  const [showNotEnoughRollsModal, setShowNotEnoughRollsModal] = useState(false);
 
   // Add assets to preload
   const assetsToPreload = [
@@ -240,6 +242,13 @@ export default function BoardMobile({
     setRoll(0);
     setError("");
     if (!player) return;
+
+    // Check if player has enough rolls
+    if (!player.resources.rolls || player.resources.rolls === 0) {
+      setShowNotEnoughRollsModal(true);
+      return;
+    }
+
     try {
       const rollEvent = await rollDices(selectedRolls);
       if (!rollEvent) return;
@@ -285,6 +294,13 @@ export default function BoardMobile({
       setShowCongratulations(true);
     }
   }, [currentPosition]);
+
+  // Check if player has no rolls on initial load
+  useEffect(() => {
+    if (player && player.resources.rolls === 0) {
+      setShowNotEnoughRollsModal(true);
+    }
+  }, [player]);
 
   return (
     <Suspense
@@ -415,7 +431,7 @@ export default function BoardMobile({
       <Modal
         isOpen={openDiceModal}
         closeModal={handleCloseModal}
-        wrapperStyle="w-[326px] h-[356px] bg-white rounded-xl p-4"
+        wrapperStyle="w-[90vw] max-w-[326px] h-[356px] bg-white rounded-xl p-4"
       >
         <div className="flex flex-col items-center justify-center h-full">
           {showGif && !error ? (
@@ -423,13 +439,15 @@ export default function BoardMobile({
               src={`${diceGif}?v=${gifKey}`}
               key={gifKey}
               alt="Dice Rolling"
-              className="w-40 h-40"
+              className="w-32 h-32 sm:w-40 sm:h-40"
             />
           ) : (
             <div className="flex flex-col items-center justify-center">
-              <p className="font-funnel-bold text-lg mt-5">You rolled</p>
+              <p className="font-funnel-bold text-base sm:text-lg mt-2 sm:mt-5">
+                You rolled
+              </p>
               <p
-                className="font-super-comic text-pip-blue-dark text-[140px]"
+                className="font-super-comic text-pip-blue-dark text-[100px] sm:text-[140px]"
                 style={{
                   textShadow: "0px 4px 0px #000",
                   WebkitTextStrokeWidth: "4px",
@@ -438,7 +456,7 @@ export default function BoardMobile({
               >
                 {roll}
               </p>
-              <div className="font-funnel-regular text-lg flex flex-col overflow-y-scroll h-[120px] w-[315px] gap-y-2">
+              <div className="font-funnel-regular text-sm sm:text-lg flex flex-col overflow-y-scroll h-[120px] w-full max-w-[315px] gap-y-2">
                 {multipleRolls.map((roll, index) => (
                   <div
                     className={`flex items-center justify-between  
@@ -448,11 +466,11 @@ export default function BoardMobile({
                           ? "border-[#FF3542]"
                           : "border-[#0EAE2E]"
                       }
-									 px-4 py-2 border-[1px] rounded-lg relative`}
+									 px-2 sm:px-4 py-2 border-[1px] rounded-lg relative`}
                   >
                     {roll.parsedJson.landing_floor_type ===
                     LandingFloorTypes.RedPortal ? (
-                      <span className="font-funnel-regular absolute bottom-[-8%] text-sm left-[33%] text-[#FF3542]">
+                      <span className="font-funnel-regular absolute bottom-[-8%] text-xs sm:text-sm left-[25%] sm:left-[33%] text-[#FF3542]">
                         -
                         {index === 0
                           ? Math.abs(
@@ -467,7 +485,7 @@ export default function BoardMobile({
                         moves down
                       </span>
                     ) : (
-                      <span className="font-funnel-regular absolute bottom-[-8%] text-sm left-[33%] text-[#0EAE2E]">
+                      <span className="font-funnel-regular absolute bottom-[-8%] text-xs sm:text-sm left-[25%] sm:left-[33%] text-[#0EAE2E]">
                         +
                         {index === 0
                           ? Math.abs(
@@ -482,13 +500,13 @@ export default function BoardMobile({
                         moves up
                       </span>
                     )}
-                    <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                    <span className="text-lg sm:text-2xl text-pip-blue-base font-funnel-bold">
                       {index === 0
                         ? pastPosition
                         : multipleRolls[index - 1].parsedJson.new_position}
                     </span>
-                    moving to
-                    <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                    <span className="text-xs sm:text-sm">to</span>
+                    <span className="text-lg sm:text-2xl text-pip-blue-base font-funnel-bold">
                       {index === 0
                         ? Number(roll.parsedJson.new_position)
                         : Number(
@@ -497,18 +515,24 @@ export default function BoardMobile({
                     </span>
                     {roll.parsedJson.landing_floor_type ===
                       LandingFloorTypes.BluePortal && (
-                      <div className="flex items-center gap-2">
-                        <img src={bluePortalIcon} />
-                        <span className="text-2xl text-pip-blue-base font-funnel-bold">
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        <img
+                          src={bluePortalIcon}
+                          className="w-4 h-4 sm:w-6 sm:h-6"
+                        />
+                        <span className="text-lg sm:text-2xl text-pip-blue-base font-funnel-bold">
                           {roll.parsedJson.new_position}
                         </span>
                       </div>
                     )}
                     {roll.parsedJson.landing_floor_type ===
                       LandingFloorTypes.RedPortal && (
-                      <div className="flex items-center gap-2">
-                        <img src={redPortalIcon} />
-                        <span className="text-2xl text-[#FF3542] font-funnel-bold">
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        <img
+                          src={redPortalIcon}
+                          className="w-4 h-4 sm:w-6 sm:h-6"
+                        />
+                        <span className="text-lg sm:text-2xl text-[#FF3542] font-funnel-bold">
                           {roll.parsedJson.new_position}
                         </span>
                       </div>
@@ -527,12 +551,12 @@ export default function BoardMobile({
         error={error}
       />
       <div
-        className="flex items-center gap-1 absolute left-[50px] top-[130px]
-				z-[300] translate-x-[-50%]"
+        className="flex items-center gap-1 absolute top-[480px] left-1/2 transform -translate-x-1/2
+				z-[50000] bg-white/90 backdrop-blur-sm rounded-xl p-2 border-2 border-pip-blue-dark shadow-lg"
       >
         <div
-          className={`font-super-comic text-2xl 
-					 rounded-full w-6 h-6 flex items-center justify-center ${
+          className={`font-super-comic text-lg 
+					 rounded-full w-8 h-8 flex items-center justify-center ${
              canTakeRoll && currentPosition !== 100
                ? "border-[#163a64] bg-[#0075FF] hover:bg-[#005FCC] text-pip-yellow-base cursor-pointer"
                : "cursor-not-allowed bg-[#97999c] border-[#4e5153] text-pip-gray-200"
@@ -547,7 +571,7 @@ export default function BoardMobile({
           -
         </div>
         <div
-          className={`rounded-xl p-2 border-[2px] relative
+          className={`rounded-xl p-3 border-[2px] relative
 					${
             player?.resources.rolls &&
             player?.resources.rolls > 0 &&
@@ -556,27 +580,31 @@ export default function BoardMobile({
               : "cursor-not-allowed bg-[#97999c] border-[#4e5153]"
           }`}
           onClick={
-            selectedRolls > 0 && currentPosition !== 100
-              ? handleDiceClick
+            currentPosition !== 100
+              ? player?.resources.rolls &&
+                player?.resources.rolls > 0 &&
+                selectedRolls > 0
+                ? handleDiceClick
+                : () => setShowNotEnoughRollsModal(true)
               : () => null
           }
         >
           <div
-            className="absolute font-super-comic -top-[18px] right-0"
+            className="absolute font-super-comic -top-[12px] right-0 text-sm"
             style={{
-              textShadow: "0px 4px 0px #000",
+              textShadow: "0px 2px 0px #000",
               WebkitTextStrokeWidth: "1px",
               WebkitTextStrokeColor: "#FFF",
             }}
           >
             X{selectedRolls}
           </div>
-          <img src={diceImg} className="w-5 h-5" />
+          <img src={diceImg} className="w-6 h-6" />
         </div>
 
         <div
-          className={`font-super-comic text-2xl 
-					 rounded-full w-6 h-6 flex items-center justify-center ${
+          className={`font-super-comic text-lg 
+					 rounded-full w-8 h-8 flex items-center justify-center ${
              canAddRoll && currentPosition !== 100
                ? "border-[#163a64] bg-[#0075FF] hover:bg-[#005FCC] text-pip-yellow-base cursor-pointer"
                : "cursor-not-allowed bg-[#97999c] border-[#4e5153] text-pip-gray-200"
@@ -606,38 +634,44 @@ export default function BoardMobile({
 
       {/* Congratulations Modal */}
       {showCongratulations && (
-        <div className="absolute inset-0 top-[-50%] flex items-center justify-center z-[1000] pointer-events-none">
+        <div className="fixed inset-0 flex items-center justify-center z-[1000] pointer-events-none p-4">
           <div
-            className="bg-white rounded-2xl py-4 w-fit text-center 
+            className="bg-white rounded-2xl p-6 w-full max-w-sm text-center 
 					relative pointer-events-auto shadow-2xl border-4 border-pip-blue-dark"
           >
-            <ReactConfetti width={500} height={180} />
-            <div className="mb-6">
+            <ReactConfetti width={300} height={200} />
+            <div className="mb-4">
               <h1
-                className="font-super-comic text-2xl text-pip-blue-dark mb-4 flex text-nowrap"
+                className="font-super-comic text-xl text-pip-blue-dark mb-3"
                 style={{
-                  textShadow: "0px 4px 0px #000",
-                  WebkitTextStrokeWidth: "2px",
+                  textShadow: "0px 2px 0px #000",
+                  WebkitTextStrokeWidth: "1px",
                   WebkitTextStrokeColor: "#FFF",
                 }}
               >
-                🎉CONGRATULATIONS!🎉
+                🎉 CONGRATULATIONS! 🎉
               </h1>
-              <p className="font-funnel-bold text-pip-blue-base mb-4">
+              <p className="font-funnel-bold text-sm text-pip-blue-base mb-3">
                 You've completed the Tower!
               </p>
-              <p className="font-funnel-regular text-gray-700">
+              <p className="font-funnel-regular text-xs text-gray-700">
                 The next tower is coming soon...
               </p>
             </div>
             <div className="text-center">
-              <p className="font-funnel-regular text-sm text-gray-500">
+              <p className="font-funnel-regular text-xs text-gray-500">
                 Stay tuned for more exciting challenges!
               </p>
             </div>
           </div>
         </div>
       )}
+
+      <NotEnoughRollsModal
+        isOpen={showNotEnoughRollsModal}
+        closeModal={() => setShowNotEnoughRollsModal(false)}
+        zIndex={100003}
+      />
     </Suspense>
   );
 }

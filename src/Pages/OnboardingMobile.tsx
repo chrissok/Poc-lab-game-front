@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import onboardingImg1 from "./onboarding-1.png";
+import onboardingImg2 from "./onboarding-2.png";
+import onboardingImg3 from "./onboarding-3.png";
+import onboardingImg4 from "./onboarding-4.png";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import { useCurrentAccount } from "@mysten/dapp-kit";
 import { mintPlayer } from "@/Actions/MintPlayer";
@@ -29,6 +32,34 @@ import questBg from "@/Pages/Home/QuestMenu/quest-header.png";
 import chestIcon from "@/Pages/Home/QuestSlots/big_chest.png";
 import blue_background from "@/Pages/Home/QuestSlots/blue-background.png";
 
+// Onboarding content data
+const onboardingContent = [
+  {
+    image: onboardingImg1,
+    title: "Complete Quests",
+    description:
+      "Send Pip on quick missions or longer journeys to earn XP, collect items, and uncover the tower's secrets. Some quests are instant. Others take time. All of them matter.",
+  },
+  {
+    image: onboardingImg2,
+    title: "Level Up Your Skills",
+    description:
+      "Rack up XP to unlock new levels, boost your stats (Sweet, Salty, Sour, Umami), and access tougher, and more rewarding challenges.",
+  },
+  {
+    image: onboardingImg3,
+    title: "Climb the Tower",
+    description:
+      "Every week, the tower resets but the challenge stays. Roll the dice, dodge traps, climb faster than the rest, and claim your spot at the top. Lola's counting on you.",
+  },
+  {
+    image: onboardingImg4,
+    title: "Stack Gold",
+    description:
+      "Complete Quests, climb the tower and earn shiny gold. Use it in game to help you complete challenges, or save it for what's coming next…",
+  },
+];
+
 function OnboardingMobile({
   setCloseOnboarding,
 }: {
@@ -38,6 +69,8 @@ function OnboardingMobile({
   const account = useCurrentAccount();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   // Create array of all assets to preload
   const assetsToPreload = [
@@ -65,6 +98,21 @@ function OnboardingMobile({
 
   const { loadingProgress, isLoading: isLoadingAssets } =
     useAssetPreloader(assetsToPreload);
+
+  // Auto-advance slides every 4 seconds
+  useEffect(() => {
+    if (player && !isLoadingAssets) {
+      const interval = setInterval(() => {
+        setIsTransitioning(true);
+        setTimeout(() => {
+          setCurrentSlide((prev) => (prev + 1) % onboardingContent.length);
+          setIsTransitioning(false);
+        }, 300); // Half of the transition duration
+      }, 4000);
+
+      return () => clearInterval(interval);
+    }
+  }, [player, isLoadingAssets]);
 
   useEffect(() => {
     if (player || isLoading) return;
@@ -96,16 +144,24 @@ function OnboardingMobile({
       />
       <div className="flex">
         <div className="w-full relative flex-col">
+          {/* Background image with fade transition */}
           <img
-            src={onboardingImg1}
-            className="absolute h-screen object-cover border-r-[1px] border-r-[#f0b562] -z-10"
+            src={onboardingContent[currentSlide].image}
+            className={`absolute h-screen object-cover border-r-[1px] border-r-[#f0b562] -z-10 transition-opacity duration-1000 ease-in-out ${
+              isTransitioning ? "opacity-0" : "opacity-100"
+            }`}
           />
           <div className="h-[50vh]"></div>
           {player && !isLoadingAssets && (
             <div
-              className={`bg-pip-yellow-base mb-16 rounded-lg text-center mx-auto
-              hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
-              w-[200px] h-[34px] border-pip-yellow-dark border-[2px] flex items-center justify-center`}
+              style={{
+                textShadow: "0px 1px 0px #000",
+                WebkitTextStrokeWidth: "1px",
+                WebkitTextStrokeColor: "#000",
+              }}
+              className={`bg-pip-yellow-base mb-16 rounded-lg text-center mx-auto font-super-comic text-pip-white text-xl
+              hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out p-6 text-nowrap	
+              w-[240px] h-[40px] border-pip-yellow-dark border-[2px] flex items-center justify-center`}
               onClick={() => setCloseOnboarding(true)}
             >
               Start Playing!
@@ -143,12 +199,24 @@ function OnboardingMobile({
               </div>
             </div>
           )}
-          <div className="flex flex-col px-6 text-center ">
-            <h1 className="text-white font-super-comic text-4xl gap-y-3">
-              Complete Quests
+          {/* Content with fade transition */}
+          <div
+            className={`flex flex-col px-6 text-center transition-opacity duration-600 ease-in-out ${
+              isTransitioning ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            <h1
+              className="text-white font-super-comic text-4xl gap-y-3"
+              style={{
+                textShadow: "0px 1px 0px #000",
+                WebkitTextStrokeWidth: "1px",
+                WebkitTextStrokeColor: "#000",
+              }}
+            >
+              {onboardingContent[currentSlide].title}
             </h1>
-            <p className="font-funnel-regular text-white">
-              Embark on an unforgettable adventure. Your journey .
+            <p className="font-funnel-medium text-white text-lg bg-yellow-800/70 p-4 rounded-lg mt-5">
+              {onboardingContent[currentSlide].description}
             </p>
           </div>
         </div>
