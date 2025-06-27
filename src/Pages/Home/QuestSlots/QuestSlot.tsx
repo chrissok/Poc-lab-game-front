@@ -10,6 +10,7 @@ import AnimationModal from "./AnimationModal";
 import { quests } from "@/Constants/Quests";
 import { tw } from "@/Utils/tailwindIntel";
 import { useState } from "react";
+import useGold from "@/Hooks/useGold";
 
 function QuestSlot({
   slot,
@@ -20,6 +21,7 @@ function QuestSlot({
 }) {
   const { player, refetch: refetchPlayer } = useFetchPlayer();
   const { userState, refetch: refetchUserState } = useUserState(player?.id);
+  const { refetch: refetchGold } = useGold();
   const { receipts } = useReceipt();
   const [openClaimSuccessModal, setOpenClaimSuccessModal] = useState(false);
 
@@ -168,6 +170,7 @@ function QuestSlot({
               setOpenClaimSuccessModal(false);
               await refetchPlayer();
               await refetchUserState();
+              await refetchGold();
             }}
           />
         )}

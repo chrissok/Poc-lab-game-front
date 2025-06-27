@@ -9,16 +9,18 @@ import {
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useFetchPlayer from "./useFetchPlayer";
 import useUserState from "./useUserState";
+import useGold from "./useGold";
 
 function useClaimReceipt(receiptId: string, slot?: number) {
   const client = useSuiClient();
-  const { player } = useFetchPlayer();
+  const { player, refetch: refetchPlayer } = useFetchPlayer();
   const { mutateAsync: signTransaction } = useSignTransaction();
   const {
     updateUserStateAsync,
     userState,
     refetch: refetchUserState,
   } = useUserState(player?.id);
+  const { refetch: refetchGold } = useGold();
 
   const claimReceipt = async () => {
     try {
@@ -87,6 +89,8 @@ function useClaimReceipt(receiptId: string, slot?: number) {
               },
             });
             await refetchUserState();
+            await refetchPlayer();
+            await refetchGold();
           }
           return true;
         }
