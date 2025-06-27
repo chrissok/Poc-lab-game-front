@@ -94,8 +94,10 @@ function useClaimReceipt(receiptId: string, slot?: number) {
 
       // Report transaction effects to the wallet and refresh any local state if needed.
       reportTransactionEffects(executeResult.rawEffects!.toString());
-    } catch (err) {
-      console.error("Error during claimReceipt transaction:", err);
+    } catch (error: unknown) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to claim quest reward";
+      throw new Error(errorMessage);
     }
   };
 

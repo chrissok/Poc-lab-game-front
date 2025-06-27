@@ -56,15 +56,9 @@ function QuestSlot({
     };
   };
 
-  // Debug logging
-  console.log(`QuestSlot ${slot}:`, {
-    player: !!player,
-    userState: !!userState,
-    receipts: !!receipts,
-    slotData: getQuestDataFromSlot(slot),
-  });
-
   const { questId, receiptId } = getQuestDataFromSlot(slot);
+
+  const quest = quests.find((q) => q.quest_id === questId);
 
   const questReceipt = receipts?.find(
     (receipt) => receipt?.id.id === receiptId
@@ -84,14 +78,6 @@ function QuestSlot({
   };
 
   const isQuestCompleted = calculateQuestCompletion();
-
-  // Additional debug logging after variables are declared
-  console.log(`QuestSlot ${slot} details:`, {
-    questId,
-    receiptId,
-    questReceipt: !!questReceipt,
-    isQuestCompleted,
-  });
 
   // Determine what to render based on the state
   const renderSlotContent = () => {
@@ -116,13 +102,14 @@ function QuestSlot({
     if (questId && receiptId) {
       // Check if receipt exists in receipts array (backend sync check)
       if (!questReceipt) {
-        // Receipt not found in receipts - backend not synced yet, show quest selection
+        // Receipt not found in receipts - backend not synced yet, show quest in progress
         return (
-          <SlotWithQuest
+          <QuestInProgress
+            timestamp={Date.now()} // Use current time as fallback
+            duration={quest?.duration || "0"}
             slot={slot}
-            quest={questId}
-            refetchFetchPlayer={refetchPlayer}
-            refetchUserState={refetchUserState}
+            receiptId={receiptId}
+            questId={questId}
           />
         );
       }
@@ -155,7 +142,6 @@ function QuestSlot({
 
   // Always render something - if data is still loading, show empty slot
   if (!player || !userState) {
-    console.log(`QuestSlot ${slot}: Data still loading, showing empty slot`);
     return <EmptyQuestSlot slot={slot} allSlotsEmpty={allSlotsEmpty} />;
   }
 
