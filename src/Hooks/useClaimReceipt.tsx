@@ -1,6 +1,11 @@
 import { Transaction } from "@mysten/sui/transactions";
 import { useSignTransaction, useSuiClient } from "@mysten/dapp-kit";
-import { goldManagerId, claimReceiptStruct } from "@/smartContractInterface";
+import {
+  goldManagerId,
+  claimReceiptStruct,
+  tradingId,
+  SUI_RANDOM_OBJECT_ID,
+} from "@/smartContractInterface";
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useFetchPlayer from "./useFetchPlayer";
 import useUserState from "./useUserState";
@@ -27,6 +32,8 @@ function useClaimReceipt(receiptId: string, slot?: number) {
           tx.object(receiptId), // quest_id: u64
           tx.object(player.id), // player: &mut Player
           tx.object(goldManagerId), // gold_manager: &mut GOLDManager
+          tx.object(tradingId), // trading: &mut Trading
+          tx.object(SUI_RANDOM_OBJECT_ID), // random: &Random
           tx.object(SUI_CLOCK_OBJECT_ID), // clock: &Clock
           // The TxContext (ctx) is automatically handled by the Move runtime.
         ],

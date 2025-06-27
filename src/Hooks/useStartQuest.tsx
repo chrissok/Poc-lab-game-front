@@ -5,12 +5,30 @@ import {
   goldManagerId,
   questManagerId,
   SUI_RANDOM_OBJECT_ID,
+  tradingId,
 } from "@/smartContractInterface";
 import { SUI_CLOCK_OBJECT_ID } from "@mysten/sui/utils";
 import useReceipt from "./useReceipt";
 import useFetchPlayer from "./useFetchPlayer";
 import useGold from "./useGold";
 import useUserState from "./useUserState";
+
+// Material interface based on the existing MaterialItem component
+interface Material {
+  id: number;
+  name: string;
+  quantity: number;
+  rarity: string;
+}
+
+// Interface for event data that might contain material_id
+interface MaterialEventData {
+  material_id: number;
+  name?: string;
+  quantity?: number;
+  rarity?: string;
+  [key: string]: unknown;
+}
 
 function useStartQuest(questId: string, slot?: number) {
   const client = useSuiClient();
@@ -27,7 +45,7 @@ function useStartQuest(questId: string, slot?: number) {
   const startQuest = async (
     openAnimation?: VoidFunction,
     isInstant?: boolean
-  ) => {
+  ): Promise<{ material?: Material } | void> => {
     try {
       const tx = new Transaction();
       console.log("Initializing startQuest transaction...");
@@ -41,6 +59,7 @@ function useStartQuest(questId: string, slot?: number) {
           tx.object(player.id), // player: &mut Player
           tx.pure.u64(questId), // quest_id: u64
           tx.object(goldManagerId), // gold_manager: &mut GOLDManager
+          tx.object(tradingId), // trading: &mut Trading
           tx.object(SUI_RANDOM_OBJECT_ID), // random: &Random
           tx.object(SUI_CLOCK_OBJECT_ID), // clock: &Clock
           // The TxContext (ctx) is automatically handled by the Move runtime.
@@ -58,10 +77,34 @@ function useStartQuest(questId: string, slot?: number) {
       const executeResult = await client.executeTransactionBlock({
         transactionBlock: bytes,
         signature,
-        options: { showRawEffects: true, showEffects: true },
+        options: { showRawEffects: true, showEffects: true, showEvents: true },
       });
 
       console.log("Execution result:", executeResult);
+
+      let material: Material | undefined;
+
+      if (executeResult && executeResult.events && isInstant) {
+        console.log(executeResult.events, "executeResult.events");
+
+        // Check for material_id in events
+        executeResult.events.forEach((event) => {
+          if (
+            event.parsedJson &&
+            typeof event.parsedJson === "object" &&
+            "material_id" in event.parsedJson
+          ) {
+            const eventData = event.parsedJson as MaterialEventData;
+            material = {
+              id: eventData.material_id,
+              name: eventData.name || `Material ${eventData.material_id}`,
+              quantity: eventData.quantity || 1,
+              rarity: eventData.rarity || "Common",
+            };
+          }
+        });
+      }
+
       if (executeResult && executeResult.effects?.created && !isInstant) {
         if (typeof window !== "undefined") {
           const receiptId =
@@ -112,8 +155,14 @@ function useStartQuest(questId: string, slot?: number) {
 
       // Report transaction effects to the wallet and refresh any local state if needed.
       reportTransactionEffects(executeResult.rawEffects!.toString());
-    } catch (err) {
-      console.error("Error during startQuest transaction:", err);
+
+      // Return material information if found
+      if (material) {
+        return { material };
+      }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
+      throw new Error(err.message);
     }
   };
 

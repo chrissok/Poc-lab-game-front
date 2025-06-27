@@ -54,7 +54,7 @@ const Modal = ({
       >
         {!disableClose && (
           <div
-            className="absolute top-[2%] right-[3%] z-10"
+            className="absolute top-[2%] right-[3%] z-10 p-3 cursor-pointer"
             onClick={handleClose}
           >
             <CloseModalButton />

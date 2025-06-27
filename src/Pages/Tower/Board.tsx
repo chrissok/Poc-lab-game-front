@@ -22,6 +22,7 @@ import ErrorModal from "@/Components/ErrorModal";
 import NotEnoughRollsModal from "@/Components/NotEnoughRollsModal";
 import { usePlayerBoard } from "@/Hooks/usePlayerBoard";
 import { useAssetPreloader } from "@/Utils/preloader";
+import { useTowerLeaderboard } from "@/Hooks/useTowerLeaderboard";
 
 export const TILE_WIDTH = 140;
 export const TILE_HEIGHT = 101;
@@ -182,6 +183,7 @@ export default function Board({
 }) {
   const { player, refetch } = useFetchPlayer();
   const { refetch: refetchPlayerBoard } = usePlayerBoard(player?.id || "");
+  const { refetch: refetchTowerLeaderboard } = useTowerLeaderboard();
   const slots = getIsometricPositions();
   const currentTile = slots.find((slot) => slot.index === currentPosition);
   const [roll, setRoll] = useState(0);
@@ -262,7 +264,8 @@ export default function Board({
       );
       setMultipleRolls(rollEvent);
       await refetch();
-      await refetchPlayerBoard;
+      await refetchPlayerBoard();
+      await refetchTowerLeaderboard();
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       setOpenDiceModal(false);

@@ -58,7 +58,7 @@ function useRollDices() {
       console.log("Execution result:", executeResult);
       // Report transaction effects to the wallet and refresh any local state if needed.
       reportTransactionEffects(executeResult.rawEffects!.toString());
-      refetch();
+      await refetch();
       if (executeResult.events && executeResult.events.length > 0) {
         return executeResult.events as PlayerMovedEvent[];
       }

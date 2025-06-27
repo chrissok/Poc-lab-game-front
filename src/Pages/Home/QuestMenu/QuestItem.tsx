@@ -23,7 +23,12 @@ function QuestItem({
         src={img || bg}
       />
       <p
-        className={`${Fonts.pip.super_cartoon.h4} h-fit text-center z-10 bg-white/70 p-3 rounded-lg backdrop-blur-sm border-[2px] border-[#000]`}
+        style={{
+          textShadow: "0px 1px 0px #000",
+          WebkitTextStrokeWidth: "0.5px",
+          WebkitTextStrokeColor: "#FFF",
+        }}
+        className={`${Fonts.pip.super_cartoon.h4} h-fit text-center z-10 bg-white/5 p-1 rounded-lg backdrop-blur-sm border-[2px] border-[#000]`}
       >
         {quest?.name}
       </p>

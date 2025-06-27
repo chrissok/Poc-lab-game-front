@@ -12,6 +12,11 @@ import blue_background from "./blue-background.png";
 import { tw } from "@/Utils/tailwindIntel";
 import ReactConfetti from "react-confetti";
 import useXp, { xpToLevelUp } from "@/Hooks/useXp";
+import brick from "../../Home/brick.svg";
+import rock from "../../Home/rock.svg";
+import water from "../../Home/water.svg";
+import wood from "../../Home/wood.svg";
+import metal from "../../Home/metal.svg";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -19,7 +24,30 @@ const rewardsStyles = {
   xp: { bg: tw`bg-pip-rose-tint`, icon: xpIcon },
 };
 
-function AnimationModalMobile({ questItem }: { questItem?: Quest }) {
+// Material interface
+interface Material {
+  id: number;
+  name: string;
+  quantity: number;
+  rarity: string;
+}
+
+// Material images mapping
+const materialImages: { [key: string]: string } = {
+  Brick: brick,
+  Rock: rock,
+  Water: water,
+  Wood: wood,
+  Metal: metal,
+};
+
+function AnimationModalMobile({
+  questItem,
+  materialReward,
+}: {
+  questItem?: Quest;
+  materialReward?: Material;
+}) {
   const [showSpinner, setShowSpinner] = useState(true);
   const [progressPercentage, setProgressPercentage] = useState(0);
   const { player, refetch } = usePlayer();
@@ -91,7 +119,7 @@ function AnimationModalMobile({ questItem }: { questItem?: Quest }) {
                 </div>
               </div>
             </div>
-            <div className={`${Fonts.pip.h3.bold}`}>Rewards</div>
+
             <div className="flex gap-4">
               {questItem &&
                 Object.entries(questItem?.rewards.fields).map(
@@ -126,6 +154,28 @@ function AnimationModalMobile({ questItem }: { questItem?: Quest }) {
                     </div>
                   )
                 )}
+
+              {/* Material reward display */}
+              {materialReward && (
+                <div className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[100px] h-[125px] px-2">
+                  <div className="h-[120px] flex justify-center items-center rounded-lg bg-[#EBF8FF] mb-2">
+                    <img
+                      src={materialImages[materialReward.name]}
+                      alt={materialReward.name}
+                      className="h-12 w-12"
+                    />
+                  </div>
+                  <div
+                    style={{
+                      WebkitTextStrokeWidth: "2px",
+                      WebkitTextStrokeColor: "#FFF",
+                    }}
+                    className={`${Fonts.pip.super_cartoon.h4} [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center`}
+                  >
+                    + {materialReward.quantity} {materialReward.name}
+                  </div>
+                </div>
+              )}
             </div>
             <img
               src={blue_background}

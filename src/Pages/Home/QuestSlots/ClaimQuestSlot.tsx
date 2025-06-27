@@ -3,39 +3,41 @@ import chestIcon from "./chest.png";
 import { Events } from "@/TwClassnames/Events";
 import { Fonts } from "@/TwClassnames/Fonts";
 import useWindowWidth from "@/Hooks/useWindowWidth";
-import AnimationModal from "./AnimationModal";
-import { Quest, quests } from "@/Constants/Quests";
 import { useState } from "react";
-import Modal from "@/Components/Modal";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
-import { tw } from "@/Utils/tailwindIntel";
-import useGold from "@/Hooks/useGold";
 import useReceipt from "@/Hooks/useReceipt";
+import useGold from "@/Hooks/useGold";
+import ErrorModal from "@/Components/ErrorModal";
+import Spinner from "@/Components/Spinner";
+import SpinnerSmall from "@/Components/SpinnerSmall";
+import useUserState from "@/Hooks/useUserState";
 
 const ClaimQuestSlot = ({
   slot,
   receiptId,
-  questId,
+  setOpenSuccessModal,
 }: {
   slot: number;
   receiptId: string;
-  questId: string;
+  setOpenSuccessModal?: React.Dispatch<React.SetStateAction<boolean>>;
 }) => {
   const { claimReceipt } = useClaimReceipt(receiptId, slot);
 
   const isMobile = useWindowWidth();
 
-  const questItem = quests.find((q) => q.quest_id === questId);
-
   return (
     <>
       {isMobile ? (
-        <MobileSlot claimReceipt={claimReceipt} quest={questItem} slot={slot} />
+        <MobileSlot
+          claimReceipt={claimReceipt}
+          slot={slot}
+          setOpenSuccessModal={setOpenSuccessModal}
+        />
       ) : (
         <DesktopSlot
           claimReceipt={claimReceipt}
-          quest={questItem}
           slot={slot}
+          setOpenSuccessModal={setOpenSuccessModal}
         />
       )}
     </>
@@ -46,26 +48,36 @@ export default ClaimQuestSlot;
 
 function DesktopSlot({
   claimReceipt,
-  quest,
+  setOpenSuccessModal,
 }: {
   claimReceipt: () => Promise<true | undefined>;
   slot: number;
-  quest: Quest | undefined;
+  setOpenSuccessModal?: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
-  const [openModal, setOpenModal] = useState(false);
+  const [openErrorModal, setOpenErrorModal] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const { refetch } = useFetchPlayer();
   const { refetch: refetchGold } = useGold();
   const { refetch: refetchReceipt } = useReceipt();
 
   const handleClaim = async () => {
+    if (isLoading) return;
+
+    setIsLoading(true);
     try {
       const response = await claimReceipt();
-      if (response) {
-        setOpenModal(true);
+      if (response && setOpenSuccessModal) {
+        setOpenSuccessModal(true);
       }
-      await Promise.all([refetch(), refetchGold(), refetchReceipt()]);
-    } catch (error) {
-      console.log(error);
+      await Promise.all([refetch(), refetchGold(), refetchReceipt]);
+    } catch (error: unknown) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to claim quest reward";
+      setError(errorMessage);
+      setOpenErrorModal(true);
+    } finally {
+      setIsLoading(false);
     }
   };
   return (
@@ -79,59 +91,69 @@ function DesktopSlot({
 
         <div
           onClick={handleClaim}
-          className={`bg-pip-yellow-base mt-2 rounded-lg py-[5px] text-center hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
-				w-[104px]	h-[30px] border-pip-yellow-dark border-[2px] relative flex items-center justify-center`}
+          className={`bg-pip-yellow-base mt-2 rounded-lg py-[5px] text-center hover:bg-[#E6E6E6] 
+						${Events.Hover} transition-all duration-300 ease-in-out
+				w-[104px]	h-[30px] border-pip-yellow-dark border-[2px] relative flex items-center justify-center
+				${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
         >
-          <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
-            Claim Reward
-          </p>
+          {isLoading ? (
+            <SpinnerSmall />
+          ) : (
+            <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
+              Claim Reward
+            </p>
+          )}
         </div>
       </div>
-      <Modal
-        closeModal={async () => {
-          setOpenModal(false);
-          await refetch();
-          await refetchGold();
+
+      <ErrorModal
+        isOpen={openErrorModal}
+        closeModal={() => {
+          setOpenErrorModal(false);
+          setError("");
         }}
-        isOpen={openModal}
-        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit [@media(min-resolution:1.25dppx)]:scale-[85%]`}
-        disableClose
-      >
-        {openModal && (
-          <AnimationModal
-            questItem={quest}
-            onClose={async () => {
-              await refetch();
-              await refetchGold();
-            }}
-          />
-        )}
-      </Modal>
+        error={error}
+      />
     </>
   );
 }
 
 function MobileSlot({
   claimReceipt,
-  quest,
+  setOpenSuccessModal,
 }: {
   claimReceipt: () => Promise<true | undefined>;
-  quest: Quest | undefined;
   slot: number;
+  setOpenSuccessModal?: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
-  const [openModal, setOpenModal] = useState(false);
+  const [openErrorModal, setOpenErrorModal] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const { refetch } = useFetchPlayer();
   const { refetch: refetchReceipt } = useReceipt();
+  const { refetch: refetchGold } = useGold();
+  const { refetch: refetchUserState } = useUserState();
 
   const handleClaim = async () => {
+    if (isLoading) return;
+
+    setIsLoading(true);
     try {
       const response = await claimReceipt();
-      if (response) {
-        setOpenModal(true);
+      if (response && setOpenSuccessModal) {
+        setOpenSuccessModal(true);
+        await refetchReceipt();
+        await refetchGold();
+        await refetchUserState();
       }
       await refetch();
-    } catch (error) {
-      console.log(error);
+    } catch (error: unknown) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to claim quest reward";
+      setError(errorMessage);
+      setOpenErrorModal(true);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -146,30 +168,30 @@ function MobileSlot({
 
         <div
           onClick={handleClaim}
-          className={`bg-pip-yellow-base mt-2 rounded-lg py-[5px] text-center hover:bg-[#E6E6E6] ${Events.Hover} transition-all duration-300 ease-in-out
-				w-[104px]	h-[30px] border-pip-yellow-dark border-[2px] relative flex items-center justify-center`}
+          className={`bg-pip-yellow-base mt-2 rounded-lg py-[5px] text-center hover:bg-[#E6E6E6] ${
+            Events.Hover
+          } transition-all duration-300 ease-in-out
+				w-[104px]	h-[30px] border-pip-yellow-dark border-[2px] relative flex items-center justify-center
+				${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
         >
-          <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
-            Claim Reward
-          </p>
+          {isLoading ? (
+            <Spinner />
+          ) : (
+            <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
+              Claim Reward
+            </p>
+          )}
         </div>
       </div>
-      <Modal
-        closeModal={async () => {
-          setOpenModal(false);
-          await refetchReceipt();
+
+      <ErrorModal
+        isOpen={openErrorModal}
+        closeModal={() => {
+          setOpenErrorModal(false);
+          setError("");
         }}
-        isOpen={openModal}
-      >
-        {openModal && (
-          <AnimationModal
-            questItem={quest}
-            onClose={async () => {
-              await refetchReceipt();
-            }}
-          />
-        )}
-      </Modal>
+        error={error}
+      />
     </>
   );
 }

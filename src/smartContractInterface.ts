@@ -5,6 +5,7 @@ export const goldManagerId = import.meta.env.VITE_GOLD_MANAGER_ADDRESS;
 export const playerManagerId = import.meta.env
   .VITE_PLAYER_MANAGER_OBJECT_ADDRESS;
 export const claimsId = import.meta.env.VITE_CLAIMS_ADDRESS;
+export const tradingId = import.meta.env.VITE_TRADING_ADDRESS;
 
 // This should come from our backend
 export const towerObjectId = import.meta.env.VITE_TOWER_OBJECT_ADDRESS;

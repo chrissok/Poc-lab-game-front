@@ -10,26 +10,45 @@ import AnimationModal from "./AnimationModal";
 import chestIcon from "./chest.png";
 import useFetchPlayer from "@/Hooks/useFetchPlayer";
 import useWindowWidth from "@/Hooks/useWindowWidth";
+import useUserState from "@/Hooks/useUserState";
 import QuestMenuMobile from "../QuestMenu/QuestMenuMobile";
 import AnimationModalMobile from "./AnimationModalMobile";
 import QuestDetails from "../QuestMenu/QuestDetails";
 import NotEnoughFocusModal from "./NotEnoughFocusModal";
 import NotEnoughEnergyModal from "./NotEnoughEnergyModal";
+import ErrorModal from "@/Components/ErrorModal";
+import SpinnerSmall from "@/Components/SpinnerSmall";
+
+// Material interface to match the one in useStartQuest
+interface Material {
+  id: number;
+  name: string;
+  quantity: number;
+  rarity: string;
+}
 
 const SlotWithQuest = ({
   slot,
   quest,
-  refetch,
+  refetchFetchPlayer,
+  refetchUserState,
 }: {
   slot: number;
   quest: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  refetch: any;
+  refetchFetchPlayer: any;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  refetchUserState: any;
 }) => {
   const [openSwapModal, setOpenSwapModal] = useState(false);
   const [openAnimationModal, setOpenAnimationModal] = useState(false);
+  const [openErrorModal, setOpenErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [materialReward, setMaterialReward] = useState<Material | undefined>();
+  const [isLoading, setIsLoading] = useState(false);
   const { startQuest } = useStartQuest(quest, slot);
   const { player } = useFetchPlayer();
+  const { isRefetching: isUserStateRefetching } = useUserState(player?.id);
   const isMobile = useWindowWidth();
 
   const questItem = quests.find((q) => q.quest_id === quest);
@@ -38,12 +57,29 @@ const SlotWithQuest = ({
     event: React.MouseEvent<HTMLDivElement, MouseEvent>
   ) => {
     event.stopPropagation();
-    if (questItem?.quest_type === "instant") {
-      await startQuest(() => setOpenAnimationModal(true), true);
-    } else {
-      await startQuest();
+    setIsLoading(true);
+    try {
+      if (questItem?.quest_type === "instant") {
+        const result = await startQuest(
+          () => setOpenAnimationModal(true),
+          true
+        );
+        if (result && "material" in result) {
+          setMaterialReward(result.material);
+        }
+      } else {
+        await startQuest();
+      }
+      await refetchFetchPlayer();
+      await refetchUserState();
+    } catch (error: unknown) {
+      const errorMessage =
+        error instanceof Error ? error.message : "Failed to start quest";
+      setErrorMessage(errorMessage);
+      setOpenErrorModal(true);
+    } finally {
+      setIsLoading(false);
     }
-    await refetch();
   };
 
   const handleSwapQuest = (
@@ -53,7 +89,32 @@ const SlotWithQuest = ({
     setOpenSwapModal(true);
   };
 
-  if (!player) return null;
+  // Handle loading state - show a loading version instead of returning null
+  if (!player) {
+    return (
+      <>
+        {isMobile ? (
+          <div
+            className="w-[123px] h-[124px] bg-gradient-to-b from-blue-200 to-white p-4
+            backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
+          >
+            <img src={chestIcon} width={40} height={42} />
+            <div className="animate-pulse bg-gray-300 h-3 w-16 rounded mt-2"></div>
+            <div className="animate-pulse bg-gray-300 h-5 w-12 rounded mt-1"></div>
+          </div>
+        ) : (
+          <div
+            className="w-[164px] h-[184px] bg-gradient-to-b from-blue-200 to-white p-4
+            backdrop-blur-lg rounded-2xl flex flex-col justify-center items-center"
+          >
+            <img src={chestIcon} width={40} height={42} className="mb-2" />
+            <div className="animate-pulse bg-gray-300 h-4 w-20 rounded mb-2"></div>
+            <div className="animate-pulse bg-gray-300 h-6 w-16 rounded"></div>
+          </div>
+        )}
+      </>
+    );
+  }
 
   const requiredEnergy = questItem?.requirements.fields.energy ?? 0;
   const requiredFocus = questItem?.requirements.fields.focus ?? 0;
@@ -62,6 +123,7 @@ const SlotWithQuest = ({
   const hasEnoughFocus =
     Number(player?.resources.focus) >= Number(requiredFocus);
   const canStartQuest = hasEnoughEnergy && hasEnoughFocus;
+  const isButtonLoading = isLoading || isUserStateRefetching;
 
   return (
     <>
@@ -76,6 +138,11 @@ const SlotWithQuest = ({
           setOpenModal={setOpenSwapModal}
           openAnimationModal={openAnimationModal}
           setOpenAnimationModal={setOpenAnimationModal}
+          openErrorModal={openErrorModal}
+          setOpenErrorModal={setOpenErrorModal}
+          errorMessage={errorMessage}
+          materialReward={materialReward}
+          isLoading={isButtonLoading}
         />
       ) : (
         <DesktopSlot
@@ -88,6 +155,11 @@ const SlotWithQuest = ({
           setOpenModal={setOpenSwapModal}
           openAnimationModal={openAnimationModal}
           setOpenAnimationModal={setOpenAnimationModal}
+          openErrorModal={openErrorModal}
+          setOpenErrorModal={setOpenErrorModal}
+          errorMessage={errorMessage}
+          materialReward={materialReward}
+          isLoading={isButtonLoading}
         />
       )}
     </>
@@ -106,6 +178,11 @@ const DesktopSlot = ({
   setOpenModal,
   openAnimationModal,
   setOpenAnimationModal,
+  openErrorModal,
+  setOpenErrorModal,
+  errorMessage,
+  materialReward,
+  isLoading,
 }: {
   slot: number;
   questItem: Quest | undefined;
@@ -118,6 +195,11 @@ const DesktopSlot = ({
   setOpenModal: (open: boolean) => void;
   openAnimationModal: boolean;
   setOpenAnimationModal: (open: boolean) => void;
+  openErrorModal: boolean;
+  setOpenErrorModal: (open: boolean) => void;
+  errorMessage: string;
+  materialReward: Material | undefined;
+  isLoading: boolean;
 }) => {
   const [openDetails, setOpenDetails] = useState(false);
   const [openNotEnoughModal, setOpenNotEnoughModal] = useState(false);
@@ -139,19 +221,24 @@ const DesktopSlot = ({
 
         <div
           onClick={
-            canStartQuest
+            canStartQuest && !isLoading
               ? startQuestHandler
               : (e) => {
                   e.stopPropagation();
-                  setOpenNotEnoughModal(true);
+                  if (!isLoading) {
+                    setOpenNotEnoughModal(true);
+                  }
                 }
           }
           className={`rounded-lg py-[5px] text-center relative
-          ${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6]
+          ${
+            !isLoading ? Events.Hover : ""
+          } bg-pip-yellow-base hover:bg-[#E6E6E6]
           transition-all duration-300 ease-in-out w-[108px] mt-1 h-[30px]
-          border-pip-yellow-dark border-[2px] flex items-center justify-center`}
+          border-pip-yellow-dark border-[2px] flex items-center justify-center
+          ${isLoading ? "cursor-not-allowed opacity-75" : "cursor-pointer"}`}
         >
-          {canStartQuest && (
+          {canStartQuest && !isLoading && (
             <>
               <svg
                 width="68"
@@ -195,12 +282,21 @@ const DesktopSlot = ({
               </svg>
             </>
           )}
-          <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
-            Start
-          </p>
+          {isLoading ? (
+            <SpinnerSmall />
+          ) : (
+            <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
+              Start
+            </p>
+          )}
         </div>
 
-        <div className={`${Events.Hover} mt-2`} onClick={handleSwapQuest}>
+        <div
+          className={`${!isLoading ? Events.Hover : ""} mt-2 ${
+            !isLoading ? "cursor-pointer" : "cursor-not-allowed opacity-50"
+          }`}
+          onClick={!isLoading ? handleSwapQuest : undefined}
+        >
           <p className={`${Fonts.pip.body.small}`}>Swap</p>
         </div>
       </div>
@@ -208,7 +304,8 @@ const DesktopSlot = ({
       <Modal
         isOpen={openSwapModal}
         closeModal={() => setOpenModal(false)}
-        wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[940px] h-[905px] [@media(min-resolution:1.25dppx)]:scale-[80%]`}
+        wrapperStyle={tw`bg-pip-white rounded-3xl mt-16 w-[940px] h-[805px] [@media(min-resolution:1.25dppx)]:scale-[80%]
+					[@media(min-resolution:1.25dppx)]:h-[700px]`}
       >
         <QuestMenu
           slot={slot}
@@ -227,6 +324,7 @@ const DesktopSlot = ({
           <AnimationModal
             questItem={questItem}
             onClose={() => setOpenAnimationModal(false)}
+            materialReward={materialReward}
           />
         )}
       </Modal>
@@ -256,6 +354,11 @@ const DesktopSlot = ({
           <NotEnoughEnergyModal />
         )}
       </Modal>
+      <ErrorModal
+        isOpen={openErrorModal}
+        closeModal={() => setOpenErrorModal(false)}
+        error={errorMessage}
+      />
     </>
   );
 };
@@ -270,6 +373,11 @@ const MobileSlot = ({
   setOpenModal,
   openAnimationModal,
   setOpenAnimationModal,
+  openErrorModal,
+  setOpenErrorModal,
+  errorMessage,
+  materialReward,
+  isLoading,
 }: {
   slot: number;
   questItem: Quest | undefined;
@@ -282,6 +390,11 @@ const MobileSlot = ({
   setOpenModal: (open: boolean) => void;
   openAnimationModal: boolean;
   setOpenAnimationModal: (open: boolean) => void;
+  openErrorModal: boolean;
+  setOpenErrorModal: (open: boolean) => void;
+  errorMessage: string;
+  materialReward: Material | undefined;
+  isLoading: boolean;
 }) => {
   const [openDetails, setOpenDetails] = useState(false);
   const [openNotEnoughModal, setOpenNotEnoughModal] = useState(false);
@@ -303,66 +416,82 @@ const MobileSlot = ({
 
         <div
           onClick={
-            canStartQuest
+            canStartQuest && !isLoading
               ? startQuestHandler
               : (e) => {
                   e.stopPropagation();
-                  setOpenNotEnoughModal(true);
+                  if (!isLoading) {
+                    setOpenNotEnoughModal(true);
+                  }
                 }
           }
           className={`rounded-lg py-[5px] text-center relative
-          ${Events.Hover} bg-pip-yellow-base hover:bg-[#E6E6E6]
+          ${
+            !isLoading ? Events.Hover : ""
+          } bg-pip-yellow-base hover:bg-[#E6E6E6]
           transition-all duration-300 ease-in-out w-[108px] mt-1 h-[30px]
-          border-pip-yellow-dark border-[2px] flex items-center justify-center`}
+          border-pip-yellow-dark border-[2px] flex items-center justify-center
+          ${isLoading ? "cursor-not-allowed opacity-75" : "cursor-pointer"}`}
         >
-          <>
-            <svg
-              width="68"
-              height="30"
-              viewBox="0 0 68 30"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="absolute left-[0.7%]"
-            >
-              <g style={{ mixBlendMode: "hard-light" }}>
-                <rect
-                  x="56.7422"
-                  y="-71.8828"
-                  width="13"
-                  height="248"
-                  transform="rotate(30 56.7422 -71.8828)"
-                  fill="white"
-                  fillOpacity="0.4"
-                />
-              </g>
-            </svg>
-            <svg
-              width="80"
-              height="30"
-              viewBox="0 0 80 30"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="absolute left-[0.7%]"
-            >
-              <g style={{ mixBlendMode: "hard-light" }}>
-                <rect
-                  x="68.0005"
-                  y="-65.3828"
-                  width="13"
-                  height="248"
-                  transform="rotate(30 68.0005 -65.3828)"
-                  fill="white"
-                  fillOpacity="0.6"
-                />
-              </g>
-            </svg>
-          </>
-          <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
-            Start
-          </p>
+          {canStartQuest && !isLoading && (
+            <>
+              <svg
+                width="68"
+                height="30"
+                viewBox="0 0 68 30"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="absolute left-[0.7%]"
+              >
+                <g style={{ mixBlendMode: "hard-light" }}>
+                  <rect
+                    x="56.7422"
+                    y="-71.8828"
+                    width="13"
+                    height="248"
+                    transform="rotate(30 56.7422 -71.8828)"
+                    fill="white"
+                    fillOpacity="0.4"
+                  />
+                </g>
+              </svg>
+              <svg
+                width="80"
+                height="30"
+                viewBox="0 0 80 30"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="absolute left-[0.7%]"
+              >
+                <g style={{ mixBlendMode: "hard-light" }}>
+                  <rect
+                    x="68.0005"
+                    y="-65.3828"
+                    width="13"
+                    height="248"
+                    transform="rotate(30 68.0005 -65.3828)"
+                    fill="white"
+                    fillOpacity="0.6"
+                  />
+                </g>
+              </svg>
+            </>
+          )}
+          {isLoading ? (
+            <SpinnerSmall />
+          ) : (
+            <p className={`${Fonts.pip.body.small} text-pip-yellow-dark`}>
+              Start
+            </p>
+          )}
         </div>
 
-        <div className={`${Events.Hover}`} onClick={(e) => handleSwapQuest(e)}>
+        <div
+          className={`${!isLoading ? Events.Hover : ""} mt-2 ${
+            !isLoading ? "cursor-pointer" : "cursor-not-allowed opacity-50"
+          }`}
+          onClick={!isLoading ? handleSwapQuest : undefined}
+        >
           <p className={`${Fonts.pip.body.small}`}>Swap</p>
         </div>
       </div>
@@ -384,7 +513,12 @@ const MobileSlot = ({
         closeModal={() => setOpenAnimationModal(false)}
         wrapperStyle={tw`bg-white rounded-3xl w-[350px] h-[600px]`}
       >
-        {openAnimationModal && <AnimationModalMobile questItem={questItem} />}
+        {openAnimationModal && (
+          <AnimationModalMobile
+            questItem={questItem}
+            materialReward={materialReward}
+          />
+        )}
       </Modal>
 
       <Modal
@@ -413,6 +547,11 @@ const MobileSlot = ({
           <NotEnoughEnergyModal />
         )}
       </Modal>
+      <ErrorModal
+        isOpen={openErrorModal}
+        closeModal={() => setOpenErrorModal(false)}
+        error={errorMessage}
+      />
     </>
   );
 };

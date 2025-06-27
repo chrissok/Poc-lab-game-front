@@ -19,8 +19,8 @@ const QuestInProgress = ({
   timestamp: number;
   duration: string;
   slot: number;
-  questId: string;
   receiptId: string;
+  questId: string;
 }) => {
   const durationMs = Number(duration);
   const [progress, setProgress] = useState(0);
@@ -47,20 +47,20 @@ const QuestInProgress = ({
   return (
     <>
       {progress >= 100 ? (
-        <ClaimQuestSlot receiptId={receiptId} slot={slot} questId={questId} />
+        <ClaimQuestSlot receiptId={receiptId} slot={slot} />
       ) : isMobile ? (
         <MobileProgressSlot
           progress={progress}
           remainingTime={remainingTime}
-          questId={questId}
           slot={slot}
+          questId={questId}
         />
       ) : (
         <DesktopProgressSlot
           progress={progress}
           remainingTime={remainingTime}
-          questId={questId}
           slot={slot}
+          questId={questId}
         />
       )}
     </>
@@ -80,8 +80,8 @@ function formatTime(ms: number) {
 function DesktopProgressSlot({
   progress,
   remainingTime,
-  questId,
   slot,
+  questId,
 }: {
   progress: number;
   remainingTime: number;
@@ -111,9 +111,9 @@ function DesktopProgressSlot({
         </div>
         <img src={chestIcon} width={40} height={42} className="" />
         <div className={`${Events.Hover} mx-3`}>
-          <div className="w-[136px] h-2 bg-pip-gray-100 rounded-full overflow-hidden">
+          <div className="w-[136px] h-2 bg-pip-gray-100 rounded-full overflow-hidden border-[1.2px] border-pip-blue-dark">
             <div
-              className="h-full bg-[#175CD3] transition-all duration-1000"
+              className="h-full bg-[#175CD3] transition-all duration-1000  "
               style={{ width: `${progress}%` }}
             ></div>
           </div>
@@ -133,7 +133,7 @@ function DesktopProgressSlot({
           onClose={() => {
             setOpenDetails(false);
           }}
-          questId={questId || "1"}
+          questId={questId}
           slot={slot}
           noButton={true}
         />
@@ -166,7 +166,7 @@ function MobileProgressSlot({
       >
         <img src={chestIcon} width={40} height={42} />
         <div className={`${Events.Hover} mx-3`}>
-          <div className="w-[110px] h-2 bg-pip-gray-100 rounded-full overflow-hidden mt-1">
+          <div className="w-[110px] h-2 bg-pip-gray-100 rounded-full overflow-hidden mt-1 border-[1.2px] border-pip-blue-dark">
             <div
               className="h-full bg-[#175CD3] transition-all duration-1000"
               style={{ width: `${progress}%` }}
