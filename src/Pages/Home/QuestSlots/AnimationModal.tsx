@@ -14,11 +14,11 @@ import ReactConfetti from "react-confetti";
 import useXp, { xpToLevelUp } from "@/Hooks/useXp";
 import Button from "@/Components/Button";
 import { useNavigate } from "react-router-dom";
-import brick from "../../Home/brick.svg";
+// import brick from "../../Home/brick.svg";
 import rock from "../../Home/rock.svg";
-import water from "../../Home/water.svg";
-import wood from "../../Home/wood.svg";
-import metal from "../../Home/metal.svg";
+// import water from "../../Home/water.svg";
+// import wood from "../../Home/wood.svg";
+// import metal from "../../Home/metal.svg";
 
 const rewardsStyles = {
   gold: { bg: tw`bg-pip-yellow-tint`, icon: goldIcon },
@@ -34,14 +34,14 @@ interface Material {
   rarity: string;
 }
 
-// Material images mapping
-const materialImages: { [key: string]: string } = {
-  Brick: brick,
-  Rock: rock,
-  Water: water,
-  Wood: wood,
-  Metal: metal,
-};
+// // Material images mapping
+// const materialImages: { [key: string]: string } = {
+//   Brick: brick,
+//   Rock: rock,
+//   Water: water,
+//   Wood: wood,
+//   Metal: metal,
+// };
 
 function AnimationModal({
   questItem,
@@ -90,7 +90,7 @@ function AnimationModal({
           </>
         ) : (
           <>
-            <ReactConfetti width={450} height={780} />
+            <ReactConfetti width={600} height={780} />
             <div className="">
               <img src={chestIcon} />
             </div>
@@ -165,9 +165,9 @@ function AnimationModal({
                 <div className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[136px] h-[175px] px-2">
                   <div className="h-[120px] flex justify-center items-center rounded-lg bg-[#EBF8FF] mb-2">
                     <img
-                      src={materialImages[materialReward.name]}
+                      src={rock}
                       alt={materialReward.name}
-                      className="h-16 w-16"
+                      className="h-16 w-16 object-contain"
                     />
                   </div>
                   <div
@@ -177,19 +177,22 @@ function AnimationModal({
                     }}
                     className={`${Fonts.pip.super_cartoon.h4} [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center text-nowrap`}
                   >
-                    + {materialReward.quantity} {materialReward.name}
+                    + {materialReward.quantity} rock
                   </div>
                 </div>
               )}
             </div>
             <img
               src={blue_background}
-              className="absolute top-0 left-0 z-[-1] rounded-t-3xl"
+              className="absolute top-0 left-0 z-[-1] rounded-t-3xl w-full"
             />
             {onClose && <Button onClick={onClose} label="Keep Playing!" />}
             {onClose && (
               <Button
-                onClick={() => navigate("/tower")}
+                onClick={() => {
+                  navigate("/tower");
+                  refetch();
+                }}
                 label="Use Roll!"
                 className="!bg-blue-600 !text-pip-white hover:!bg-blue-400"
               />

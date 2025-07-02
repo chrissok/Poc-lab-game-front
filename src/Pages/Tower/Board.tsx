@@ -497,6 +497,7 @@ export default function Board({
         isOpen={openDiceModal}
         closeModal={handleCloseModal}
         wrapperStyle="w-[346px] h-[376px] max-h-[576px] bg-white rounded-xl p-4"
+        zIndex={100003}
       >
         <div className="flex flex-col items-center justify-center h-full">
           {showGif && !error ? (
@@ -519,7 +520,7 @@ export default function Board({
               >
                 {roll}
               </p>
-              <div className="font-funnel-regular text-lg flex flex-col overflow-y-auto h-[120px] w-[326px] gap-y-2 items-center">
+              <div className="font-funnel-regular text-lg flex flex-col overflow-y-auto h-[120px] w-[326px] gap-y-2">
                 {multipleRolls.map((roll, index) => (
                   <div
                     className={`flex items-center justify-between  
@@ -643,7 +644,6 @@ export default function Board({
       <NotEnoughRollsModal
         isOpen={showNotEnoughRollsModal}
         closeModal={() => setShowNotEnoughRollsModal(false)}
-        zIndex={100003}
       />
     </Suspense>
   );
