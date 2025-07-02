@@ -52,6 +52,8 @@ function useStartQuest(questId: string, slot?: number) {
       if (!player) return;
       console.log(player.id, "player.id");
 
+      tx.setGasBudget(15500000); // Set low gas budget of 1M MIST
+
       tx.moveCall({
         target: startQuestId,
         arguments: [
