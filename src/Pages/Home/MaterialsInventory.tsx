@@ -37,7 +37,7 @@ const MaterialsInventory = () => {
       <div className="flex justify-center my-4">
         <div className="inline-flex p-0.5">
           <button
-            className={`px-8 py-2 text-lg  font-funnel-bold ${
+            className={`px-8 py-2 text-lg font-funnel-bold relative z-10 transition-all duration-200 ${
               activeTab === "Claimed"
                 ? "bg-green-600 text-white rounded-full shadow-[0px_8px_16px_0px_rgba(113,113,113,0.20)]"
                 : "bg-transparent text-gray-600 border-2 border-gray-600 rounded-l-full border-r-0"
@@ -47,10 +47,10 @@ const MaterialsInventory = () => {
             Claimed
           </button>
           <button
-            className={`px-8 py-2 text-lg font-funnel-bold ${
+            className={`px-8 py-2 text-lg font-funnel-bold relative z-10 transition-all duration-200 ${
               activeTab === "Unclaimed"
                 ? "bg-green-600 text-white rounded-full ml-[-17px] shadow-[0px_8px_16px_0px_rgba(113,113,113,0.20)]"
-                : " text-gray-600 border-2 border-gray-600 border-l-0 ml-[-17px] rounded-r-full"
+                : "text-gray-600 border-2 border-gray-600 border-l-0 ml-[-17px] rounded-r-full"
             }`}
             onClick={() => setActiveTab("Unclaimed")}
           >
