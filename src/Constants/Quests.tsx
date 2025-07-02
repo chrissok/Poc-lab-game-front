@@ -1,20 +1,20 @@
 // Image imports for quest cards
-import BearlyEscaped from "../Pages/Home/QuestMenu/quest_cards/Bearly escaped.png";
-import Honeypot from "../Pages/Home/QuestMenu/quest_cards/Honeypot.png";
-import PipsTreasureHunt from "../Pages/Home/QuestMenu/quest_cards/pip hunter.png";
-import PawsOfDestiny from "../Pages/Home/QuestMenu/quest_cards/pip fight mode for mininions.png";
-import ClawsOfCourage from "../Pages/Home/QuestMenu/quest_cards/Claws of Courage.png";
-import HoneyHeist from "../Pages/Home/QuestMenu/quest_cards/Honey Heist.png";
-import MaoMaosCurse from "../Pages/Home/QuestMenu/quest_cards/Mao Mao Snare.png";
-import MaoMaosHollow from "../Pages/Home/QuestMenu/quest_cards/MaoMao.png";
-import HoneyDreams from "../Pages/Home/QuestMenu/quest_cards/Honey dreams.png";
-import FindLola from "../Pages/Home/QuestMenu/quest_cards/Find lola.png";
-import MaoMaosSecret from "../Pages/Home/QuestMenu/quest_cards/MaoMao2.png";
-import GuardianOfBearClan from "../Pages/Home/QuestMenu/quest_cards/lola trapped.png";
-import BearNecessities from "../Pages/Home/QuestMenu/quest_cards/lost lola2.png";
-import ClawmarkRiseOfAlpha from "../Pages/Home/QuestMenu/quest_cards/mao Mao duel .png";
-import SpiritQuest from "../Pages/Home/QuestMenu/quest_cards/Lola.png";
-import LegendOfMaoMao from "../Pages/Home/QuestMenu/quest_cards/Lola2.png";
+import BearlyEscaped from "../Pages/Home/QuestMenu/quest_cards/bearly_escaped.png";
+import Honeypot from "../Pages/Home/QuestMenu/quest_cards/honeypot.png";
+import PipsTreasureHunt from "../Pages/Home/QuestMenu/quest_cards/pips_hunt.png";
+import PawsOfDestiny from "../Pages/Home/QuestMenu/quest_cards/paws_of_destiny.png";
+import ClawsOfCourage from "../Pages/Home/QuestMenu/quest_cards/claws_of_courage.png";
+import HoneyHeist from "../Pages/Home/QuestMenu/quest_cards/honey_heist.png";
+import MaoMaosCurse from "../Pages/Home/QuestMenu/quest_cards/mao_maos_curse.png";
+import MaoMaosHollow from "../Pages/Home/QuestMenu/quest_cards/mao_maos_hollow.png";
+import HoneyDreams from "../Pages/Home/QuestMenu/quest_cards/honey_dreams.png";
+import FindLola from "../Pages/Home/QuestMenu/quest_cards/picnic_panic_find_lola.png";
+import MaoMaosSecret from "../Pages/Home/QuestMenu/quest_cards/mao_maos_secret.png";
+import GuardianOfBearClan from "../Pages/Home/QuestMenu/quest_cards/guardian_of_the_bear_clan.png";
+import BearNecessities from "../Pages/Home/QuestMenu/quest_cards/bear_necessities.png";
+import ClawmarkRiseOfAlpha from "../Pages/Home/QuestMenu/quest_cards/rise_of_the_alpha.png";
+import SpiritQuest from "../Pages/Home/QuestMenu/quest_cards/spirit_quest.png";
+import LegendOfMaoMao from "../Pages/Home/QuestMenu/quest_cards/the_legend_of_mao_mao.png";
 
 type QuestRequirements = {
   fields: {
@@ -101,7 +101,7 @@ export const quests: Quest[] = [
     },
   },
   {
-    name: "Pip's Treasure Hunt",
+    name: "Pip's Hunt",
     quest_id: "3",
     duration: "7200000",
     quest_type: "timed",

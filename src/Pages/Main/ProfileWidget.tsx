@@ -86,7 +86,7 @@ function ProfileWidget() {
       <Modal
         isOpen={openModal}
         closeModal={() => setOpenModal(false)}
-        wrapperStyle={tw`bg-white rounded-3xl w-[488px] h-fit [@media(min-resolution:1.25dppx)]:p-0`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[488px] h-fit [@media(min-resolution:1.25dppx)]:p-2 p-5`}
         disableClose={true}
       >
         {openModal && (
