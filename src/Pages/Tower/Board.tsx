@@ -519,7 +519,7 @@ export default function Board({
               >
                 {roll}
               </p>
-              <div className="font-funnel-regular text-lg flex flex-col overflow-y-auto h-[120px] w-[326px] gap-y-2">
+              <div className="font-funnel-regular text-lg flex flex-col overflow-y-auto h-[120px] w-[326px] gap-y-2 items-center">
                 {multipleRolls.map((roll, index) => (
                   <div
                     className={`flex items-center justify-between  

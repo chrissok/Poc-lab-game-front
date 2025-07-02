@@ -317,7 +317,7 @@ const DesktopSlot = ({
       <Modal
         isOpen={openAnimationModal}
         closeModal={() => setOpenAnimationModal(false)}
-        wrapperStyle={tw`bg-white rounded-3xl w-[480px] h-fit [@media(min-resolution:1.25dppx)]:scale-[85%]`}
+        wrapperStyle={tw`bg-white rounded-3xl w-[580px] h-fit [@media(min-resolution:1.25dppx)]:scale-[85%]`}
         disableClose
       >
         {openAnimationModal && (

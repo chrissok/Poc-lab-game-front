@@ -160,28 +160,28 @@ function AnimationModal({
                     </div>
                   )
                 )}
+              {/* Material reward display */}
+              {materialReward && (
+                <div className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[136px] h-[175px] px-2">
+                  <div className="h-[120px] flex justify-center items-center rounded-lg bg-[#EBF8FF] mb-2">
+                    <img
+                      src={materialImages[materialReward.name]}
+                      alt={materialReward.name}
+                      className="h-16 w-16"
+                    />
+                  </div>
+                  <div
+                    style={{
+                      WebkitTextStrokeWidth: "2px",
+                      WebkitTextStrokeColor: "#FFF",
+                    }}
+                    className={`${Fonts.pip.super_cartoon.h4} [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center text-nowrap`}
+                  >
+                    + {materialReward.quantity} {materialReward.name}
+                  </div>
+                </div>
+              )}
             </div>
-            {/* Material reward display */}
-            {materialReward && (
-              <div className="rounded-xl border-[2px] border-gray-200 bg-pip-white w-[19	6px] h-[105px] px-2">
-                <div className="h-[7	0px] flex justify-center items-center rounded-lg bg-[#EBF8FF] mb-2">
-                  <img
-                    src={materialImages[materialReward.name]}
-                    alt={materialReward.name}
-                    className="h-16 w-16"
-                  />
-                </div>
-                <div
-                  style={{
-                    WebkitTextStrokeWidth: "2px",
-                    WebkitTextStrokeColor: "#FFF",
-                  }}
-                  className={`${Fonts.pip.super_cartoon.h4} [text-shadow:0px_3px_0px_#F06D0D] text-center flex items-center text-nowrap`}
-                >
-                  + {materialReward.quantity} {materialReward.name}
-                </div>
-              </div>
-            )}
             <img
               src={blue_background}
               className="absolute top-0 left-0 z-[-1] rounded-t-3xl"
