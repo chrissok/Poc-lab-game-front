@@ -48,20 +48,24 @@ function Leaderboard() {
           {isLoadingLeaderboard ? (
             <Spinner />
           ) : (
-            sortedPlayers?.map((player, i) => (
+            sortedPlayers?.map((leaderboardPlayer, i) => (
               <div
                 key={i}
-                className="p-4 flex bg-white justify-between items-center border-b"
+                className={`p-4 flex justify-between items-center border-b ${
+                  leaderboardPlayer.player_id === player?.id
+                    ? "bg-pip-blue-dark text-white rounded-xl"
+                    : "bg-white"
+                }`}
               >
                 {/* <div className="w-10 h-10 rounded-full bg-pip-blue-dark"></div> */}
                 <p className="font-funnel-medium text-base w-24 text-center">
-                  {truncateAddress(player.player_id)}
+                  {truncateAddress(leaderboardPlayer.player_id)}
                 </p>
                 <p className="font-funnel-medium text-base w-24 text-center">
-                  {player.xp}
+                  {leaderboardPlayer.xp}
                 </p>
                 <p className="font-funnel-medium w-24 text-center">
-                  {player.level}
+                  {leaderboardPlayer.level}
                 </p>
               </div>
             ))
