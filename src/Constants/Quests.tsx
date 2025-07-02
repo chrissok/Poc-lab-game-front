@@ -1,6 +1,6 @@
 // Image imports for quest cards
 import BearlyEscaped from "../Pages/Home/QuestMenu/quest_cards/bearly_escaped.png";
-import Honeypot from "../Pages/Home/QuestMenu/quest_cards/honeypot.png";
+import Honeypot from "../Pages/Home/QuestMenu/quest_cards/hhoneypot.png";
 import PipsTreasureHunt from "../Pages/Home/QuestMenu/quest_cards/pips_hunt.png";
 import PawsOfDestiny from "../Pages/Home/QuestMenu/quest_cards/paws_of_destiny.png";
 import ClawsOfCourage from "../Pages/Home/QuestMenu/quest_cards/claws_of_courage.png";
