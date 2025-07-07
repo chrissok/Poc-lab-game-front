@@ -15,7 +15,7 @@ function GoldBuyItem({
   suiAmount: number;
 }) {
   const { buyGold } = useBuyGold();
-  const { sui, isRefetching, isLoading } = useSuiBalance();
+  const { sui, isRefetching, isLoading, refetch: refetchSui } = useSuiBalance();
   const [openSuccessModal, setOpenSuccessModal] = useState(false);
   const [openErrorModal, setOpenErrorModal] = useState(false);
   const [error, setError] = useState("");
@@ -25,7 +25,7 @@ function GoldBuyItem({
 
     try {
       await buyGold(suiAmount);
-
+      await refetchSui();
       setOpenSuccessModal(true);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {

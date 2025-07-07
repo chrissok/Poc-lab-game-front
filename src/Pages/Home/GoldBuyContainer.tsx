@@ -152,7 +152,7 @@ function GoldBuyContainer() {
             </div>
           </div>
         </div>
-        {typeof sui === "number" && sui < 1_000_000_000 ? (
+        {typeof sui === "number" && sui < 1.005 ? (
           <div className="font-funnel-bold text-red-500 py-5 text-center">
             Insufficient balance to cover payment and gas.{" "}
             <a

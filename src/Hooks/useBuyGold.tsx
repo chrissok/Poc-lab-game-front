@@ -1,4 +1,4 @@
-import { Transaction } from "@mysten/sui/transactions";
+import { coinWithBalance, Transaction } from "@mysten/sui/transactions";
 import {
   useSignTransaction,
   useSuiClient,
@@ -24,42 +24,18 @@ function useBuyGold() {
 
       const GAS_BUDGET = 50_000_000; // Reserve 0.05 SUI for gas
 
-      // Get all SUI coins
-      const { data: coins } = await client.getCoins({
-        owner: account.address,
-        coinType: "0x2::sui::SUI",
-      });
-      // Calculate total balance
-      // const totalBalance = coins.reduce(
-      //   (sum, coin) => sum + BigInt(coin.balance),
-      //   0n
-      // );
-
-      // Check sufficient balance (payment + gas)
-      // if (totalBalance < requiredCost + GAS_BUDGET) {
-      //   throw new Error("Insufficient balance to cover payment and gas");
-      // }
       const tx = new Transaction();
+      tx.setSender(account.address);
 
       tx.setGasBudget(Number(GAS_BUDGET));
-
-      const [primaryCoin, ...coinsToMerge] = coins;
-      const primaryCoinRef = tx.object(primaryCoin.coinObjectId);
-
-      console.log(coinsToMerge);
-
-      // Split required amount from primary coin
-      const [splitCoin] = tx.splitCoins(primaryCoinRef, [
-        tx.pure.u64(requiredCost.toString()),
-        GAS_BUDGET,
-      ]);
-
-      console.log(splitCoin, "splitCoin");
 
       // Use the split coin for payment
       const goldBought = tx.moveCall({
         target: buyGoldStruct,
-        arguments: [tx.object(goldManagerId), splitCoin],
+        arguments: [
+          tx.object(goldManagerId),
+          coinWithBalance({ balance: requiredCost }),
+        ],
       });
 
       tx.transferObjects([goldBought], tx.pure.address(account.address));
